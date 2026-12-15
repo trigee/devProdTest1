@@ -1,0 +1,96 @@
+args:
+- description: Enter JSON STRING like {'email@company':'@bonuslyuser'}
+  name: json
+  required: true
+  supportedFeatures: []
+  supportedModules: []
+- description: The username of the Cortex incident owner. This will look up the incident
+    owner's email address.
+  name: owner
+  required: true
+  supportedFeatures: []
+  supportedModules: []
+comment: This script gets the email address of the incident owner and then returns
+  the incident owner username in Bonusly.
+commonfields:
+  id: IncOwnerToBonuslyUser
+  version: -1
+contentitemexportablefields:
+  contentitemfields:
+    definitionid: ""
+    fromServerVersion: 5.0.0
+    isoverridable: false
+    itemVersion: 1.0.23
+    packID: Bonusly
+    packName: Bonusly
+    packPropagationLabels:
+    - all
+    prevname: ""
+    propagationLabels: []
+    supportedFeatures: []
+    supportedModules: []
+    toServerVersion: ""
+dockerimage: demisto/python3:3.12.8.3296088
+enabled: true
+engineinfo: {}
+mainengineinfo: {}
+name: IncOwnerToBonuslyUser
+nativeimage:
+- "8.8"
+- "8.6"
+outputs:
+- contextPath: IncOwnerEmail
+  description: Email address of the incident owner.
+  type: Unknown
+- contextPath: BonuslyUser
+  description: Usernname in Bonusly of the incident owner.
+  type: Unknown
+pswd: ""
+restrictioncenter: {}
+runas: DBotWeakRole
+runonce: false
+script: |
+  register_module_line('IncOwnerToBonuslyUser', 'start', __line__())
+  CONSTANT_PACK_VERSION = '1.0.23'
+  demisto.debug('pack id = Bonusly, pack version = 1.0.23')
+
+
+
+  """
+  Pass in JSON key value lookup then fetches the incident owner and finds the bonusly user
+
+  """
+
+  json_lookup = demisto.args().get("json")
+  if isinstance(json_lookup, str):
+      json_lookup = json.loads(json_lookup)
+
+
+  def inc_owner_bonusly_user():
+      owner_username = demisto.args().get("owner")
+      if owner_username:
+          try:
+              owner_info = demisto.executeCommand("getUserByUsername", {"username": owner_username})[0]
+              owner_email = owner_info.get("EntryContext").get("UserByUsername").get("email")
+              bonusly_user = json_lookup[owner_email]
+              readable_output = "# Incident Owners Email \n" + owner_email + "\n # Bonusly User " + bonusly_user
+              outputs = {"IncOwnerEmail": owner_email, "BonuslyUser": bonusly_user}
+              return return_outputs(readable_output, outputs, owner_email)
+          except Exception as ex:
+              return_error(f"Error: {ex}")
+      else:
+          return_error("Error: Email for owner of incident was not found")  # noqa: RET503
+
+
+  if __name__ in ("__main__", "__builtin__", "builtins"):
+      inc_owner_bonusly_user()
+
+  register_module_line('IncOwnerToBonuslyUser', 'end', __line__())
+scripttarget: 0
+signature: ZNLdlKb5M5gbpdjZYigfNpt9xDslLk1TXbHsq7j+i+m5WTx0R4I3lpi+Qv+kcwe7nFz7y8Ki+OA1sqI+pMwrpNnUSzCto9XSp/FYJyMZrea2nn+GwZV0ZguYuFK+aC3vQpKGQ08RZunEBB/gwXsOCIepWhfXi8v0wh2HfXE3Q/vzxcLDI5/lxTepBKT2x/r2mA1k28CxzWBOUj6cIFpFYqk/VWFMEHKkYFf//cFiSd6POqcy+2iquh/ciiovf42+NDKydb9zfbgxegPmy0onwrB4I53ZtTAD+Gsmwh2wafcxuHcgl2v97LFnLGCXyNCTROuUUuBxa14qV6NqFjwR/A==
+subtype: python3
+system: true
+tags:
+- Bonusly
+- Utilities
+type: python
