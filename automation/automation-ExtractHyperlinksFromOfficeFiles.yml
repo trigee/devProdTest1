@@ -14,7 +14,7 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.5.0
     isoverridable: false
-    itemVersion: 1.22.67
+    itemVersion: 1.22.81
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
@@ -24,7 +24,7 @@ contentitemexportablefields:
     supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/office-utils:2.0.0.13538236
+dockerimage: demisto/office-utils:2.0.0.15586092
 engineinfo: {}
 mainengineinfo: {}
 name: ExtractHyperlinksFromOfficeFiles
@@ -44,8 +44,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('ExtractHyperlinksFromOfficeFiles', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.67'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.67')
+  CONSTANT_PACK_VERSION = '1.22.81'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.81')
   import os
   import zipfile
   from io import BytesIO
@@ -78,7 +78,8 @@ script: |
       for sheet in wb:
           for row in sheet.iter_rows():
               for cell in row:
-                  if cell.hyperlink:
+                  # Internal links (to a cell or sheet) have no target, only a location.
+                  if cell.hyperlink and cell.hyperlink.target:
                       urls.add(cell.hyperlink.target)
 
       return urls
@@ -159,7 +160,7 @@ script: |
 
   register_module_line('ExtractHyperlinksFromOfficeFiles', 'end', __line__())
 scripttarget: 0
-signature: tRnlFqVAZueInxBnav4jq4M2Qma0TN75dKV8oK1ZWF8a6uI4jRg0ycg94TfM56Reh4xJ8LS3WW+owbOX/LKqpVYWUY0VZ+SrKou10S6GwEtJBeTzsuhZOUl8XWvn/2NuW6cNJ3SBNGcMvIJ9s+ZvD2LstMQ/QMIv/oFxSRhocJ61y28k+LadNsDNrCKYXsvcDvSmMHexV1u3KCI1eytl0fySPyqEEljSChwVfKPRX3aLrrt7CwE2+kPKeTwQZMHi2mRfGpui42J7sVSr7cZrZQ0FjbYpdHHHjQ774DdhJauqdtq+rS7YeI5UWYNJ7HX1Wt6t35PkhtSood9FHMOORQ==
+signature: v2:ocpJl6jAi1Q5BifOt6ojXVJKCkbbbdV/vhUVAOWc2awX5d8/I3/P8fi40XylJi3cMZdrKBbdpZmaToraLt8cthBGXy7z3RIioFHIgaw732He6Q0azjLmwZausgf59hOwkrV+eRmXT/LcbSd9+WGhvh/q7nBS2LJieuZhRYdAQVY/KDB73eBmDvuKGvnkhH4R0OAQQXSV9iEnaYKp5Pe2h3vQRnk9Z2VKL+rbotH3ultsYmF5XqEsxPweGsSWTWsjstwKqumIMy3KWmI4yQH3CAQeLOe7WAhFR3DMuJbces88Uawy5Gxp/sVu49VHeal3oQ8kS6Ci88Z0UvqOhosysQ==
 subtype: python3
 system: true
 tags: []
