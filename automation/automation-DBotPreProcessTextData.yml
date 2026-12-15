@@ -124,7 +124,7 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.42.37
+    itemVersion: 1.43.6
     packID: Base
     packName: Base
     packPropagationLabels:
@@ -134,7 +134,7 @@ contentitemexportablefields:
     supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/ml:1.0.0.13712671
+dockerimage: demisto/ml:1.0.0.14942575
 engineinfo: {}
 mainengineinfo: {}
 name: DBotPreProcessTextData
@@ -157,8 +157,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('DBotPreProcessTextData', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.42.37'
-  demisto.debug('pack id = Base, pack version = 1.42.37')
+  CONSTANT_PACK_VERSION = '1.43.6'
+  demisto.debug('pack id = Base, pack version = 1.43.6')
   # pylint: disable=no-member
   import pickle
   import string
@@ -179,6 +179,12 @@ script: |
 
   ANY_LANGUAGE = "Any"
   OTHER_LANGUAGE = "Other"
+
+  # Classes allowed when loading a pickled input file (list of dicts / DataFrame produced by the DBot scripts).
+  _ALLOWED_CLASSES: set[tuple[str, str]] = BASE_PICKLE_ALLOWED_CLASSES | {
+      ("datetime", "datetime"),
+  }
+  _SAFE_MODULE_PREFIXES = {"numpy", "pandas"}
 
 
   def hash_word(word, hash_seed):
@@ -423,7 +429,16 @@ script: |
       elif input_type.startswith("json"):
           return json.loads(file_content)
       elif input_type.startswith("pickle"):
-          return pd.read_pickle(file_path, compression=None)
+          with open(file_path, "rb") as f:
+              raw_bytes = f.read()
+          try:
+              return safe_pickle_loads(raw_bytes, _ALLOWED_CLASSES, _SAFE_MODULE_PREFIXES)
+          except UnsafePickleError as e:
+              demisto.error(f"Security: blocked unsafe pickle input: {e}")
+              return_error("The input pickle file contains unsafe content and was blocked.")
+          except pickle.UnpicklingError as e:
+              demisto.error(f"Security: blocked unauthorized class in pickle input: {e}")
+              return_error("The input pickle file contains unauthorized content and was blocked.")
       else:
           return_error(f"Unsupported file type {input_type}")
           return None
@@ -685,7 +700,7 @@ script: |
 
   register_module_line('DBotPreProcessTextData', 'end', __line__())
 scripttarget: 0
-signature: ukmZJqeM/GV11xDPj2ABe91ZI82gsWb1TzeEGNGUwZW+f/dOQM2d0DrydrsY+X3uhQsCuC/PeR/dQtCCBK0+WJm07FvCVZ2ybEALlHujLV5UPoNqqxBhONUmOyFRecLtfP/G8PR2aoxNNaCSlbyCEIhzc/cGc86VLokHltk7U/8jzyRVF5CYX8yCShxdABjihM1fXG4iFaZcAiop2wF/Gu0y0uz3CfTo7tMYnHDxQhzDvJFYdZPwoWku0Wi4IeJAi8qV/Q6Hs8fKK3bTiq0YW1H/a1PrL9jmRhkWvADyxKmZrpCM8UVslNNp8hlVqYKtY31ObIklwV1E5dHBR8syYA==
+signature: v2:3FvE1YGM0fUIxmm7yXNrpHekN2Ht1Oejh/xIwRjn1zD3Y5kDJ9woegt+vRjK2UzQHGEYNkWlCJiyF3cs6WqqKugMZVLiEo5CdpgAgM1x5HTkERP0+6ELGfPJp0z36+kLdI80ZfRMCTVlOeSD11fo+/Y6qU6eoBgz1AnFa+ATn6j422BtRnt/BeBWGQiVwndBLKgcR2fy5ptS+F3usTgJbfoXsjMAJU5G1Ts72xr72UWq5sZ6xHrJxto7Sws5JwsqKDyQnd4HNVu7iSVumFNJAMq2aXdF1nQi68y0U6leDV7Gj2bh6nBCyqVO1TzbLd5tdjSMZZG78lH4Pkol6D4xuw==
 subtype: python3
 system: true
 tags:
