@@ -14,7 +14,7 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.5.0
     isoverridable: false
-    itemVersion: 1.22.67
+    itemVersion: 1.22.81
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
@@ -24,7 +24,7 @@ contentitemexportablefields:
     supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.14.13495286
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -38,8 +38,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('VerifyIPv6Indicator', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.67'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.67')
+  CONSTANT_PACK_VERSION = '1.22.81'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.81')
   from ipaddress import IPv6Address
 
 
@@ -68,7 +68,7 @@ script: |
               continue
 
           else:
-              item = re.sub("[^a-f0-9:%th.]+", "", item)  # Remove leading char caught as part of the regex
+              item = re.sub("[^a-fA-F0-9:%th.]+", "", item)  # Remove leading char caught as part of the regex
               demisto.info(f"Changed item to {item!s}")
 
           if is_valid_ipv6_address(item):
@@ -88,7 +88,7 @@ script: |
 
   register_module_line('VerifyIPv6Indicator', 'end', __line__())
 scripttarget: 0
-signature: 0lmz8ESdUIsarOIq3bp5a0bQLi8OhbOU984AL6XOR9Envy1gYZD5gIzS64N8QloklTFuA4Jmyjaubk96/0HCPwexMkKPxU8jSEIlDfBdtMeFMz7fhfUYm9jIkLV9bAdF6ak3WkQAw0uFPeDnlsyH77FeDPxysDxrhQbiGUp4tco0PFIli7iVMqcci7a0m9ueop74TWbGQaKRMT7cK5y3RqhbgOjN21SfoQ725Q9Mr288JcyceNZlNd7dqYCWRtSV5QRgyeNmuNbH3KwP9yoQcUOdhY9fcQ+9tWlHEvm/9mNhUZb8tcgDIuhqrxvyf7CvaUtgAls5uBM6h/5inb5J2A==
+signature: v2:iGEtHrbI11D5WXpOvcaKcgJeuG7Wro1mixpN8m5om6Hx2qdn6P1NlPJovN6rM2mUfkTjQFcd3OtJE8uaEKAkUUSw2JHhdQBPhS5DZvLgcGpAM77LL+SScveXRPEvU6XM0hiJ+N+XXMABgsX6zShsDrExE76Svfj3JRmBRYpkRdni6xUyyX/IwAKVo3MZeNmjOmi6wlCwqhZLFB7Ap7w9Q11HXDBrlSlIkFhRaHh8K82/0gVkDweItnQoJo4yjmcZV4EACcodVOsJ1lajPFj4/tGvKsy45HL7eqfexjM0dfv9XmJsd9MkJsYmp+M+6VqQfW8ncdP+H7QV1nWjYiOqSg==
 subtype: python3
 system: true
 tags:
