@@ -7,51 +7,36 @@ configuration:
   display: Server URL (e.g. https://bonus.ly/api/v1/)
   name: url
   required: true
-  section: Connect
   supportedFeatures: []
   supportedModules: []
   type: 0
 - display: API Key
   name: api_key
   required: true
-  section: Connect
   supportedFeatures: []
   supportedModules: []
   type: 4
 - display: Incident type
   name: incidentType
   required: false
-  section: Collect
   supportedFeatures: []
   supportedModules: []
   type: 13
-- advanced: true
-  defaultvalue: "1"
-  display: Incidents Fetch Interval
-  name: incidentFetchInterval
-  required: false
-  section: Collect
-  supportedFeatures: []
-  supportedModules: []
-  type: 19
 - display: Trust any certificate (not secure)
   name: insecure
   required: false
-  section: Connect
   supportedFeatures: []
   supportedModules: []
   type: 8
 - display: Use system proxy settings
   name: proxy
   required: false
-  section: Connect
   supportedFeatures: []
   supportedModules: []
   type: 8
 - display: Name of the specific Bonusly application (if required)
   name: application_name
   required: false
-  section: Connect
   supportedFeatures: []
   supportedModules: []
   type: 0
@@ -59,21 +44,18 @@ configuration:
   display: Max. number of bonuses to fetch (Default is 20)
   name: limit
   required: false
-  section: Collect
   supportedFeatures: []
   supportedModules: []
   type: 0
 - display: Filter by user email address (given and received)
   name: user_email
   required: false
-  section: Collect
   supportedFeatures: []
   supportedModules: []
   type: 0
 - display: Filter by hashtag (e.g., %23teamwork)
   name: hashtag
   required: false
-  section: Collect
   supportedFeatures: []
   supportedModules: []
   type: 0
@@ -81,23 +63,28 @@ configuration:
   display: Start fetching from X days ago (Defaults is 1 day)
   name: fetch_time
   required: false
-  section: Collect
   supportedFeatures: []
   supportedModules: []
   type: 0
 - display: Fetch incidents
   name: isFetch
   required: false
-  section: Collect
   supportedFeatures: []
   supportedModules: []
   type: 8
+- defaultvalue: "1"
+  display: Alerts Fetch Interval
+  name: alertFetchInterval
+  required: false
+  supportedFeatures: []
+  supportedModules: []
+  type: 19
 contentitemexportablefields:
   contentitemfields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.0.23
+    itemVersion: 1.0.22
     packID: Bonusly
     packName: Bonusly
     packPropagationLabels:
@@ -693,8 +680,8 @@ script:
   runonce: false
   script: |
     register_module_line('Bonusly', 'start', __line__())
-    CONSTANT_PACK_VERSION = '1.0.23'
-    demisto.debug('pack id = Bonusly, pack version = 1.0.23')
+    CONSTANT_PACK_VERSION = '1.0.22'
+    demisto.debug('pack id = Bonusly, pack version = 1.0.22')
 
 
 
@@ -1045,8 +1032,5 @@ script:
     register_module_line('Bonusly', 'end', __line__())
   subtype: python3
   type: python
-sectionorder:
-- Connect
-- Collect
-signature: fd9SlGJud8b64/nSTMtIudXUti2NAXIQQCDSNhKOH3XanKJue6vC9AtMWt6BVrE7ER+p+piri4fxnJgGBMMCSP80b+jfseXo8b04N5GCOkYUiaEvIBQlLBwCJWEpTqna/38F/D88ofYtkbz4TeRb1/Rh9dHVwy/of/oU8RooQPQdnbrdTkMWKeZ8cwlvXFaWtfRN9+Sw0ozSCO+jnqG+Zf3uGQZMmpCdrWqwzBYiwfHf4ZjsZdVE3+efB3hTLkc+ra/A3llcfw6BltHBVlk+Axs6Q8acRTw5SEvSlNi0MTcoVHDRIRNezvoZyWfH1IyDnPeM3kY+vVEcXTwaG+dniw==
+signature: bFfCshYZVLvqrTM2tpylGprvzJQ6uNgemyVxFTcuhjfYy/rP04e5hjXstLp4LS19wQUp7VqtLlFwTxag3WFpEjBHONX4FAGsBHOeUS4b0QsaUqH++WO4FV4eEDcke9wdfJrnW80LOTVSs55vwvkJaBJ8mhS8QH22CxMfPzlaHdKKxORjQ3/VeGwXY86ySCP8dVH8RtJ1se+qfaN9uTe3ZSzPTKbLzL829FYo9yaoeR153Ihm7ouatvv++nxUANgGKLErHMVEh8SYI5kYXHQI0fGopoWooHGwAiKSP9bVRkJbptTowKCoihQJCF+Ya3c6/Im4+AMFJNy4QDzJNVp32w==
 system: true
