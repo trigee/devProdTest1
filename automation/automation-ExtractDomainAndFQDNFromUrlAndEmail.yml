@@ -14,7 +14,7 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.5.0
     isoverridable: false
-    itemVersion: 1.22.67
+    itemVersion: 1.22.81
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
@@ -24,7 +24,7 @@ contentitemexportablefields:
     supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/py3-tools:1.0.0.13712671
+dockerimage: demisto/py3-tools:1.0.0.14648826
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -38,8 +38,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('ExtractDomainAndFQDNFromUrlAndEmail', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.67'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.67')
+  CONSTANT_PACK_VERSION = '1.22.81'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.81')
   import re
   from urllib.parse import parse_qs, unquote, urlparse
 
@@ -136,8 +136,23 @@ script: |
       return the_input
 
 
+  def has_hyphen_after_tld(the_input: str) -> bool:
+      """Checks whether the host part ends with a hyphenated suffix after the last dot (e.g. `foo.com-bar`).
+
+      The domain indicator regex also matches a `-<text>` tail that directly follows the TLD, so that such tokens
+      can be rejected here instead of being extracted as a domain (`foo.com-bar` is not `foo.com`).
+      Punycode TLDs (`xn--...`) legitimately contain hyphens and are kept.
+      """
+      host = re.sub(r"(?i)^[a-z]+s?(?:://|-3A__|%3A%2F%2F)", "", the_input.replace("[.]", "."))
+      host = re.split(r"[/?#:\s]", host, maxsplit=1)[0]
+      last_label = host.rsplit(".", 1)[-1]
+      return "-" in last_label and not last_label.lower().startswith("xn--")
+
+
   def extract_fqdn(the_input):
       the_input = unquote(the_input)
+      if has_hyphen_after_tld(the_input):
+          return ""
       if the_input.endswith("@") or the_input.startswith("_"):
           return ""
       # Check if the TLD contains a digit - if so, don't extract as domain (e.g., file.ps1)
@@ -193,7 +208,7 @@ script: |
 
   register_module_line('ExtractDomainAndFQDNFromUrlAndEmail', 'end', __line__())
 scripttarget: 0
-signature: Nkzh00SE0wwEq96+iA/pLuT0uhlWtHAxfIKW/n9UUC+cjrZNdOYc2BJdPDaIJBlLT2SyAM7DqJEgntu2qSx0mePwvyPGtfYG4NBKtGLCBXHd80t3y3gme8+/NzKSRnOYtQb5sLk2q9R29XxTv0BguSjfCTnVM9oNR+GQ5oTAGQ09odzZyWYf7Ld3cjxB5C2kkJhaqz8iDy1MpfMMvgxet8ENyELWj7gefm+c07mtllSp3pUKfwBP9qpWJHkvX9XiXa/kYkNGm60JNF7xEW9iy/tzI0gkruWZ/q/Y2kb7IeTYIbo3EsOoSH8L7E2UXY3APHoHMiF9rTux9ZX/7AvS9Q==
+signature: v2:GRsU9adssPLRA4yUYPO+w2ekrowGtqpIaUsbc09YIcq7nmjZstwSdT7cpAfdn9DzPyKCy3Auoul3EtSLsSkoT3KbRbMDC05CqKNr+dnJYznOUy5ZfG9aEWfXw393IVNEonw2jYc0J89w0deMxIyeoPOvy3/Wy3V/mp35SX97SXl2QiudzVfJeJraRm4jO3UbvQ3hu1E6N+80KylEob8Hl/xqz4JTidL2xyDgn0KJeMGTkEfxUmJh/rlmpNiWCx/FBfLFFHPXnq0bDnSbo1ejHwVk7PY2oZHgqE6GxWH8sOhCF+JePT9k8P4G8Oiy8lmhBAbE5peHa/QzzJI7whXUaQ==
 subtype: python3
 system: true
 tags:
