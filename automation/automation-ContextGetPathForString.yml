@@ -1,11 +1,17 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: Path in context to search the string in. If path is not given, search
     will be in the whole context.
   name: path
+  supportedFeatures: []
   supportedModules: []
 - description: String to search for in context
   name: str
   required: true
+  supportedFeatures: []
   supportedModules: []
 comment: Searches for string in context and returns context path, returns null if
   not found.
@@ -17,13 +23,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 enabled: true
@@ -35,7 +42,7 @@ restrictioncenter: {}
 runas: DBotWeakRole
 runonce: false
 script: |+
-  // pack version: 1.22.52
+  // pack version: 1.22.83
   var path = args.path
   var str = args.str;
   var flat = {};
@@ -65,7 +72,7 @@ script: |+
 
 
 scripttarget: 0
-signature: dbl5BWNkDr8fg96Xv+Daa83QlEEZfUespSWiR+AaITmkn8wDTbeHUSD8Gu4r6tDkml8ZHIoanrMD20LuL7v1izVnY5rn1BfG5t7LgV4BCO1sLDkaBavzZhQrCtLpcWUigPzdsRfwSuILx4cABpPxescSaaZkAIJzmF6avoP4aXc9wGvMSWGC/89ujp5Phu3dRxqED7Wfmdq2xQiG35gCDuDijZxQkSs/Qmb0ZDtB9wwxIvYrv7mjdHX6WUi3KxHQQ5ca2SHWG1N6uWbLGXV28g3Y1XzgYyAlZlGM1yXC/K/JT011GrBu5hstwuO2iw0jaXJN+r4VRedMSo/bqHnezw==
+signature: v2:Ir2dDcYC2+a+P9RTXo4sxIR6Dhpr+6OMDBP8kaj/I5kR0k8WAZa8/sjPPwcSYLQiIajKBbhCULabjJDCyvSlyUEVPUfbIOgL5u1dsrsqrFFxMxb6H1NdWmi0N1hWHKeSypYBxDICssioWF+3tv2tk3lfgHM8XO/z3CLZjtJt+E5ZMnywFpdua4xWwzPXLCYgjjGeFknhKNduaEr1XqbXx+tZZ4N3BtMzniajdBuPjQ4n7R0ELA5fgt3LKm5rRdMdpKIRHlfHIZP18VU2UiBmIpjq84moPt9uNgocdVYs0bzPQ8Lep4T65Wb38hoCI4p0NxZkt5rwLtDdeWsx95ig7g==
 system: true
 tags: []
 type: javascript
