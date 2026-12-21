@@ -1,8 +1,13 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: Entry ID with the Email as a file in msg or eml format
   name: entryid
   required: true
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "false"
@@ -11,16 +16,19 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "3"
   description: How many levels deep we should parse the attached emails (e.g. email
     contains an emails contains an email). Default depth level is 3. Minimum level
     is 1, if set to 1 the script will parse only the first level email
   name: max_depth
+  supportedFeatures: []
   supportedModules: []
 - description: Use only the force encoding when parsing the message, e.g 'iso-2022-jp'.
     Relevant to msg files only.
   name: forced_encoding
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: All files
@@ -31,10 +39,12 @@ args:
   - All files
   - Outer file
   - Inner file
+  supportedFeatures: []
   supportedModules: []
 - description: Use only the default encoding when parsing the message with the detected
     encoding fails, e.g 'utf-8'. Relevant to msg files only.
   name: default_encoding
+  supportedFeatures: []
   supportedModules: []
 comment: Deprecated. Use ParseEmailFilesV2 instead." Parse an email from an eml or
   msg file and populate all relevant context data to investigate the email. Also extracts
@@ -50,13 +60,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 deprecated: true
@@ -149,8 +160,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('ParseEmailFiles', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
   #!/usr/bin/env python2
@@ -4060,7 +4071,7 @@ script: |
 
   register_module_line('ParseEmailFiles', 'end', __line__())
 scripttarget: 0
-signature: QRkMi9h/6AH4OX4ydXgcxk3p0bcCUVO7ZIITx/EnV8TdSempS8TuAdS4AZvpL2yLzAN6kidDzgYTToI0XgNwlVVcx0/zC3EW7kHu2wNzUJa6Vqfiyg/DjHOl1INAk8WXGw7FdyKe2DFItuSdTJ/kK+uz0XdBBCqGji7yrAzSQgYxZaNXLpahdWwKr/1zbbT7vk9c2oiljZ8l4UWDCDa20gEjKYk0JJVBF9qVOdwQjjMhaeFZVwzD/OTwa+nkAkkIwNU4iLy+jMLukIME772+/lc231xooYNi3Yf7dvwNXHzBk27gxcXMujp0CpNGuz7PZHWEfIL0rfmo+SrbUSixgA==
+signature: v2:3dl7hMjj273n9brApAVwysScWbuVk261ikvVUtznA3/8jjLbrR/ydaeFWCzQCdj5qFlTrIc3GwBOiRqxwjlkLHrgB0m0TndsGYBEBIKi5dp5gAeP/PTgzubUEOI06YuBPyPUmKAq3KPKd+iKr/LeuWtpoq04wmHIIVm/lYY2TLuzFi7L/L9NCvDGO9wRRZebUcXzhWgxusz41dKLq3vEwXQiAo4zBPIvyFmK+1awEuE8XidbahgZJ0KeU8XgvFzJzTn9gHaqVm0av2aV6AV4A7QqQCLEyGgRNNsJVykF9MeTuKfKa9KJdTEE8hM+1GfDHaY6BWts3wPCeGHlRvNFyg==
 subtype: python2
 system: true
 tags:
