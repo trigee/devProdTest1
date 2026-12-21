@@ -1,36 +1,46 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: Alert ID to get the prediction of. If empty, predicts the the current
     alert ID.
   name: incidentId
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   description: 'Comma-separated list of alert text fields to take into account when
     computing similarity. For example: commandline, URL. Note: In order to calculate
     similarity, fields must consist of a minimum of 2 letters.'
   name: similarTextField
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   description: 'Comma-separated list of alert categorical fields to take into account
     whe computing similarity. For example: IP, URL. Note: In order to calculate similarity,
     fields must consist of a minimum of 2 letters.'
   name: similarCategoricalField
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   description: 'Comma-separated list of alert JSON fields to take into account whe
     computing similarity. For example: CustomFields. Note: In order to calculate similarity,
     fields must consist of a minimum of 2 letters.'
   name: similarJsonField
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   description: Comma-separated list of additional alert fields to display, but which
     will not be taken into account when computing similarity.
   name: fieldsToDisplay
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   description: Comma-separated list of alert fields that have to be equal to the current
     alert fields. This helps reduce the query size. These fields are not part of the
     similarity calculation.
   name: fieldExactMatch
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "False"
@@ -41,24 +51,29 @@ args:
   predefined:
   - "True"
   - "False"
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: 1 months ago
   description: The start date by which to filter alerts. Date format will be the same
     as in the alerts query page, for example, "3 days ago", ""2019-01-01T00:00:00
     +0200").
   name: fromDate
+  supportedFeatures: []
   supportedModules: []
 - description: The end date by which to filter alerts. Date format will be the same
     as in the alerts query page, for example, "3 days ago", ""2019-01-01T00:00:00
     +0200").
   name: toDate
+  supportedFeatures: []
   supportedModules: []
 - description: Argument for the query. This helps reduce the query size.
   name: query
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "1500"
   description: The maximum number of alerts to query.
   name: limit
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "False"
@@ -67,6 +82,7 @@ args:
   predefined:
   - "True"
   - "False"
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "False"
@@ -75,14 +91,17 @@ args:
   predefined:
   - "True"
   - "False"
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "0.2"
   description: Retain alerts with similarity score that's higher than the MinimunAlertSimilarity.
   name: minimunIncidentSimilarity
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "100"
   description: The maximum number of alerts to display.
   name: maxIncidentsToDisplay
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "False"
@@ -91,6 +110,7 @@ args:
   predefined:
   - "True"
   - "False"
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "False"
@@ -100,19 +120,23 @@ args:
   predefined:
   - "True"
   - "False"
+  supportedFeatures: []
   supportedModules: []
 - description: The minimum number of indicators required related to the alert before
     running the model. Relevant if includeIndicatorsSimilarity is "True".
   name: minNumberOfIndicators
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   description: Comma-separated list of indicator types to take into account. If empty,
     uses all indicators types. Relevant if includeIndicatorsSimilarity is "True".
   name: indicatorsTypes
+  supportedFeatures: []
   supportedModules: []
 - description: Help to filter out indicators that appear in many alerts. Relevant
     if includeIndicatorsSimilarity is "True".
   name: maxIncidentsInIndicatorsForWhiteList
+  supportedFeatures: []
   supportedModules: []
 comment: |-
   Finds past similar alerts based on alert fields' similarity. Includes an option to also display indicators similarity.
@@ -125,16 +149,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.42.22
+    itemVersion: 1.43.8
     packID: Base
     packName: Base
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/sklearn:1.0.0.10866354
+dockerimage: demisto/sklearn:1.0.0.12545527
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -165,8 +190,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('DBotFindSimilarAlerts', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.42.22'
-  demisto.debug('pack id = Base, pack version = 1.42.22')
+  CONSTANT_PACK_VERSION = '1.43.8'
+  demisto.debug('pack id = Base, pack version = 1.43.8')
   import json
   import re
   import warnings
@@ -1502,7 +1527,7 @@ script: |
 
   register_module_line('DBotFindSimilarAlerts', 'end', __line__())
 scripttarget: 0
-signature: BOxpuiY4Gpo6qVg4S36JfObjlt7AOEkgbmY8sJbY6g2pc8z7+yQ87+5g7puqhaf5kLLBmqxQCzQ9jp4zFpXHC/L2GrNevB4hGziQlSs2Az6Xr97BGbP9QM7zkh1TKdwZ9UdL5eHHaRj2D3tpDqdPZGTbsjWU9Cd8+kXZzi5Jq/FSdmvj22uByCuWkpitxeP7CqqIPGmQPD/qQN7rydaUA5iWn1P3i0Hmj3rbyamnG5/v2u5p0WGK/Bewa/qxPfBqFX5VcmdBAo7uEtmtzCg9CAKiZSoYmFLw48tGUnCokSh/8WThun2GXKNEQ/OPzWjL423az29vpfQPB4nx3VdDHw==
+signature: v2:ig2K2dYhvhowSgd70IfQKkSJPg7hJ1v5T00Fn5jO1Tn28Ti4v7Wm81mo0Tq4KPwEuC1bXIITQFWyUOcVIXtR1d92xbSZTqWfn62SKqhSyS92T3cJ2P+K7v2Oo7LERf3r+imEK1lq1DAWtz+gcyYLJQpDJ76SKN2Vk+Nmu6Eq9jHUytmOn0z5ZmkxExxOvLpnZU+u43mAdmXCiNCD2rtCyfPKKZFnrW4X6aE2TLwr5c3uX77/VYY8KVAz8zDJ/ZaQXbhwyGC8HcKZu/k8cbQ5JJIC24RQpHf+DGmUHp6aDxm89QtxiUo2CPEsnBMNa3syqGcLG462vzuqRjGdzH1kgw==
 subtype: python3
 system: true
 tags: []
