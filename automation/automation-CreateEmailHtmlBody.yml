@@ -1,16 +1,23 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: The list where the template is stored.
   name: listTemplate
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: Context key to store the HTML body.
   name: key
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: Values object provided as stringified JSON.
   isArray: true
   name: object
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "no"
@@ -19,6 +26,7 @@ args:
   predefined:
   - "yes"
   - "no"
+  supportedFeatures: []
   supportedModules: []
 comment: "This script allows sending an HTML email, using a template stored as a list
   item under Lists: \n- Cortex XSIAM: Settings -> Configurations -> Lists.\n- Cortex:
@@ -35,13 +43,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 enabled: true
@@ -56,7 +65,7 @@ restrictioncenter: {}
 runas: DBotWeakRole
 runonce: false
 script: |
-  // pack version: 1.22.52
+  // pack version: 1.22.83
   /**
    * Creates an HTML email body by replacing placeholders with actual values
    * Supports different Cortex marketplaces: XSOAR, XSIAM, and unified platform
@@ -251,7 +260,7 @@ script: |
       };
   }
 scripttarget: 0
-signature: ngfjRec0sJ3LfW46QqO0s4p+tMUw0/tiu40fUIZkWsw86HKKTVl/cCWSI80moxFYkMU4D9Wue3YkdxHE736bRhBIx9nVCIhFP5Ju1hxfHH3TnyOcH0Rx85XXa+IeuKrxQw1AfvRGr5AeNgvS0OVR3vzgKc7TrwfaNOMELPtI70yItrpkU5vWV7zitk1E6bQfRazqSxBb4kxjlPQQ6cB7c+153oClN8ghAwFUzwaXeqbLslmKblGfeEaAGX0G3cs2WuWy09+eTeDPUKJRBNV5qcj2jBvA9+O18HMdVStUHnMI1IRYMwNt8/V1i+GcE+98i+30U6uOEZ5lkO9BEJIQEw==
+signature: v2:i5plIXefBHoJbX0P+NiECnAZGRsGrCHYPGfdymGfvg4zA0vIeD21Y/kJjWUs9euh75UfLOyLWnj/XkhjOPftXPDj3SVUbhvNKPiJjCSrVusA70vvcMOryJAUoyy/fbBKH/1st6A3fT2u7ZUSGkTVi06xrXprjL89CnUGoJjhZfdluQ0rTQKDuQjTfGt7RJEzGDwiIA6sKPnjtxJqZdi5DutLIU4AOcDJ0MdnxZelcXyEHafbFttTvVrP7E/vDFMQzO01AVsmpb8ewblMxqzNOh+xmRcYdXBRKyO2Pxiw4q+58xQtMObA9juolt9BjPM6iAheiu1JBxXISMSrYPdG9w==
 system: true
 tags:
 - email
