@@ -1,10 +1,16 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: Value of the indicator.
   name: input
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "0.3"
   description: 'Malicious ratio threshold to set indicator as suspicious. '
   name: threshold
+  supportedFeatures: []
   supportedModules: []
 comment: |-
   Set indicator reputation to "suspicious" when malicious ratio is above threshold.
@@ -17,16 +23,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 6.5.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -40,8 +47,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('MaliciousRatioReputation', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
 
@@ -93,7 +100,7 @@ script: |
 
   register_module_line('MaliciousRatioReputation', 'end', __line__())
 scripttarget: 0
-signature: JFXhCzgPFo46rAIv8fNLokp+oHaHFwALeqEIzLbTwKbXTv4uhTPCqIeNmIh7aezERBS1fq/Ez7PwkegroEJ/iwpmpoa8o56jOO04H5wNc5FE6OtOUh7YloyDnZKkCLo26UzYNISIXB0lwn429UOUNM90GxzU0MLbsZPkyE1oeEQBLczRSH8bdv9Xv9dNOOMqs/v/OayIphcMXDRmx3gZj8B3VvnALs6mRofX+VJ3ahod1ULsKvkkP1qQ6AK1CKleHPLAyHB5bOBFYeWUVKdmzFlaz18uT+QyIJ6brq/va8ZQR7RbU13vac+nDUGNyFaYs866xfVc0MruRMjM188BPA==
+signature: v2:sYHxML6RMOMedbM7ir6BZl+VqA7Rx3LKUD62aqplfifJPVxcTsj8HwbZqYxT9JFv7C2i+nBxU7MQCn8cXq41RMnr76r9vS3V4TnQdK2uQDvipZEyrjXtwkINxQrJWAco0enu9p/12q2XioXcqWjE8i2WfdfLpFZwY6D2HPr+fvE16af2ncZypD/R8YoUNSNG/CyPHwA72Aj+eAZzLGP1dBXxroWnmuievrZW7T/SRV1tUxHTA0zZjAyx2U2SvUAY3WX1wWOTEbA++e9N1kWntgYkWHiROCIpIYFFEhtCGDYY/8D/nb6DTEN4xu5GKWUG7g362lhK4Tzwq68a0X3YPQ==
 subtype: python3
 system: true
 tags:
