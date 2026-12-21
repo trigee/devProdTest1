@@ -1,8 +1,13 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: The optional list of roles we want to assign users from. Can accept
     arrays or comma separated list. Leave empty to fetch all users.
   name: roles
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   description: '(default: random) You can pick how to assign the owner - by random,
@@ -15,14 +20,17 @@ args:
   - less-busy-user
   - online
   - current
+  supportedFeatures: []
   supportedModules: []
 - description: When specified, the provided user will be assigned as the incident
     owner (optional).
   name: username
+  supportedFeatures: []
   supportedModules: []
 - description: When specified, the user of provided email will be assigned as the
     incident owner (optional).
   name: email
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "false"
@@ -32,6 +40,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 comment: |-
   Assign analyst to incident.
@@ -50,13 +59,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 enabled: true
@@ -68,7 +78,7 @@ restrictioncenter: {}
 runas: DBotWeakRole
 runonce: false
 script: |
-  // pack version: 1.22.52
+  // pack version: 1.22.83
   // returns true if the current platform is XSIAM.
   isXsiam = function () {
       res = getDemistoVersion();
@@ -187,7 +197,7 @@ script: |
       };
   }
 scripttarget: 0
-signature: eUDQugo+m93znnQ9dFVQnfmZQvKCHc31sD7HrjkDlfru4tjiYcQv9QuFJP0t05QeiRMo+dQdntaY199+Sz88C4knoc2xHNviyVLzrdykqxKcjRjtOJkLGEiJA+MuzrRpXRysw4O90RJbn7Fc+PUKkPIrgGT8zkQ8GhJ5KYTuWR7gY6vl4Uj9Lx5KSIYsgxDlzjKLsQ+JJ+DHIPqg3ynAH+7Oe0jRoA5O/UK1sPSFSASBSCGRy2bs5mihezWHpC4jIYkCt8K3uOO8fGI6llVMofR2TJqeGydoEr3RBw8rsT3xwcX20IbJ5XXJcVgp8/TYV0xjDGB4v5qnduZ27cFBeg==
+signature: v2:2Muq9y4svDYq8ohHv6QHrOeCPjtrIu2DxW8RviiBDBqqynP31L6NukUEmqrO+8hiBbrjWJiiKrf00rbluFI3WfIdM7kNpM6RrZhpFxctTMGAcITo2FpsfDalCBtsTFg8XMK9v1BGP+JtgbRuJHBKao50Z73WWWDqVhsM6H5d6OrozJO84vyDikM8e4V7eBjlyIttze3h/oqzGchds8JrUdYmLykrwJmel1zFv1hFTj+2BdgYe5AK601KETldsKPxyq2T/AqPpBJ2+l49j4Jd6dsZy4FVnA+kd9FDFuF8lzOrrKF4Hr30IDzZtlyGg8mejtbHuw3SHYBDQqJ/8lCJng==
 system: true
 tags:
 - Utility
