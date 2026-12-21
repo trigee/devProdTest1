@@ -1,3 +1,7 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: 'A comma-separated list of entities for which to search for relationships.
     For example: 192.168.1.1,192.168.1.2. The search applies to both entity A or entity
@@ -5,6 +9,7 @@ args:
     relationship arguments and all arguments will be treated with the AND operator.'
   isArray: true
   name: entities
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   description: 'A comma-separated list of entity types for which to search for relationships.
@@ -38,6 +43,7 @@ args:
   - Campaign
   - Course of Action
   - Infrastructure.
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   description: 'A comma-separated list of relationship types for which to search for
@@ -120,10 +126,12 @@ args:
   - variant-of
   - detects
   - detected-by
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "20"
   description: The number of results to return. Default is 20.
   name: limit
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "false"
@@ -135,6 +143,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "false"
@@ -143,11 +152,13 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 - description: Use the searchAfter token from the preceding response to indicate the
     starting point for retrieving the subsequent batch of relationships.
   isArray: true
   name: searchAfter
+  supportedFeatures: []
   supportedModules: []
 comment: This automation outputs the indicator relationships to context according
   to the provided query, using the entities, entityTypes, and relationships arguments.
@@ -162,16 +173,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 6.2.0
     isoverridable: false
-    itemVersion: 1.42.22
+    itemVersion: 1.43.8
     packID: Base
     packName: Base
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 engineinfo: {}
 mainengineinfo: {}
 name: SearchIndicatorRelationships
@@ -230,8 +242,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('SearchIndicatorRelationships', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.42.22'
-  demisto.debug('pack id = Base, pack version = 1.42.22')
+  CONSTANT_PACK_VERSION = '1.43.8'
+  demisto.debug('pack id = Base, pack version = 1.43.8')
   import re
 
 
@@ -382,7 +394,7 @@ script: |
 
   register_module_line('SearchIndicatorRelationships', 'end', __line__())
 scripttarget: 0
-signature: 0JRi8gY856yy9wVDBN/A0Wdisfs2Fk/cndnkkXat/kb4pL4UO2Ms0BcSUEhcXm0rqHahPuiEcqnEVibZHXLak+y6HPfS7tzC3FooMTcwkdC0xvranMR772tDr4Pv8IqEQTUzkyNiv6KWjOvzSFNosv81EpBj7ZBode9kekxEeOPqMNl5Tnkk/PjtFp/o2/yz8v0XcMwzPl8wl9WHTXLOndJbVasW0C8Rxdg8spbxSvVL9HGgViqXnmgKmexWkE8yMVB0D9LMuiIlfREe8sZ18/Diw59vdTVqK9SJjyCgNtnFwGFwX4xsHU/9IkMrYTNeNU3Qo/+p0XpL9qrnocE2Lw==
+signature: v2:ItZ6WJdHcjne29flMWN9qkk5UcLYWIbwgniMeo1nBph2j1aKSFdKF0lNwvaM/XbSBiqhjWwb9bhChEWatxSj3xEbRpCkqaETLTA6vthviF7Tscman9KPQkZbzRW/ikFynQeOaqI3TBbbJHw8gGFE7wYWkT5GAKF+W1mNbj4LYPR23FyVvOxtgj4iqmFL1DBmshq8kP13MPaDSoMWtaRhGuB9XwXu7zMkbK5W/jyPk+uIpQ8cQr3tPXAHZfXto4bVQ3RLjq6Esy5fSwL01pNQBMSleyV4puwpqQVNKRgNH9EZXrilu/LQUOrZ4oUyJYQZt7ul5rXgqelxMy1HH1AExw==
 subtype: python3
 system: true
 tags:
