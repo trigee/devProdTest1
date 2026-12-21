@@ -1,32 +1,42 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: A JSON array of indicator values to filter the search results (e.g.,
     `["1.1.1.1", "8.8.8.8"]`, `["https://unit42.paloaltonetworks.com", "https://t.co/i/adsct"]`).
   isArray: true
   name: value
+  supportedFeatures: []
   supportedModules: []
 - description: The expiration status of the indicator.
   name: expirationStatus
   predefined:
   - expired
   - active
+  supportedFeatures: []
   supportedModules: []
 - description: The type of the indicator to search can be a single value or a comma
     separated list of values.
   isArray: true
   name: type
+  supportedFeatures: []
   supportedModules: []
 - description: The IssuesIDs that are linked to the indicator can be a single value
     or a comma separated list of values.
   isArray: true
   name: IssuesIDs
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "25"
   description: The number of indicators to return, defaults to a max of 25.
   name: size
+  supportedFeatures: []
   supportedModules: []
 - description: 'A comma-separated list of indicator verdicts to filter the search
     results by. Options: Malicious, Suspicious, Benign, or Unknown.'
   name: verdict
+  supportedFeatures: []
   supportedModules: []
 comment: This script searches indicators by specified fields.
 commonfields:
@@ -37,19 +47,20 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 6.5.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 dependson:
   must:
   - findIndicators
-dockerimage: demisto/python3:3.12.13.10116658
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 internal: true
@@ -82,8 +93,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('SearchIndicatorAgentix', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
 
@@ -350,7 +361,7 @@ script: |
 
   register_module_line('SearchIndicatorAgentix', 'end', __line__())
 scripttarget: 0
-signature: kzDQscBJZgK0rXhvFryyRvHNOR/tRyhaUaijAlkIBPElH1guRElNe+CXSS+g5nLshJ94IcRhGhPAa3PIhPRy0/ZFX0bpZHWxWhIQIDDDxB8FHFdGZCCYr9vQlOpfqtd6n2sIQFI8shHdtf/X1gVUduCnJ3Zvg1CKnubLJzft6sVif6YM+DdGMmD25XkB3hj5r1p2jAtxsxD+Ro6wQRoR9tJsdA8fOkgWlCFXADnizQDyO0f3kL9auuq+Phhf+5QN9X5kBHojhHivAgujZr0nRIC0hOOAwA02EnO5PfJIDGj5v3KcZSfe3LppyZntmoB79qAIVRoFDgHDBFIcRr0aEg==
+signature: v2:mUpuUPn5ZAe3HA9b9eKjvo6y2/e+oqmfIcdNzCDyDFmAmdd+fewIdA3f7x/hBcdpfMUlN18tMEEuV1zgeV3rgKEhoyc9dcqy/NLeGN0twpXMsso9hix7IqTwX7SZqvbglfrkfi6kEsCawpiEeVrNQ/wwe735WUiLeiTVUN6/Rra5lp09V77iiGdBoknwIP3SyRU9aA6YQI/9Y/wlV1FRVHrauPezMbITQe7HODhjTdRzioxrojNY6woBsPVTQ/5V6jE2+Zvlqx/iZDnAym2dqf3+FWr9V8qmwC8cP26zI43W0CgxWwqL9s6kheffGPyFTAlA4eYx1VtZCGHZfawP7Q==
 subtype: python3
 system: true
 tags:
