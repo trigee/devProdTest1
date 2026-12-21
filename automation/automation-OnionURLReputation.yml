@@ -1,8 +1,13 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: The indicators to which to add the reputation.
   isArray: true
   name: input
   required: true
+  supportedFeatures: []
   supportedModules: []
 comment: This script adds the reputation to Onion URL indicators. The script is automatically
   triggered when a Onion URL indicator is auto-extracted. For instance, if you run
@@ -16,16 +21,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -39,8 +45,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('OnionURLReputation', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
 
@@ -74,7 +80,7 @@ script: |
 
   register_module_line('OnionURLReputation', 'end', __line__())
 scripttarget: 0
-signature: rOLZuxM86PcdZGhFTdi+l9XO27ZapL9wHa0zc2gQWYtg7ZHQ2tciMDxV1Djsjh5kgYPq/JUw0iVNGvkeC4M0CTqnjGMd2MoE+smu+C2f1CFtQN800n4rGg+WPlizJuaPFnOm1LAfWcL0sKVUpYnBtBM5+lwA+aR///P4TtTQzW+Unxigbexe8zKdvlvXFW/LZPF4ScQyQFXCeEVjADqfEFKz9PuUvYrOp8i8I8oRHJw+lon50V3f2SENPGWtXZrXn66Xxkvfe9gd/Rq8B8kxi0xteEvQ9vxv1wWhkCw923TT9fBTzp6gWbbtiWE2YpeAGw905icXmGuBka25IvGUeg==
+signature: v2:I+9acBY5BwHWFEPUvKqthpDVbeF+kW4n3ILXzMpnuOo52bIUHHb0mXrYewHBb8YRq7yomdTYz7vX3rmbdvX5DJRgnNSjVPGR6jqtQcaSq335u7ZMkGQu4J5/d+ZyvyL4r+Mtb6pTrdN35clRw4U6Q+CX027ro7IAR0MEeCb65I/yG0kvZzTNSVUFcELFAzyABl2Fzgp2ecRCYXuWLb2giwCIbppJt3sYhfNCzeoUP/FasBG7SzX1zA05jnzWtdhGkmi+SjlHNEewahzjyqSnnSbm2giTRTJvT0bCxWogdCpAmi9R/iTVL6px8mex3AEc6X9Hhg11PK9izZ9xrDZqbQ==
 subtype: python3
 system: true
 tags:
