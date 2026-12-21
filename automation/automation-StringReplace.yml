@@ -1,16 +1,23 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: The string to preform replace on
   name: data
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: The regex to find matches to be replaced with a new value
   name: regex
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: The new value to replace the regex match. Pass '' to remove regex match.
   name: newValue
   required: true
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "true"
@@ -19,6 +26,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "true"
@@ -28,6 +36,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "true"
@@ -36,6 +45,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 comment: |-
   Replaces regex match/es in string.
@@ -48,13 +58,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 enabled: true
@@ -69,7 +80,7 @@ restrictioncenter: {}
 runas: DBotWeakRole
 runonce: false
 script: |
-  // pack version: 1.22.52
+  // pack version: 1.22.83
   if ((typeof args.data) !== 'string') {
       return {
           Type: entryTypes.error,
@@ -101,7 +112,7 @@ script: |
       ContentsFormat: formats.text
   };
 scripttarget: 0
-signature: qeFgHniEaOJ2qOJXuYkUz6XAnPhoUFjdNDWCObzWlQTEKoCWYKFFF+drx4UJKXp3OnnpddhvDOhO6P2GBvyIF7DmjQOqHnt48KEd5vj0Mz3ud5LvokD5tckcPQymzAnoK0aLx7xNDLJtqFg1zjcMVSmi80suJkCrCrkT1o1bXiXxGBmODYZczxRshLhLNMwIDelrGhv1pQzIRh3BwzW8oG4mAW6hbFX5uHs9ygEKfhUqmw6yN+Zjm29YQjbZsaOOY/dCe3XKD0D0iphpCNeMSgAxQgIo2jjN1umRdpfVKHoTHe6R9/bbzu3aSj4dHbKm1WRkguvc22dr5GzB++fdVA==
+signature: v2:AComLohl7zo4OThwbRARr0Fwz9R6N9gcEiNHAqzHkLVYzweDX5oqfFODSbGVLTPEYofpFH/u61F/YNMi9McHMb4qipFNTcppKLLa5GO5ZCfewME4rdGE2gqBd9rzTAoDPH4tzl9wJtjSJu3zJBj21+2HW3drg9Ral87F+q4wjSMQUex+kMsVOQeTk5qLnoi2MKI0PZMM4PVZGDR2OptIUFOseljAVcHocAs3V1JImWuUYp7ijRFk9DLFhGhD0q8hXaOif3Y0/afnEQWAZreDoeXraVFD7DuJn6XkhPc0j1fb+jWgK2/mPCrGesDWmOWRSbpS78El/mtweUNaoF5wFQ==
 system: true
 tags:
 - Utility
