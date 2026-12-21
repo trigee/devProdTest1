@@ -1,24 +1,33 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: Additional text by which to query incidents.
   name: query
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: Phishing,*phish*
   description: A comma-separatetd list of incident types by which to filter.
   name: incidentTypes
+  supportedFeatures: []
   supportedModules: []
 - description: The start date by which to filter incidents. Date format is the same
     as in the incidents query page. For example, "3 days ago", ""2019-01-01T00:00:00
     +0200").
   name: fromDate
+  supportedFeatures: []
   supportedModules: []
 - description: The end date by which to filter incidents. Date format is the same
     as in the incidents query page. For example, "3 days ago", ""2019-01-01T00:00:00
     +0200").
   name: toDate
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "3000"
   description: The maximum number of incidents to fetch. The default value is 3000.
   name: limit
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "false"
@@ -28,6 +37,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: created
@@ -37,16 +47,20 @@ args:
   predefined:
   - created
   - modified
+  supportedFeatures: []
   supportedModules: []
 - description: A comma-separated list of non-empty value incident field names by which
     to filter incidents.
   name: NonEmptyFields
+  supportedFeatures: []
   supportedModules: []
 - description: A comma-separated list of fields to populate in the object.
   name: populateFields
+  supportedFeatures: []
   supportedModules: []
 - description: The field name with the label
   name: tagField
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: emailsubject
@@ -54,24 +68,29 @@ args:
   name: emailSubject
   predefined:
   - Subject of the email.
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: emailbody
   description: Body of the email.
   name: emailBody
   predefined:
   - ""
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: emailbodyhtml
   description: HTML body of the email.
   name: emailBodyHTML
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: emailheaders
   description: Headers of the email.
   name: emailHeaders
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: attachment
   description: Attachments of the email.
   name: emailAttachments
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "True"
@@ -80,6 +99,7 @@ args:
   predefined:
   - "True"
   - "False"
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "False"
@@ -88,6 +108,7 @@ args:
   predefined:
   - "True"
   - "False"
+  supportedFeatures: []
   supportedModules: []
 comment: Deprecated. No available replacement. Collect telemetry data from the environment.
 commonfields:
@@ -98,13 +119,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.42.22
+    itemVersion: 1.43.8
     packID: Base
     packName: Base
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 deprecated: true
@@ -118,8 +140,8 @@ runas: DBotWeakRole
 runonce: true
 script: |
   register_module_line('DBotMLFetchData', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.42.22'
-  demisto.debug('pack id = Base, pack version = 1.42.22')
+  CONSTANT_PACK_VERSION = '1.43.8'
+  demisto.debug('pack id = Base, pack version = 1.43.8')
 
 
   import uuid
@@ -1023,7 +1045,7 @@ script: |
 
   register_module_line('DBotMLFetchData', 'end', __line__())
 scripttarget: 0
-signature: iyVOrqYOM3tVMGmLDaUkKPOUPFb+9Y8tU2FU9oChHOKLYWAeOuBnuwwGBzAD5BGRC42HdcbYXwpCPSi4Ti9oDAciAheTOWarJS7adAs3eAOyaVHOrXLI9T1q2Ugc1SMB1K5GcWARpeFH7uoKC9p/SfUrxjrUJQbUnZ5uzcl7xXmXv9RXPnH0GQjSRQY7auvCKzo/rCTFYPlSNb/10GyCvohf0Sy53okTVywdVBqYa7xdj4eU13QmYwlvqer1YYdaZTmpMgpLE376elNFrioif3M6bBrHbUF/d2okF6yjJEEhAwYtXLIdFjVLAcyIZemKV86OyU6gfVukKMGGf0wv1A==
+signature: v2:Nf/mXQF9e1fHZbYL2WCszdxiKp5eQ92W3gZbidxzsc2DW/2NFBDPNPwtqqn7IJj44VdV11DvZoC+H7BezGp7Eqe6PTj4SuDa2x+qQvB/Euveu+LzeFPpH2As32tNUbGf2Bc7N7duDcMPUrlDl4vro+wqh1Ss2/wW21MvMa7IQPYEAkzePMuejA3MbhovtFtnH45Xsj8IcSS7iZJWMQGhSwv9nBqXdlLwWz6l+CU8sZtzxfiootkmfTHFBwZHOuSKM3zSU17WjSjra9grCdubEVXDSrMd8tlBPnGrvNXj+NqMlaF/g4yDYoczQMmbgixFdZl6CLSjw2DlgfydGnG43A==
 subtype: python3
 system: true
 tags:
