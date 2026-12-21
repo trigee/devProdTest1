@@ -1,18 +1,25 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: The first list. list1 must be the same size as list2.
   isArray: true
   name: list1
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: "The format to join the lists by. For example, {1}-{2} joins the values
     for the same index in both lists, \nwhere {1} is replaced with the value from
     list1 and {2} is replaced with the value from list2."
   name: format
+  supportedFeatures: []
   supportedModules: []
 - description: The second list. list2 must be the same size as list1.
   isArray: true
   name: list2
   required: true
+  supportedFeatures: []
   supportedModules: []
 comment: Joins values from two lists by index according to a given format.
 commonfields:
@@ -23,16 +30,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 6.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10116658
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -50,8 +58,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('ZipStrings', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
 
@@ -85,7 +93,7 @@ script: |
 
   register_module_line('ZipStrings', 'end', __line__())
 scripttarget: 0
-signature: L9sJcktNEie4JMRUk6Fdb7xl6bZ4YQI6pRgLDs1gYXK0wJiSW3MRnptWIQk0xy/KMKhMLWec6SJsyGid9L6x4++0CoOjU3HA1N+QccZ+WEykQ43iS8yuJ5SjwDWNkqpsDHP6WQKW+6GwRwt1+kv3tUyO8lg5J8F6a9RAeZD6h7/HXIx664PB66fcDCZTTiNf7II5+VZVl1g1V7CAukBnP4CUz+Tmse4/MbdfjpTNvE6dV4akQdimwHZROU7f4LJ+tuJLZcQHod1RH84FwpEAQFWaT61QUXZt+IZLT4nR7Mf++cFEaAAdSCAj7GeRRP1HA3zTeXDVnhkyD4jp5a14ZA==
+signature: v2:neO3wAtXcMSZ5fmj8CM1476k1Hh4MHEXSWZXp1/DUCKXAH7DXBgOl/rv3NrR351P/b2zf6gcFrq9cW7NgUIOoxZk7XWiR7UOE1jO02YHNeJEepQVp58IRe+j+vvAI+F89gKN5JyASS+FkmDWtxSZ3EB2AVdZuxyV5+1lvbLhAlfYY+bb3an+OSuiOj460JFWLtc+HRW0XOFxnbRZPRVGpbe8BebcVWfnVulw1UMBpwq0z5ED5dtLNt0cH/zP7UPnGkhR9sy40k6izcYeHWVQhL4EYk2zt9amzU9W6cvKBbmxM1tjXhQZ2Y7rKeRkhc/WA3sDrJJ/lKSHY6CRTJAXdQ==
 subtype: python3
 system: true
 tags: []
