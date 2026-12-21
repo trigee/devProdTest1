@@ -1,22 +1,31 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   defaultValue: ${lastCompletedTaskEntries}
   description: Entry IDs to add its output to Evidence Board
   name: entryIDs
   required: true
+  supportedFeatures: []
   supportedModules: []
 - deprecated: true
   description: Description to add to Evidence Board
   name: desc
+  supportedFeatures: []
   supportedModules: []
 - description: Description to add to Evidence Board
   name: description
+  supportedFeatures: []
   supportedModules: []
 - description: 'Occurred time of the evidence (time format: 2008-01-02T15:04:05)'
   name: occurred
+  supportedFeatures: []
   supportedModules: []
 - description: Evidence tags
   name: tags
+  supportedFeatures: []
   supportedModules: []
 comment: |
   Adds provided entries to the incident Evidence Board. In playbook, can be positioned after a task to add the previous task's entries to Evidence Board automatically (with no need to provide arguments)
@@ -28,13 +37,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 enabled: true
@@ -46,7 +56,7 @@ restrictioncenter: {}
 runas: DBotWeakRole
 runonce: false
 script: |
-  // pack version: 1.22.52
+  // pack version: 1.22.83
   if (!args.entryIDs) {
       throw 'Missing argument values for command AddEvidenceJS are : entryIDs';
   }
@@ -82,7 +92,7 @@ script: |
 
   return "Entry ID " + entryIDs + " added to evidence";
 scripttarget: 0
-signature: dlwq4qZHhsxpWhbJiv/diBOdNnyx3xBWCQRXD7WW+wM3m1GIlUVkjusB7GG/0EiJa4C5Ue8g2qu+JcjjAaQR+d72cVy/X8fZ5hU8AuA9JZPbnIXy8fFdPgpxtQe0IU1Soyf9bYo2gg6/VikWaeu3ocPMbBTivgjqQlF9zqPdTf4dbHTMyxReFaU0OEdDjO+zG++GDxDXMlkkymtaHtcHJpalf8hfTbGeyVDUdQXCmA5qmXry3UpKdpIxjAZnc6THpKgwvfLEAKK+DTnRdL7DiEkJH0F0HD9pKRPOBjCxQ6czDA+AFQZKbogXuNvA7qf6Ma6SYNM6MziGp7aMDTZMWA==
+signature: v2:EGrB9+uTYUqL0yWO3vQOws8Mh8U0YCf42V21CuvEou4vQ9IpQTB/aCObn5LlWM/OHJcXi1NUxLSwz6Gt7ohfr7k26caB8W/rZs8uM0/SJeGCYjqj16wnv/Ey/SF2lIeyWJw0t/Ti6uhy1kvLkfo/WYa9MYpwRokxFjiaxmCtSK2o3m+XaRcVZc4+UpaTirS0sgFSbdUg6ofLFkatnnYy5ghQNk8yinCaXAwgg/SSEAmBCwi8ntenQ1+VY4+rLaZ1KN/wZHes2Qw6C+QX8jhOw+hGL5HYFqs5yjNicnkP6BdIlDVV1C8+oZRStH4HcMFM2IRhIEQcwY37DMtQ2mLBHQ==
 system: true
 tags:
 - Utility
