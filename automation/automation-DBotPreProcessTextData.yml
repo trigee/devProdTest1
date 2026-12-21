@@ -1,23 +1,31 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: The input file entry ID or the file content (as a string).
   name: input
   required: true
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "15"
   description: Sample text for which the total number words are less than or equal
     to this number will be ignored.
   name: removeShortTextThreshold
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "0.99"
   description: Remove emails with similarity greater than this threshold, range 0-1,
     where 1 is completly identical.
   name: dedupThreshold
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: emailsubject|name,emailbody|emailbodyhtml
   description: A comma-separated list of incident field names with the text to process.
     You can also use "|" if you want to choose the first non-empty value from a list
     of fields.
   name: textFields
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: json
@@ -34,6 +42,7 @@ args:
   - pickle_b64_string
   - csv_b64_string
   - string
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: nlp
@@ -42,6 +51,7 @@ args:
   predefined:
   - nlp
   - none
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "true"
@@ -50,12 +60,15 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 - description: A comma-separate list of fields inside the JSON by which to filter.
   name: whitelistFields
+  supportedFeatures: []
   supportedModules: []
 - description: If non-empty, hash every word with this seed.
   name: hashSeed
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: pickle
@@ -64,6 +77,7 @@ args:
   predefined:
   - json
   - pickle
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "false"
@@ -72,6 +86,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: Any
@@ -91,6 +106,7 @@ args:
   - Italian
   - Dutch
   - Other
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: tokenizer
@@ -101,6 +117,7 @@ args:
   - tokenizer
   - byWords
   - byLetters
+  supportedFeatures: []
   supportedModules: []
 comment: Pre-process text data for the machine learning text classifier.
 commonfields:
@@ -111,16 +128,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.42.22
+    itemVersion: 1.43.8
     packID: Base
     packName: Base
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/ml:1.0.0.12042988
+dockerimage: demisto/ml:1.0.0.14942575
 engineinfo: {}
 mainengineinfo: {}
 name: DBotPreProcessTextData
@@ -143,8 +161,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('DBotPreProcessTextData', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.42.22'
-  demisto.debug('pack id = Base, pack version = 1.42.22')
+  CONSTANT_PACK_VERSION = '1.43.8'
+  demisto.debug('pack id = Base, pack version = 1.43.8')
   # pylint: disable=no-member
   import pickle
   import string
@@ -165,6 +183,12 @@ script: |
 
   ANY_LANGUAGE = "Any"
   OTHER_LANGUAGE = "Other"
+
+  # Classes allowed when loading a pickled input file (list of dicts / DataFrame produced by the DBot scripts).
+  _ALLOWED_CLASSES: set[tuple[str, str]] = BASE_PICKLE_ALLOWED_CLASSES | {
+      ("datetime", "datetime"),
+  }
+  _SAFE_MODULE_PREFIXES = {"numpy", "pandas"}
 
 
   def hash_word(word, hash_seed):
@@ -409,7 +433,16 @@ script: |
       elif input_type.startswith("json"):
           return json.loads(file_content)
       elif input_type.startswith("pickle"):
-          return pd.read_pickle(file_path, compression=None)
+          with open(file_path, "rb") as f:
+              raw_bytes = f.read()
+          try:
+              return safe_pickle_loads(raw_bytes, _ALLOWED_CLASSES, _SAFE_MODULE_PREFIXES)
+          except UnsafePickleError as e:
+              demisto.error(f"Security: blocked unsafe pickle input: {e}")
+              return_error("The input pickle file contains unsafe content and was blocked.")
+          except pickle.UnpicklingError as e:
+              demisto.error(f"Security: blocked unauthorized class in pickle input: {e}")
+              return_error("The input pickle file contains unauthorized content and was blocked.")
       else:
           return_error(f"Unsupported file type {input_type}")
           return None
@@ -671,7 +704,7 @@ script: |
 
   register_module_line('DBotPreProcessTextData', 'end', __line__())
 scripttarget: 0
-signature: RruuQC+5x6I+yLbgP6V3LQeyx5Ow5N6R3ZP1Nw+GMD7iCw8HAuNAHEkT6C3unLCsrkYvX5wKANrB/B79m1GCxCDcQLT+SFYuvkt7tjvH39sHpK3JTyZ21hPHJDcTnfjQNnqzcfTBwjmqSOntQ1tooAHX+XwtKOjrmx9z+uH4hDotigaSeEIf2Vbks+UAAsENQHsj2nGPO1z1r3jwXtoa6NPUHcl9yI3lc9iHofXGNU8BF/mI4587FvQZ3nr7LqbrCrYHQfA5Vtph1URuyeujkFnlDNDw0QRdGprmyPxbkEo7TXyn+4LkS8Kj0JYYIIlMvqLCTsuGbmGJeJj+ky0NBQ==
+signature: v2:RHZ8PNpAt9M3kuGExGP8djpUSYdHfHhe+zSkcOvTpzj6UcNO66GvVp4UOTSwpU0Vzyk18sAvQvghRXk8XDGZUKOw+504WnuSKZiP25ZUICNOR9Y7ZpXRSmilcebxAZm2iK/GH/1WTDj+Wcm2glpXUGyXnrTROr37K4GNUAEgfj3xYPvyHFfbkLE3FKkfwpxswoFPn3DApcFY1Va2dEUQbMlAKApo/gqJQSDT7QGN7HREwVH7JDfdIMDTkk+gcudOOvhWCpVhWuvK3QU5mf4nHfNVSM+JMjIbUVM5xw5rTTzPw9jZJ7SttZtt/vZQ0as9wWjBspycIu0fb0K9PyCs8Q==
 subtype: python3
 system: true
 tags:
