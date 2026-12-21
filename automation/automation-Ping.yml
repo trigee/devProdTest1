@@ -1,8 +1,13 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: Address to ping.
   name: address
   required: true
+  supportedFeatures: []
   supportedModules: []
 comment: Pings an IP or url address, to verify it's up. Note - On Cortex and Cortex
   XSIAM, the script can run only on a custom engine.
@@ -14,16 +19,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/netutils:1.0.0.11867191
+dockerimage: demisto/netutils:1.0.0.14788468
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -56,8 +62,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('Ping', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
   import re
   import subprocess
 
@@ -99,7 +105,7 @@ script: |
 
   register_module_line('Ping', 'end', __line__())
 scripttarget: 0
-signature: Gh5px4atUuUladbTJvAx47QwY5O4V+sJX74ICbGuPKAqoPa2n6g7SOT2tyxAOX7ZoUzHe5yc/ejnfqiZzfX7iOceuahwqgyYWcV3O3fYMPxUJyE/ZJb5sMAX6LvIGLlY0dDkVUp4uzErup2I9p2RyUsraYVC2RXPpapWJE0VIIxSY5PdsCw4e6fmC79A9S5eY93i5XbHyrUvq4hasleTlc1T6GGWMYp5Mj7+KUfZR9oPFN2tSz65xy6bts5hvTDJ5m89gukiPmnaePz+RU5XTldWPDcSv3Bv/Ah3+fI7o+zITZ6ljZxRra1B/M8Rg2KKZC3zReVcTOSjEpC3lGbB/Q==
+signature: v2:nJsA4WX2wvHaQavud/bfmje3/l13I3V/FTkavD3xnjzzEPnQ6TCMNTCMFaPh64JVY2D7j/KFSSONc9mj/lYEhpnGFjkyXBKOyjlebyyvirJmuwZF9vKv4SkmCqx1+0Zsiv9iQVW1I8vXttjMbESe6Iz9b+/0DAwJbahF1EVZEkMg6pl4kUV/H3nyhOZKHPndBs2CbV4vzPNwEDASCqa9fuDBezfP3Hk6/HcbQEcFy9PQaiLnCysw9Kc/32SU2AKRu/FfY9byEI9qlZisXr+cp8ssKxeqi56xbXX7imnZamKq6sVg+82UTuIQsF/A74KvSBUvMQRvY4bYwnlbujAXYw==
 subtype: python3
 system: true
 tags:
