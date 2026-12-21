@@ -1,7 +1,12 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: Alert ID to copy notes to.
   name: target_incident
   required: true
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "true"
@@ -10,10 +15,12 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 - description: Replicate only notes with these tags (array or comma separated).
   isArray: true
   name: tags
+  supportedFeatures: []
   supportedModules: []
 comment: Copy all entries marked as notes from current alert to another alert.
 commonfields:
@@ -24,16 +31,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -47,8 +55,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('CopyNotesToAlert', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
 
@@ -117,7 +125,7 @@ script: |
 
   register_module_line('CopyNotesToAlert', 'end', __line__())
 scripttarget: 0
-signature: odzpKUfWFSoHRut/xGErkTEJPQ4yXuLX4Nw9f39Hc92mIa/usxQVAdbzxggVNm9oz7Jzb4imzWsUuW0VebjWWXMkrOh8T5ZTXabyuBjKfsgtprchWM0J8aqFtpE7b8jkKs2tmn8PHdXfN5I7vIotrD0si5vWqlRaqUF7Q16062IraOROx0Qynyhdx3qLlwpltSgFxgkrGHuuou9ba0W6njVbF/FMqpJXukipCXUJwUNctcYf+1yn3+Ws8q5rlj5yImIvdXoLBtXGiYnZI61EQgJ2DGkN94TkeCWf95DypeNzpxXBjaMldR72bey/M/fx78pKi2FSQk0A1ZhP4JzrnQ==
+signature: v2:qAswMqf7rYEUfZedG97c8FS8wEEM5LJ/t6LHySa/x83IAM0HFmGeDDjnfivfisNrxjshCdTKvxbxubfOABr/DC0TY3gSt3+KQ88Xqj3dw4c8kKwFjYSsap+Qbna6LcjGsWNoStY0StvimOCj3YtmN1I7sG5RcuOj/fjZuIMDn6TZJQ0I12fog+2jMqmTKmsfz7kI4Xfbcu+J+W10FMDxxUIM8hNwMcTEHk1kaz6S+ZUcQnygbOHD6JcUUZxUdUB0m6CNHeJE99xTdpcJUeVMlmeak3wDRE6pHaRnnrrEAdJKeiyNRk/WW+A/26JCGKjgTmtChQlNNM8pnNBgBJjPdg==
 subtype: python3
 system: true
 tags: []
