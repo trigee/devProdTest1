@@ -1,6 +1,11 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: A comma-separated list of identical alert keys.
   name: similarIncidentKeys
+  supportedFeatures: []
   supportedModules: []
 - deprecated: true
   description: 'A comma-separated list of similar label keys. Comma separated value.
@@ -9,15 +14,18 @@ args:
     For example: the value "Email/subject:*" will consider  email subject similar,
     if one is substring of the other.'
   name: similarLabelsKeys
+  supportedFeatures: []
   supportedModules: []
 - description: A comma-separated list of similar context keys. Also supports allowing
     X different words between values (see the labels description).
   name: similarContextKeys
+  supportedFeatures: []
   supportedModules: []
 - deprecated: true
   description: A comma-separated list of Similar custom fields keys. Also supports
     allowing X different words between values (see the labels description).
   name: similarCustomFields
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "yes"
@@ -27,14 +35,17 @@ args:
   predefined:
   - "yes"
   - "no"
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "1000"
   description: Maximum number of alerts to query.
   name: maxNumberOfIncidents
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "72"
   description: Query alerts in the last X hours. Supports float value.
   name: hoursBack
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: created
@@ -44,17 +55,21 @@ args:
   - occurred
   - created
   - modified
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "10"
   description: Maximum number of results to display.
   name: maxResults
+  supportedFeatures: []
   supportedModules: []
 - description: A comma-separated list of similar alert fields keys. Also supports
     allowing X different words between values (see the labels description).
   name: similarIncidentFields
+  supportedFeatures: []
   supportedModules: []
 - description: Use this query condition when fetching duplicate alerts.
   name: filterQuery
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: AND
@@ -64,6 +79,7 @@ args:
   predefined:
   - AND
   - OR
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "yes"
@@ -75,6 +91,7 @@ args:
   predefined:
   - "yes"
   - "no"
+  supportedFeatures: []
   supportedModules: []
 comment: "Deprecated. Use DBotFindSimilarAlerts instead.\n\nFinds similar alerts by
   common alert keys, labels, custom fields or context keys.\nIt's highly recommended
@@ -94,13 +111,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 deprecated: true
@@ -131,8 +149,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('FindSimilarAlerts', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
   from dateutil import parser  # type: ignore[import]
 
@@ -570,7 +588,7 @@ script: |
 
   register_module_line('FindSimilarAlerts', 'end', __line__())
 scripttarget: 0
-signature: ybZFd6RIydYdYHbmwQWojDTfzSBN+oi93pPkEoFlPlAlTl00PLp/ArR19akIMUsKc3tLONsR3HsoOVQQaElFZJ5Mrjd8QVgrbHglvN/fRhSvbjl00Ryc8pLxJbsDL5TpGoIvV3CoguJ91AYCaUL58EiatJ/vbFf0gLXEwHFU7XBIaVamu+GWeR2kT9jVS6b7xOuI6xO3Ot1OmGuy4QH/CtEJTSonF/Ko33EIBLtaDKMOJY5zUyNWpa2Z3PyzBGtj2ewVv9HPF4s7cR1vIdPQNQvulvKH30tKV8X+gy7V1s86XnyOwb+uRV5mfuKHKjg/leaIPsHENtT3r6rSnDnNrA==
+signature: v2:UVhHMMWJAap4iZRGCySmsMh2yn+SkLXX+KuvNl5dphK6kEdJxkFlOjq3ssljJoEEJcIVwS4MUTLHZEI2UWAdyyHjoXpls4CJs4EGI/9hvpPKflEtVS6VU23gSaUNzcI5HG1Y3qAIEm9fTokQeVEaSbnZwDHPifBbmK6SM9uNIb8Jf43z6NDaXsCR1msLICG5S+hjot9BIGzi1GFV++kg7P+KHxz7UUyFk3N0LFjRCaD4XhxuudCk2/tQ/hyv/X+NCaCIDNR21qiJURIBnSnodiKTdiHX9OB5eQvgN1HoEZWmYvnolMPSvNSSVDYnA3PGbSTmYcsyX5K8SMijnZFxDg==
 subtype: python3
 system: true
 tags:
