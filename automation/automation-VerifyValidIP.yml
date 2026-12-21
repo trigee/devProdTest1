@@ -1,8 +1,13 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: IP address or list of IP addresses to validate.
   isArray: true
   name: input
   required: true
+  supportedFeatures: []
   supportedModules: []
 comment: Verifies if the given input contains valid IP addresses (IPv4 or IPv6).
 commonfields:
@@ -13,16 +18,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 6.10.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.11879924
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -41,8 +47,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('VerifyValidIP', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
 
@@ -135,7 +141,7 @@ script: |
 
   register_module_line('VerifyValidIP', 'end', __line__())
 scripttarget: 0
-signature: Y7/IxcJv9E7HQWqb9mBDwdWcGBJVvABYCNxotOZE2x2ih8yaiwZvqd31P3DODXu26eiXcsGC2cIQBYRYvanoCqxla39Cr2HLWxg5j9IwACIWM08g2Y93T5GpY0MjXBZtihh7MuQFflAp0LYAxXEW0xZSDHGl7P/aUJS+NraETP6oV4sPhQKnXd9Wx2RBqF4j2WlLUwt9yY9G2Uc+jh1Ck6PFELvlhHGZHT6C1q+W7+79LZLw6dsZqhhEuRGgdu3bpWY2umtgdqeHH6FeeJGlDA+AEgCLFpxQ0Dczokks2uo9jY8WSA2QAVOpVAHOFITjx1ZR6SvfDfuukqJ7GUP3/g==
+signature: v2:sP+jC3WtzzaPCwHwF80rTZARQp0NarteNy48uDhCkl/2oawpPuId9p6C9gZT3P9O0fwsNuZk/BC4AmoV7YXnsSEtujT7GCCITWq9l6DdsoFhzw4uXuZf9sbUa1m0uAneJ841CgAvaUWKfMxpIeLasQ6BTS09KycJFIRiN01bR5DfAJ2PGGcSjJhHNONJy8Aoi176BmhWYXGrxXa5bJ8lcqbHGL9KYV3VEr6Hbg055Lc9CH9s8fHNWwDMBOUzkowj5Lo8q3IZnkjxJk2UFyaiF637zwtuILB/R/2yI8js33nOOeT7Y+7H2FcOzyMibVEFrNkthQPQA6naxyJPq9KoZg==
 subtype: python3
 system: true
 tags:
