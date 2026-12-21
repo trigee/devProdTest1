@@ -1,7 +1,12 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: Data to be encoded.
   name: data
   required: true
+  supportedFeatures: []
   supportedModules: []
 comment: Input Text Data to Encode as ASCII (Ignores any chars that aren't interpreted
   as ASCII).
@@ -13,16 +18,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.14.13053055
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -40,8 +46,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('EncodeToAscii', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
 
@@ -70,7 +76,7 @@ script: |
 
   register_module_line('EncodeToAscii', 'end', __line__())
 scripttarget: 0
-signature: kuc3MglBmUgsb0SzmA4JGmgQDRjnLyLabX8jrBWgNl2UBVpaE2Oq9qhWe92P036ltNdGXyjx1RIKOmRG1WPj4kDXrcduvq1c1VYdW26tHmHJ46/QqXJY4SRSSk6M358HfIta8IVBEkTUSUX56q52k2+Nt6VGRH5SbHSceAKE2gd223gpthiBsrdMSYKv5bgJiaLpwoSN3TBvx9uxLfGkG3stspIoXordbwE5MTqORl6zHJ4t/jGWqoO9ly0EiUpVmQdyqv5Gfu0jUbCwdiMrkl9JxTLvILfq7YtMUGBmnsOFn7oFSgig5NQpf2FY4MvAu+uGrTE3vzTIU5MHXeAUmA==
+signature: v2:cN1TNmuvCsywsydGNkxjAma3Zkk+oIWkrZSJIA7OxjTw4P/7Uhc+QCBR+elN9VYWQ4TFnFxUJWx1hdXBcSep/XgiQAToeSuCxqPlCm9oXZrUgBxdm0rc/EdRYeDTha2NWZ+xIp/JHxakd16pHP7n4Fqa4MwP4Ysr1JuYJhzyeOHSXDbkZa/ikxjUjoaxt6S3dcaqZ2WZa4Q98siYfwahgFqEJ8TfWZPBeft2cgoVWE0eFufMk8lyOTnnM4Bwokpn5aPTJldB5g1TdppfsAQNMYPeSzpdI9xmHdk1CchuewhkXz3jDbQqNT5zJS0zis7X08TR+gbm3fJnyx6ifFjCcQ==
 subtype: python3
 system: true
 tags: []
