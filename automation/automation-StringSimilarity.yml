@@ -1,18 +1,25 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: First array of strings to compare.
   isArray: true
   name: string_A
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: Second array of strings to compare.
   isArray: true
   name: string_B
   required: true
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "0.1"
   description: The similarity threshold to show results for, a value between 0 < x
     >1.
   name: similarity_threshold
+  supportedFeatures: []
   supportedModules: []
 comment: This automation calculates the similarity ratio between every string in 2
   different arrays and outputs a decimal value between 0.0 and 1.0 (1.0 if the sequences
@@ -25,16 +32,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 6.9.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -52,8 +60,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('StringSimilarity', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
   import difflib
 
 
@@ -110,7 +118,7 @@ script: |
 
   register_module_line('StringSimilarity', 'end', __line__())
 scripttarget: 0
-signature: qm8yA7Irrw7TFAKvpbL/m2/VDgvTD7SyME0jUAOPuOvxtCD5137f+qYFY5hDFkbt8C93jZNEGUdCn1Eao3Y5/NmBW+miSQLAW6Yg6W+zDgR7by7kzxz5dD+yHt5PeP/94BVzUNJXeUnxJqR0aCUV1CFl7rzVwRBbPA4iwhqHW26sY3NhhfaXJNMtZ9+OUbuv3sGD42Ke5trynCGPVE7mHH8NgPeguY8osscxQFXqGnqlv2f8NOfa/XMAVDzkkmfHphXUv5xf3Q1mKsa19v62Z9nk30ccckVIFmzmQjcWKhWydAFmWNj4BoomYyyZOgmsX8eQpFprKa/0pHkxbhufVQ==
+signature: v2:usJi6OJ2Q4uENYbfF1kNhWLdAPWjXZ5zuxtbnx3VGlznDKoCKTUQcS/PrC7uM7h4q0XUcbPRrSnHHwCrAR4C7LhSxMbxHu4eF6Veon/9d7axFOTEYbx/Hp9Wd9tdVEgJeo4AIjWg/3XXrGpyNHzEbx6FKM3/PFO6Uopbn9oELe07EzQUOUWRWGxsPsDCMOsI697YoFcNZfiGBaWty45XXsiE7zA4vRG9Pe7yTolg/GjKcgKPdM6I9gNteJKhMN7Lh+p7BL6wR4PbQDpNfyf9ZIeStG6hE7Y+1jQghsN3mzLkL+3sossLibnP2nEv0L4ib1OS8HvT25X5Gvmc1RiNkQ==
 subtype: python3
 system: true
 tags: []
