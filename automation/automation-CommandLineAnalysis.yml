@@ -1,12 +1,18 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: The command line input to analyze.
   name: command_line
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: A list of custom regex patterns to search for within the command line.
     Each pattern should be a valid regular expression string. When using multiple
     patterns they must be dvided by a space, comma, space - i.e. <CP> , <CP>.
   name: custom_patterns
+  supportedFeatures: []
   supportedModules: []
 comment: |-
   This script evaluates command-line threats by analyzing both original and decoded inputs. It assigns weighted scores to detected patterns, such as AMSI bypass or credential dumping, and applies risk combination bonuses for multiple detections. The total score is normalized to a 0-100 scale, with risk levels categorized as follows:
@@ -25,13 +31,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 6.10.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 dockerimage: demisto/python3:3.12.13.12042988
@@ -137,7 +144,7 @@ restrictioncenter: {}
 runas: DBotWeakRole
 runonce: false
 script: "register_module_line('CommandLineAnalysis', 'start', __line__())\nCONSTANT_PACK_VERSION
-  = '1.22.52'\ndemisto.debug('pack id = CommonScripts, pack version = 1.22.52')\n\n\n\nimport
+  = '1.22.83'\ndemisto.debug('pack id = CommonScripts, pack version = 1.22.83')\n\n\n\nimport
   base64\nimport ipaddress\nimport json\nimport re\nfrom typing import Any\nfrom collections.abc
   import Callable\n\n\nKNOWN_POWERSHELL_COMMANDS_BREAKPOINTS = [\n    \"[Convert]::FromBase64String\",\n
   \   \"::ASCII\",\n    \"Replace\",\n    \"ForEach-Object\",\n    \"powershell\",\n
@@ -671,7 +678,7 @@ script: "register_module_line('CommandLineAnalysis', 'start', __line__())\nCONST
   \"builtins\", \"__main__\"):\n    main()\n\nregister_module_line('CommandLineAnalysis',
   'end', __line__())\n"
 scripttarget: 0
-signature: sYVHVkM6CAKoAlPF7QyaaG9VfiuTwZ1U2sNQt1H0Qy2He53kEy2TeZaIoUrXM2nw2FRCmqui5SnPyNZIS92Cx0FKDlUI4oCFN1GLjrXU0sdPZrAJeYLKCgnrbWfggL/8/wYo18lEwI/vh2TpSourYyNLpUdeFgbLdY0gQhqcIcKMmX7Kf8yV/4cC1Yn9yTVlGGPoNUoFQRUzu5FJSvl8YifTx3ChmBgSYB/hZG2sccj44vIpy0MiuGLu2NCyWVncpf6Anp6v46wxyAPQTazNjnpJpSfOyTQztkwgZS3fL6Pe2IFc9pFR4OZeF+IdmGvlX6b0kKF9YaxPAgHmn7PstQ==
+signature: v2:Q3O4fYGEy/ogV3j4WkvvMxLHAMsBFaXMAyT2CZCRGcjB3dCYIXTNxfuGLTfzRGkriAiCRX4slcTAp2KVHvFJo5cTmtzxK7WYu1adwtbZzUivt3Llrs4GePM3bR6/hiwmZJINBFXi3glO2ZdrYOcXKGi0bTVVr4hiKI6Sfr241IONk6fNxh6+BqOKaGtaZEsQuJoqZt8wf3IU1FB4TTpqcnYM6i82WY+2tYAG7OEkQ8bGItB+oRxKQUcNXONCTdBuPLitSgESDVkaxnEhTo1GclftQxxVLBQixJ6O+qojhFvqiVaqw9zNuIwxz0LifdsZhuS7vIk0nPyKH5KS8XrcMg==
 subtype: python3
 system: true
 tags: []
