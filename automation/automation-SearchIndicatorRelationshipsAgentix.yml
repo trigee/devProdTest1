@@ -1,3 +1,7 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - auto: PREDEFINED
   defaultValue: "false"
@@ -6,15 +10,18 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "false"
   description: |
     Return detailed relationship attributes when true. When false, returns basic fields: name, Entity A/B values and types, relationship type.
   name: verbose
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "20"
   description: The number of results to return. Default is 20.
   name: limit
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   description: 'A comma-separated list of relationship types for which to search for
@@ -97,6 +104,7 @@ args:
   - variant-of
   - detects
   - detected-by
+  supportedFeatures: []
   supportedModules: []
 - description: 'A comma-separated list of entities for which to search for relationships.
     For example: 192.168.1.1,192.168.1.2. The search applies to both entity A or entity
@@ -104,6 +112,7 @@ args:
     relationship arguments and all arguments will be treated with the AND operator.'
   isArray: true
   name: entities
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   description: |-
@@ -137,6 +146,7 @@ args:
   - Campaign
   - Course of Action
   - Infrastructure.
+  supportedFeatures: []
   supportedModules: []
 comment: This automation outputs the indicator relationships to context according
   to the provided query, using the entities, entityTypes, and relationships arguments.
@@ -151,16 +161,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 6.6.0
     isoverridable: false
-    itemVersion: 1.42.22
+    itemVersion: 1.43.8
     packID: Base
     packName: Base
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10116658
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 internal: true
@@ -218,8 +229,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('SearchIndicatorRelationshipsAgentix', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.42.22'
-  demisto.debug('pack id = Base, pack version = 1.42.22')
+  CONSTANT_PACK_VERSION = '1.43.8'
+  demisto.debug('pack id = Base, pack version = 1.43.8')
 
 
 
@@ -378,7 +389,7 @@ script: |
 
   register_module_line('SearchIndicatorRelationshipsAgentix', 'end', __line__())
 scripttarget: 0
-signature: YxqaqrvH5qQAf5v0550ky388nhSKN4IEuv7Rb3FX7zpL3LVbDZTh9D762wgPIuqYprol+WP9hXRA47bfzLMyqE9jJdfJHJ7gJlYEADgpp3g05O2oOgkVKR0QtvkZ7hJ5Su/TKyXo/BZgi9Nnzf3pw9VWx//q5/cck762dYHEgm1vSgILM0h/5nkd0CsfmRgnoZXfeNwjTtQc/lLAcTy0eqV87LbL17Jule6+HAQNpUJ1hak/mnO/DEk9v4eOeBkeR0IKJLoV5PKVzXYmH9Nhr+FBmqfobKxszJIPHsuGKwLW6FnIg3uYFJtoXDmyMITwCohuZa0bveFVXBcHC6gXvg==
+signature: v2:g45g7QtbkfPFA9tdRj1Hpvhc0n3tbXMQK7m0ZhlUHftxRSmMErSZMpl57KRH6vL8w/MpXiZAEu8+87iAdSltE1y29a1HzcdlDh4dBI2EGVqhv3vLQX544Pl4cdDX7ssg2/q2yxES/I0vgCiQ2Eo2o0wZaXFj0uNl6E6upizGEkNB7c7T7mT60WmTX0yxX4PsIRhS73A/8HsK5hWpakHot33olrqX1luZhB7QvomzZIBkLRVEa4jsCzuqaeEfGJiqbiyz4ZW2xxqkTI24L6XbvR9asq7AUq6syyVS32ykqXHFPyKwqJoauWc7twXKGuJL5jV49f/19K9V+Zxb8Huy1w==
 subtype: python3
 system: true
 tags: []
