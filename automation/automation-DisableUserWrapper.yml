@@ -1,7 +1,12 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: The username of the user to disable.
   name: username
   required: true
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "No"
   description: Whether to run the command. This is used to prevent unwanted calls
@@ -10,6 +15,7 @@ args:
   predefined:
   - "Yes"
   - "No"
+  supportedFeatures: []
   supportedModules: []
 comment: 'This script allows disabling a specified user using one or more of the following
   integrations: SailPointIdentityIQ, ActiveDirectoryQuery, Okta, MicrosoftGraphUser,
@@ -22,16 +28,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 6.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 engineinfo: {}
 mainengineinfo: {}
 name: DisableUserWrapper
@@ -86,8 +93,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('DisableUserWrapper', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
   import traceback
 
 
@@ -160,7 +167,7 @@ script: |
 
   register_module_line('DisableUserWrapper', 'end', __line__())
 scripttarget: 0
-signature: FFdWfxImbbK1uBAMR9a2zrlLArf4kSpvk2Ek1cdZxNXmCw8CaLYaJGaQJG13ypTfKInU0GTdf+w6Qs4AIBYVwl5GBKAaAyzDWoqoKwGsu5Mtw1VlQhjRtArCC0ORRBMidCeEPQq5xuFiLy8fpJxvnJRW8KPCc8RLJWdNvBifJbnbYBSrCZwUmYZQvtCGU0xOQF3yf6oaFs6G4QAYlHkrSAWRqSWD2ee+xT4d+Lv+BeoaJ0yCSKADzUv0naYfFYsCoQBs+EQODT8IZK+SZOyPpK4P4PoEiueEPF/ZHzgSYxNula0kaHiZAIOUjOLyv9DiNWwZTevMTNpspSFpZN+XTQ==
+signature: v2:0yC395pcY1LhmMhVhcr5H5c6c5MHpmPX16hvwXMKvalEvg0h8SPIa6bs3EHtJErA4sOhxaEdHs6a9vWcokTFrp5yJbzJIlMrySgf0Za0+83TFjt+iKsx8mI09Ze47K2Lr9Y2q7oanhwLnw+XYCL6jO6z7g3WOToF8wBCnq+Pm3W5++9ASj2M9n55yVMH18XVFCtLvjtPBnQ9eVYEBB5ywHVrSpJmiA6V+ErZn++3iIgML8zuEMCGmp9EICO3jRBeMiZgH9JXgilabBk35tpoemf4aebMoAAigJSR2ZnekmrxzkX/s+bD26bPvH9HSSrXch9Q1mDNTGNqa/J9DWra9Q==
 subtype: python3
 system: true
 tags:
