@@ -1,8 +1,13 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: CVE ID.
   name: input
   required: true
+  supportedFeatures: []
   supportedModules: []
 comment: Provides the severity of the CVE based on the CVSS score where available.
 commonfields:
@@ -13,19 +18,20 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 6.5.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 dependson:
   must:
   - cve
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.14.13053055
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -39,8 +45,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('cveReputationV2', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
 
@@ -108,7 +114,7 @@ script: |
 
   register_module_line('cveReputationV2', 'end', __line__())
 scripttarget: 0
-signature: EDscJbfi5/wUG9fDOFowK/wqAmO4T4P4tDztNyQR6gdPHl8Fn9G6EPcs+4o4HyhVQgJhXWtxgF4Y1Pz+XwfX7WEk6LCqDw17WM0SuDxbdw/QH4oK1zoMAUaXCqtIajUXqD3M6Pf65ItrJwRy/i8iOKsVqqs+N3Jf8MYi/kYrZm7I56i2c3uqzZijkI+4CSDbUSX78CEET8w54+GMNpvRx3ukMO/eEIvSsm4QNc7+K/rfGz6f1sMIWQI2ri1jrpXFXN178eVG3SBIVDLTr1oEve2OwJMOLmWILfVYSneg7bq989CJZfyaQeMV0+o5P1KD9DaG5/K07RuctjXQh+vRrQ==
+signature: v2:fPjXC/lQ03EqxDJR2iJdmkSjcy+futV+t70zcRQDk0FQzz85r5A+Dui8vkQgZvYB0cJhKxrus0+lOcLaojGqVTp/u9PQoa6f7B5jnyudjsS8V7BH401Gwi3RaE7F/Z3SweR2gCo1dFos4hbo34Rh+uvl7pxt/NpnZxmV8mbf770YDG9mXfMqsPau7QLOZn3xcHnQunAhnVVHlEbzLUhqWbnaNhIyj5Q3pnupaD7Lk5jwpkkC7d8fS/9OHLCB2TeQVFWs211eNVtkobzYus/o85GSY+DA0gMw6LolBEq1Ld+44UJT/taTrdkJyFS/Z1bMEoFYTzjKb/elkg/VE1KCbg==
 subtype: python3
 system: true
 tags:
