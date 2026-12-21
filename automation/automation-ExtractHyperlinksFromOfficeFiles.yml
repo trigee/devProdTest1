@@ -1,7 +1,12 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: The entry id of the file to extract hyperlinks from.
   name: entry_id
   required: true
+  supportedFeatures: []
   supportedModules: []
 comment: 'Extracts hyperlinks from office files. Supported file types are: xlsx, docx,
   pptx.'
@@ -13,16 +18,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.5.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/office-utils:2.0.0.9067966
+dockerimage: demisto/office-utils:2.0.0.15586092
 engineinfo: {}
 mainengineinfo: {}
 name: ExtractHyperlinksFromOfficeFiles
@@ -42,8 +48,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('ExtractHyperlinksFromOfficeFiles', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
   import os
   import zipfile
   from io import BytesIO
@@ -76,7 +82,8 @@ script: |
       for sheet in wb:
           for row in sheet.iter_rows():
               for cell in row:
-                  if cell.hyperlink:
+                  # Internal links (to a cell or sheet) have no target, only a location.
+                  if cell.hyperlink and cell.hyperlink.target:
                       urls.add(cell.hyperlink.target)
 
       return urls
@@ -157,7 +164,7 @@ script: |
 
   register_module_line('ExtractHyperlinksFromOfficeFiles', 'end', __line__())
 scripttarget: 0
-signature: bc1eJWSUC+M+nNZoTFehmcCUsJ45G1Cske82Gkv22msG2I/mPjdFsppKxUGcNWqfC5bwJhS0x9orZVsgxhSHt7J10YNXGihhDQJxYmN3r9gzx3qg/Tr+k/zc/A507LF/gI8k594K0ZlncGTv0+m4Ee3f25i97wUG+xzmbsDY3lTXCb1OxAP8b7q4rkSoHOkoyZRq2MQhFcXvctYaT5y2PwdHzvanwxXg60RpuKqMN633xXBPW5Dd+n/4eB4YbHyek/9S2HKZPMQJcfelgGmKzK3fOjMb8TB0p3Q033vaL3Q0AiYl56nBojaKBF2oA3Xikz5qpetbG+7UK7DBI5q1iA==
+signature: v2:kYgp7T/Z5Qk1y+vEX9ugzUHEUO7Db7b16lCHAJusHAgZvbR5EzpznPs0NyXzoAW0OymTjufUNyyHKL23DT5ZJnAdvrWDSpQf5cCqLupSPGdiX0YdFFjcF/thK13QivCof2sAiPuJ+ZuGapyN5Neo9QPykDcnmasz1FqRAYGTac8HyO4D/SDmPfBDt4oQxOI0pTVI61gEE/UF6pbSB6LyfucC5t32DsmSZ0D9mARxdxqInEbJtSS8PYubI9rVYzTTj94PUdLtHaH8hE7bXkQN75b/DFQJpQieDvdduP/3QVjRwwj6Uo4YTDwWQ7RZLLh/8zymmXK0T3a0iP6KEUR63Q==
 subtype: python3
 system: true
 tags: []
