@@ -1,8 +1,13 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: File hash to look up - supports MD5, SHA1 and SHA256.
   name: file
   required: true
+  supportedFeatures: []
   supportedModules: []
 comment: A context script for hash entities.
 commonfields:
@@ -13,16 +18,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -36,8 +42,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('FileReputation', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
 
@@ -71,7 +77,7 @@ script: |
 
   register_module_line('FileReputation', 'end', __line__())
 scripttarget: 0
-signature: 0PH1Bm6xkyh+8rtcTL3MzraCbZ5scMW3M+4/AyqV5i4L9jPRe6buKycUMpUbrs3BNDBhc1028oytWrmH9p5v7yzBXJoQeIO1moJUNNPV5sWA9982lrH2nMxs6RqSSldOcQiPiCKpUyNTfuNmCeSSO0QRoWI/TGWQPtttDtru/f2elHO0XkL/gLf9Bwkvg4aiHMTh8vmrP+nA4CiXzjOMTUdA/aHJL690pYkHK0C1Xtg+bXco4B7Y+w0PoCwSJavVWuAtulM2wmUQ8icUqkWXX7OwPWynwjRu/+9+uilPIRWwzTvuGuwcnWWXONE0NPj+DZnZqGiKckxvwRUJD68dYQ==
+signature: v2:eWs/QL3Xk4x8O1IZs/Q0hAfGqBbaDprIuYW6sIwSGWKP4StGHkHTRY2PIdkg1DJenrbyJhJn9E8e8/F/BbeZiD+9NvYqWyyA9P0toivtxOgvMjRVZGh2C7f8dGhUNIv+zomb7hh7u60DYYVxvk2CUE2bQm0BSOZcjDpaUiuA+pho+oGgiy8nR4btC029HjCwkeim2DGyKRGEZ9WXvb7qlW4mRBE/ZfNGofaDZJrpTeMCRVDZxm6Z8hPIOilgLzzLPQi8REGooAfJ3ids0uoGOrViifyW5rpXCWA3HZzqo5uduDznBAEaP0enSbI/H7nDDSp9Eo59v2RBqiW+ty84zg==
 subtype: python3
 system: true
 tags:
