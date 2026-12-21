@@ -1,7 +1,12 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: The HTML to display.
   name: html
   required: true
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   description: Should the entry be marked as a note?
@@ -9,9 +14,11 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 - description: Add a header text to the output.
   name: header
+  supportedFeatures: []
   supportedModules: []
 comment: Display HTML in the War Room.
 commonfields:
@@ -22,16 +29,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 6.5.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 engineinfo: {}
 mainengineinfo: {}
 name: DisplayHTML
@@ -44,8 +52,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('DisplayHTML', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
 
@@ -67,7 +75,7 @@ script: |
 
   register_module_line('DisplayHTML', 'end', __line__())
 scripttarget: 0
-signature: omU/GqqeX+7gBbZA833mpVPJFzQjPGciV0PQCAdE6tZQ/FJZWI28RNB70PaC48kyAiChnqJF2qAsxZdGhPRp/TO+wxHY43nIG85uVpn4S7Dq2oI2Ch6v18aHrCw5COfC0a4JGgL90Qy3kvdzUzqlDyBBirMXFxyniCcIHGSbk8ZJBtlOqb31Z0etOcSbMvjg+FxjNREPFwSdpQEJBJ1J7LWGGNqOXhe28XPL+O+vY6+tXEQTvJnTy3LPb6HF2uTn5wWJO/VBwbUxK/yFb/rYGlAA6rB4GqW6grmzFcw4rt5bMTA8/5wJhX3WLzAIhnJQlHgqKfK6hJvfThunConwpA==
+signature: v2:XBlZv63/jOUCGGf7a3DHOxg26hhi9cNPeevU34u5veRi/lWrF9aWs04iS5jU+j0NYoYKiIXugo5ZTeoVb0CmvOW7uQD5UHt7fIDlJ9HsD3oXxb7R3iobNAOiexjc6ouHdeiKT6gZ8AjVHIhwhYShfBixVW/9AVKhgR5ehDR9Cj6HvAGbUoxEv0+aQz3uScJAz19cVlnunulvfdpYrmvRMaX5Nnx1OQEeOJczA0Svrr5xvR3h2GaH+0S1o/SD5HywypPq9N5/MuTDetOxyBGJ4aZglV0sfloYGZcxHtc3gpmm5rH28jDBkq/PLwjggPZ7optXx2Uj+NjEJQXntxXauw==
 subtype: python3
 system: true
 tags: []
