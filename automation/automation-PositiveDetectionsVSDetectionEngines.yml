@@ -1,7 +1,12 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: Indicator with detections custom fields.
   name: indicator
   required: true
+  supportedFeatures: []
   supportedModules: []
 comment: Shows a bar chart of the number of Positive Detections out of overall detections.
 commonfields:
@@ -12,16 +17,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.14.13053055
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -35,8 +41,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('PositiveDetectionsVSDetectionEngines', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
 
@@ -105,7 +111,7 @@ script: |
 
   register_module_line('PositiveDetectionsVSDetectionEngines', 'end', __line__())
 scripttarget: 0
-signature: XikOX37J7qPFO6V96NNkHXeCRzfBF0NjFOMGUDQIaNOetw3n9nRynrFRJlbR5hpPfaUyBnT6vMIoZsn4CbYAcUbHzqMo7DvFSSAFRdHTvKK4QBHy2o+TVHHDny3s2jF92kyhEL3iLBlTO7uLmF28sZiUFTL0kfR2L+KM90pcSlKZNyYV65fbkR4ijDXluGAe+Z8fmoBktSx2AGt7AqqZte6eKQYDjvzYFqhCpETGbro9QYDse/HMAd4wkFjz1ct8dui/S/ejK+6BKp1nJWsLDcdSSxOuNXcLLkGv3bItLDNVssRp8vE/JPjZjGiRsEQH8jbej2biy/8wc6kxnhxBUg==
+signature: v2:VzLWhlcJvzhpX8E3/wUAMSLyTI3QZTG7eVoEio7jlLtqkAq4Um4cgWf51oY+Jt/cvUW52eI20ypr+jbPhRzdzxSNkg7n5eLJjZyr5U8hVrBUdemK8yhs3Jy+P8bacnjVS6NqH9d8PfASIfhCAlCWxSoR6tsgYqtVJO92VEhj0acx6+D4mcbuM/VFzm0NhJFzJOyXLNFbPNGbL0fEkE9JXxI75tzJHTN3jq5yt/pv94fxSe35m6rLzwKiV9SbmjnGoo+iGyHNiumIM90nuvzsd/mxk49sgI605W0kjR+mRqSqSV90BcPbG6W73FZscWEqpbqtkvgDyf2qr2TEha5zOw==
 subtype: python3
 system: true
 tags:
