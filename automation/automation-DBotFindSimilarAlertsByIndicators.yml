@@ -1,27 +1,36 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: Alert ID to get the prediction of. If empty, predicts the current alert
     ID.
   name: incidentId
   predefined:
   - ""
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "150"
   description: The maximum number of alerts that an indicator can be associated with
     to be retained. This helps to filter out indicators that appear in many alerts.
   name: maxIncidentsInIndicatorsForWhiteList
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "1"
   description: The minimum number of indicators related to the alert required before
     running the model.
   name: minNumberOfIndicators
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "0"
   description: Threshold to similarity value which is between 0 and 1.
   name: threshold
+  supportedFeatures: []
   supportedModules: []
 - description: Type of indicators to take into account. If empty, uses all indicators
     types.
   name: indicatorsTypes
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "False"
@@ -30,21 +39,26 @@ args:
   predefined:
   - "True"
   - "False"
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "50"
   description: The maximum number of alerts to display.
   name: maxIncidentsToDisplay
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: type, created, name
   description: Fields to add in the table of alert.
   name: fieldsIncidentToDisplay
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: 1 month ago
   description: The start date by which we retrieve information on alerts.
   name: fromDate
+  supportedFeatures: []
   supportedModules: []
 - description: Argument for the query of similar alerts.
   name: query
+  supportedFeatures: []
   supportedModules: []
 comment: Finds similar alerts based on indicators' similarity. Indicators' contribution
   to the final score is based on their scarcity.
@@ -56,16 +70,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.42.22
+    itemVersion: 1.43.8
     packID: Base
     packName: Base
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/sklearn:1.0.0.10866354
+dockerimage: demisto/sklearn:1.0.0.14788468
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -76,11 +91,13 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('DBotFindSimilarAlertsByIndicators', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.42.22'
-  demisto.debug('pack id = Base, pack version = 1.42.22')
+  CONSTANT_PACK_VERSION = '1.43.8'
+  demisto.debug('pack id = Base, pack version = 1.43.8')
   import math
   import re
   from collections import Counter
+  from collections.abc import Callable
+  from typing import Any
 
 
   import numpy as np
@@ -373,9 +390,56 @@ script: |
       2: "Closed",
       3: "Archive",
   }
-  INDICATOR_LINK_FORMAT = "[{0}](#/indicator/{0})"
-  INCIDENT_LINK_FORMAT = "[{0}](#/Details/{0})"
   DATE_FORMAT = "%Y-%m-%d"
+
+
+  def get_incident_link_creator() -> Callable[[Any], str]:
+      """Returns a function to build a markdown link to an incident details page.
+
+      The URL format depends on the platform:
+
+      - Unified Cortex platform (XSIAM v3 / XSOAR on platform): ``/issue-view/{id}``
+      - Cortex (SaaS, non-platform): ``/Details/{id}``
+      - Cortex (on-prem, legacy): ``#/Details/{id}``
+
+      This ensures the generated hyperlinks navigate directly to the incident/issue on
+      every supported platform.
+
+      :return: A function that takes an incident_id and returns a markdown-formatted link.
+      """
+      if is_platform():
+          template = "[{id}](/issue-view/{id})"
+      elif is_demisto_version_ge("8.4.0"):
+          template = "[{id}](/Details/{id})"
+      else:
+          template = "[{id}](#/Details/{id})"
+
+      def create_incident_link(incident_id: Any) -> str:
+          return template.format(id=incident_id)
+
+      return create_incident_link
+
+
+  def get_indicator_link_creator() -> Callable[[Any], str]:
+      """Returns a function to build a markdown link to an indicator details page.
+
+      The URL format depends on the platform:
+
+      - Unified Cortex platform (XSIAM v3 / XSOAR on platform): ``/indicator/{id}``
+      - Cortex (SaaS, non-platform): ``/indicator/{id}``
+      - Cortex (on-prem, legacy): ``#/indicator/{id}``
+
+      :return: A function that takes an indicator_id and returns a markdown-formatted link.
+      """
+      if is_platform() or is_xsoar_saas():
+          template = "[{id}](/indicator/{id})"
+      else:
+          template = "[{id}](#/indicator/{id})"
+
+      def create_indicator_link(indicator_id: Any) -> str:
+          return template.format(id=indicator_id)
+
+      return create_indicator_link
 
 
   def flatten_list(my_list: list[list]) -> list:
@@ -594,7 +658,7 @@ script: |
           indicators_df[INVOLVED_INCIDENTS_COUNT_COLUMN] = indicators_df[INVESTIGATION_IDS_FIELD].apply(
               lambda inv_ids: sum(id_ in incident_ids for id_ in inv_ids),
           )
-          indicators_df[INDICATOR_LINK_COLUMN] = indicators_df[INDICATOR_ID_FIELD].apply(lambda x: INDICATOR_LINK_FORMAT.format(x))
+          indicators_df[INDICATOR_LINK_COLUMN] = indicators_df[INDICATOR_ID_FIELD].apply(get_indicator_link_creator())
           indicators_df = indicators_df.sort_values(
               [SCORE_FIELD, INVOLVED_INCIDENTS_COUNT_COLUMN],
               ascending=False,
@@ -712,9 +776,7 @@ script: |
 
       # format and enrich DataFrame
       similar_incidents = similar_incidents.reset_index().rename(columns={"index": INCIDENT_ID_FIELD})
-      similar_incidents[INCIDENT_LINK_COLUMN] = similar_incidents[INCIDENT_ID_FIELD].apply(
-          lambda _id: INCIDENT_LINK_FORMAT.format(_id)
-      )
+      similar_incidents[INCIDENT_LINK_COLUMN] = similar_incidents[INCIDENT_ID_FIELD].apply(get_incident_link_creator())
       similar_incidents[IDENTICAL_INDICATORS_COLUMN] = similar_incidents[IDENTICAL_INDICATORS_COLUMN].apply(
           lambda inc_ids: replace_indicator_ids_with_values(inc_ids, indicators_data)
       )
@@ -763,7 +825,7 @@ script: |
       :return: a CommandResults obj
       """
       incident_df[INCIDENT_ID_FIELD] = [incident_id]
-      incident_df[INCIDENT_LINK_COLUMN] = incident_df[INCIDENT_ID_FIELD].apply(lambda _id: INCIDENT_LINK_FORMAT.format(_id))
+      incident_df[INCIDENT_LINK_COLUMN] = incident_df[INCIDENT_ID_FIELD].apply(get_incident_link_creator())
       incident_df[INDICATORS_COLUMN] = incident_df[INDICATORS_COLUMN].apply(
           lambda inc_ids: replace_indicator_ids_with_values(inc_ids, indicators_data)
       )
@@ -848,7 +910,7 @@ script: |
 
   register_module_line('DBotFindSimilarAlertsByIndicators', 'end', __line__())
 scripttarget: 0
-signature: GRRuWn1MCmNfpcAAheWsREHVpB5jOBTEU0enr5b540ZkosG9fM+KEVZXDL58ghXJeUNY38k2pdLQOwPcqhkDC8fDZ7by/KNbAdh0ti4fSZpK8zAaJJKcc3bksjyzMGhO+ceieM+awxvEqFXZ6VZynZD38bUQ7Q7CMQCmil3EPX25SLrhQnA/yWLdNHyTeyPf9N393eTmJeQ6KVsFb1Gd2za/hnecOA768P4UmU7sIppU7U5IjDWhoc6ZewSmhfwvDMWgHzqS5CETqlL33JL66S0Km9MYCxO2kd0CKOtkmn2c2wQDJiSJbmkCAvvfdjZ/YFYCZEYJ0QkWS07FLGT++w==
+signature: v2:aE6DpVZ15zKAYy6uIkqmAvi/0+wEFilI89ubxiT+kF/CbRSj3RCo+m8VVGnfV64CWNCfQxUTscSHLvljIkzqP+eG/aUuHQUos4KCcie40TZ5x52EB+2Onyrk2183JKL6h3uv8mQ3RFlKdLa5jKqNyZlAF8Mgyvss1ikMcLtEO1EqIHcWlnzQWTrjXYqTj32Yfb6n9W0xOs7clPzJPYNTRKhvm4CGw1Z7faMnMyw+PFk9bBsSBH3/gBQHaMWs9/K/lWO6mxxjIPEY5IPzCJDmA6iIG6sBZ9tbV7S8Dc2n7aM57/WRrSlcu0WrFaRV8t3jWMTk5uxRnspwhor/0zxwqw==
 subtype: python3
 system: true
 tags: []
