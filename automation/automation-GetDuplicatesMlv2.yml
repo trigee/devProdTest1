@@ -1,13 +1,19 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - defaultValue: "1000"
   description: Maximum number of incidents (to fetch from the database) to consider
     for machine-learning calculation.
   name: maxNumberOfIncidents
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "72"
   description: Check candidates for duplication in this time frame of number of days
     from\after.
   name: timeFrameHours
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "yes"
@@ -16,15 +22,18 @@ args:
   predefined:
   - "yes"
   - "no"
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "0.5"
   description: Threshold to consider incident as duplication, number between 0-1
   name: threshold
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: Email, IP, Domain, File SHA256, File MD5, URL
   description: 'Indicators to consider for duplicate calculation, from the following
     options: Email, IP, Domain, File SHA256, File MD5, URL. Comma separated values'
   name: compareIndicators
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: Email/headers/From, Email/headers/Subject, Email/text, Email/html,
     Email/attachments
@@ -33,6 +42,7 @@ args:
     Comma separated values. If your labels are different from the default, please
     specify your labels as follows: LABEL_NAME:YOUR_LABEL_NAME. For example, email/from:email_sender.'
   name: compareEmailLabels
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "yes"
@@ -41,6 +51,7 @@ args:
   predefined:
   - "yes"
   - "no"
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "yes"
@@ -49,22 +60,26 @@ args:
   predefined:
   - "yes"
   - "no"
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "0"
   description: Consider duplicate incident examples from the local environment within
     the last "X" days. Default is 0, which means do not use.
   name: UseLocalEnvDuplicatesInLastDays
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "32"
   description: Consider the equity of the IP base on this subnet mask (a valid value
     is a number between 0 - 32). Default is 32 which means an exact match of the IP
     addresses.
   name: ipComparisonSubnetMask
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "10"
   description: Maximum number of candidates in the output (in incidents candidate
     list).
   name: maxResults
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: created
@@ -74,6 +89,7 @@ args:
   - occurred
   - created
   - modified
+  supportedFeatures: []
   supportedModules: []
 comment: "Deprecated. Use the \"PhishingDedupPreprocessingRule\" script instead.\nFind
   duplicate incidents candidates.\nUsing machine learning techniques with pre-defined
@@ -93,13 +109,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 deprecated: true
@@ -129,8 +146,8 @@ runas: DBotWeakRole
 runonce: true
 script: |
   register_module_line('GetDuplicatesMlv2', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
   from sklearn import impute
@@ -940,7 +957,7 @@ script: |
 
   register_module_line('GetDuplicatesMlv2', 'end', __line__())
 scripttarget: 0
-signature: 1vPs9plECm9a7gu4nHEEavOxbIvIcG2B0P9lQpNV8QCnGLdC8g7R/FgjdQH+kONLkw5BHy7ou+8bGdYBIYEIYtf7eqG9by7s4dJ8utunCNpXAEnpXRPnP2jepR/K3o4vlimGm4c9qeiK4EIhtzv1KmTaLG5zrBGrMfQEVorBbEmKB761V6F/3hIB5iy6TRVUGwn/aZAHwJX1N2xkT5gQ4Lm5siS21Omtn6ZqCHBp5C7IqcZ7kwgpsSDguM6Xi4m0DlaLZmzXEZFo2CgkT4/z89UReG/3E45sWp2OB83d+hNDsFGk7i/plv6t3UUkCtTUejBycytf+H8XJqnbBIr3yg==
+signature: v2:Pd88cbvGX0oEsNPt+LiQm5uf4oOdTLkyDFcVhhQhq911ksr4TOg9E+TvBJqBflpR2UOaIdDNO2YPHm/7ecv1Z2hJ/pfvfi8SqRdXHhe25JmS4Yc/snDrrAv5GTnhKFuOg0vCDUDfuT41l1NQWC7R9G2JkNGRsH/UQ+ttKWtcTlKkP1LaTdgEVoGsusjGZOWONNRPEzbhjOGWfFwDj44+1Ps7yKw68tZBtNLMnF0lIziywycZ1FCQ3SuZaQj1v2Nt/M3HBmKYJJAymxDYdKEribXee7VeCDLXbsVTUtsvI4QNUWeb+o5cr5Ponc2bzddmsWC7uWxylWxFdSSo9DZs4Q==
 subtype: python2
 system: true
 tags:
