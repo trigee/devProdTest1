@@ -1,16 +1,23 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: Date to convert to UTC.
   name: date
   required: true
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: '%Y-%m-%dT%H:%M:%S'
   description: Default is "%Y-%m-%dT%H:%M:%S".
   name: date_format
+  supportedFeatures: []
   supportedModules: []
 - default: true
   defaultValue: America/Los_Angeles
   description: Timezone accepted by pytz. Default is America/Los_Angeles.
   name: timezone
+  supportedFeatures: []
   supportedModules: []
 comment: Converts a date from a different timezone to UTC timezone.
 commonfields:
@@ -21,16 +28,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.14.13053055
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -51,8 +59,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('ConvertDatetoUTC', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
   import pytz
 
@@ -105,7 +113,7 @@ script: |
 
   register_module_line('ConvertDatetoUTC', 'end', __line__())
 scripttarget: 0
-signature: O9PQFrTXpuMg8sCtYCi5ydmR5E/kc6RBx2FjPWtEgMOXtiSYTKGZF3IEzZhWxYrYjNizP11k8RmbLM6IdNREk/JbuLQ4LalMlw4TJgYwYhDPoIzKr7xDSsfjbWJE/2mJZs7seC6lm1glr4PoQrjxLP1H+dByBjNrA9ZFreoYvPqyMcOLh/dkxLCWuf4hW8cDws8Ulenha2Mf2eascQxFjmTcLgaLPEo8vh+Bg99Ora+w6mZEF7V0uO1K1LEYWofRkKfVJbssikZYcGH2aOjo1ajmVKmFNlorW1PKYATaULyqte8v1eKgUKb17fQ66az192OtJZIJ1d1mFfiWDXkAbQ==
+signature: v2:vg6Djn5qO5lvVF7azW7qUnDbjqyvLwapDYLaEuIXyS2HUcfCnvnuZV8kyEgC3Ty1ksQXcSAXJOvpKHNhu7zVtWXCA4qHMF1iCXMZBwxBLXEXLEIc8BinXEP6FQLB8b6pvgyd7pGAOiTlAp+QzkYd0iWgDNDDnXw1ZT0lcoiFJG1ySuXJuomp6LziPi6XWmLjZ2VzTge1ZVoyhMVv3vYVd3E/BxwnUVp8t+kohuIHeRxg4fVWC4yLNFMxVwQn8Qnke+iHqwrBDhzWmHn17nH8V4e5Tysx4kMmLCkxmRB19bbagGre8k6wZpwzFA9LDr/ob+7SLmH5yfHD94x91JYBtg==
 subtype: python3
 system: true
 tags:
