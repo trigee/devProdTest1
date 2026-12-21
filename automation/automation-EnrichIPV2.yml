@@ -1,8 +1,13 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: A comma-separated list of IPv4 addresses to enrich.
   isArray: true
   name: ip_list
   required: true
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "false"
@@ -15,6 +20,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "false"
@@ -24,6 +30,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 - description: |
     A list of integration brands to run enrichment against.
@@ -35,6 +42,7 @@ args:
     To see the available brands for the `ip` command, run: `!ProvidesCommand command=ip`.
   isArray: true
   name: brands
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "false"
@@ -49,6 +57,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 comment: Script that dynamically calls the EnrichIP managed script to avoid dependency
   conflicts between Base pack and managed content packs.
@@ -60,13 +69,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 8.14.0
     isoverridable: false
-    itemVersion: 1.42.22
+    itemVersion: 1.43.8
     packID: Base
     packName: Base
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 dockerimage: demisto/python3:3.12.13.9059085
@@ -275,8 +285,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('EnrichIPV2', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.42.22'
-  demisto.debug('pack id = Base, pack version = 1.42.22')
+  CONSTANT_PACK_VERSION = '1.43.8'
+  demisto.debug('pack id = Base, pack version = 1.43.8')
 
 
 
@@ -294,7 +304,7 @@ script: |
 
   register_module_line('EnrichIPV2', 'end', __line__())
 scripttarget: 0
-signature: Q2efgPFJe2OtmdFVELdkEu8YkJwlFhMIcZf15Y4Y8suYC9NRnDVdDxbKgKlzcbMvd04g5httP455aGeO1pPR3mnlN9Ngd/98hYyMFLD/gXTKJOhgWdhGWaOPi6xU82igcUPc6JADY/aDHm7ayir1j6nxqstC2Bdqjr0hku2a5e7D00jbnRxfEpznrWymnjDlx5gFwzDtSIo/uAWKdugcYG1JHJSzaUtpY/06MFZdzOZsfGPowEHbvthc/9AVR5+EUdNLQ7mWPFTMQAfW+wjtg56W38Vs5SwpaCXQ0V6l0ftYYFlLkkvORZNsU32CVTsZUC3Tj/EHP9uj5veXc93QhQ==
+signature: v2:cGN9sbcEP0L+YDiJjMMVri+EvsYT5DTnHKj6R57MafJQy2JvsKmrP88EQl4FrucJ//tObv2V5zrRIvJ05VbDFzRB9/96Ty040G30cJji91WihO99o3vD3NGwQE6T30DZqAj1EVVINAxZEIhs+mSZNKS3LZABNecPRApJP0JvD/TGveHAirIIHmTvhwfIyfwToV0mWnFCBXqknELihZfjCP3O852E+hb4WBM35SVVeQ/Qv1qDnZnDQ8f+jGUKYjfGe9/JWXkma5mg36OXxMCe1acyvzycMe4fnoqbfthW3VjcWbwwXJUrALMozOIMxJO/JX7Z3JpWXjgM71tOWsfufg==
 source: agentix
 subtype: python3
 system: true
