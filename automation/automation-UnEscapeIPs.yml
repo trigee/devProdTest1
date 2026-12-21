@@ -1,7 +1,12 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: IP(s) to unescape.
   isArray: true
   name: input
+  supportedFeatures: []
   supportedModules: []
 comment: |-
   Remove escaping chars from IP
@@ -14,13 +19,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 enabled: true
@@ -32,7 +38,7 @@ restrictioncenter: {}
 runas: DBotWeakRole
 runonce: false
 script: |
-  // pack version: 1.22.52
+  // pack version: 1.22.83
   function format_ip(ip) {
       return ip.replace(/\[\.\]/g,'.');
   }
@@ -52,7 +58,7 @@ script: |
   ips = format_ip_list(unformatted_ips);
   return ips;
 scripttarget: 0
-signature: 2jZbzoC8/Cg22fNnk1OsdW2+zsS2sUBcbjiQxRhcecDaf2RSTb+gNH294WPIBi1S2XUE/9Z5e9AJx5ahyyF9vAijuC0DXQ1/111oG4Rz3rbm3C+fR6aX4QM2VNoRKf/uOsBL1JSfpb9NpqP3Qmgqelr+nwty+zKwyh56B/pjI1x05Ea7MOEDt75oNIbTFU4hhyLapZDiXEaLyxGRk4vDrGGzQk0SHQNDKW8bgpafOnF9f3l9os6tD9PoWxBbjrLIHHIKQWK8D2em6KlFmGLNFYJHTkxUyTJQHft6l3LRwKuIOXJ+tEXQTz+znEAfTvd3oBw3a5UmbCRP2oZR4dGkBw==
+signature: v2:M3NFdGb+0SFnE0aKhI7SpCNaCMqD9LNt94sdaK84tTMPJLSZ0QPFLTNixp0/mTYtOPSRwCv7ZiRbjIksNroi5tB+QA2hJ++PGp0Bi5X1mSxk9QYZb0nw/q9LOcQoAPJ6F21RArTmD4O3Oe/iNzeCveaZsstkwLAMtq5rwZ+zyJ6xWxkS0qDBIb5Q2y84Jc6dgyc2TiZ5XzZXhLOxIFAprB0lblOlg1g5teHdI69LA3km3UC0wE2VZsaVYSMkyDP3XiXlpMWb59En2HaWKBdAgLjuf+B6emyTtJzxbUNbN7DjymLXG+pvm69SK7PWoH7YzzOVTSwU45YdxBDpjIOVZA==
 system: true
 tags:
 - indicator-format
