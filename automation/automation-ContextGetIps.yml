@@ -1,6 +1,11 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: IP addresses to exclude (separated by commas)
   name: excludedIps
+  supportedFeatures: []
   supportedModules: []
 comment: Gets all IP addresses in context, excluding ones given.
 commonfields:
@@ -11,13 +16,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 enabled: true
@@ -29,7 +35,7 @@ restrictioncenter: {}
 runas: DBotWeakRole
 runonce: false
 script: |+
-  // pack version: 1.22.52
+  // pack version: 1.22.83
   var excludedIps;
   if (args.excludedIps) {
       excludedIps = args.excludedIps.split(',');
@@ -64,7 +70,7 @@ script: |+
           };
 
 scripttarget: 0
-signature: i5+ZVEYF6/3vwXfnfyw3Xn/YlPR32dPnmikXopZho5oR12F6VrBLoOUdRp3Nv8OJSqSMmmuOIbQ44HvYgMmkH0bt8LK5wUGMtbIPeZEjs2xmvpqoFdmlSlcK/dFQ6ThrRo2jjlCm33mgKtgVG19C4YQuKxhpsOam3HrkHLIylO/c/t+z1ZxwP3lrMJSpWdTH3FTsOAYSnnPapABptHG1xqNP5fEBRjnzywzXLjHjhh+TtQ6HsH0gboJ+EIfG1Y7coyxmt8bwIBJ6z5zLZphgMFaJNiu5CTKD2uZkCssTS9ncz3UvnjAOMLswwdYXBtl54QlrFk/nUqs3+XUNjeWG6A==
+signature: v2:pvDSY7SAfRkWsIfW6/oWh3e3PWAj99v/0PAvflPk91ligr0pgApvxDoiuWOCmiUb0LdynCc0c4vhaQwcX1tepAjt/SLAguA/mpS7a6o6HAJb1AtBpRpsopBDD1yUAFx2wx78eLgLXsyedhNlB0NlujRNiMG4X2e5FuaINRnS5Yq0IhEbrqwzZ9htQ2qG6TeLTHidHuorX3zGt3ZbguJPUe9UlsUnm3L3r53+Y+jTqyjGvzPcZXBy8afu/TfaQEpruEmCOKY7vpsyucA7FEYjwju6ANKtNY2XotmBxSwCFLVz7AIAsmfxsH5HGaTVIgbdfEfAjJUdfNckHvk55pqsXw==
 system: true
 tags: []
 type: javascript
