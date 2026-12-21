@@ -1,12 +1,18 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: A comma separated list of case IDs.
   isArray: true
   name: case_id
   required: true
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "1000"
   description: Maximum number of issues to return per case. The maximum is 1000.
   name: issues_limit
+  supportedFeatures: []
   supportedModules: []
 comment: Retrieves extra data fields of a specific case, including issues and key
   artifacts.
@@ -18,13 +24,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 6.6.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules:
     - xsiam
     - agentix
@@ -36,7 +43,7 @@ contentitemexportablefields:
 dependson:
   must:
   - core-get-case-extra-data
-dockerimage: demisto/python3:3.12.13.10116658
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 internal: true
@@ -218,8 +225,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('GetCaseExtraData', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
 
@@ -301,7 +308,7 @@ script: |
 
   register_module_line('GetCaseExtraData', 'end', __line__())
 scripttarget: 0
-signature: qud8bj9nwxAkg3/7tVtaXacHsNQlZNT9zyYureNnQ0O0ctFlHkTdJBOn2KDqUplcjclLXdz9V1vENkjaUea8/vd90+0ulLoVVSBAJ9Ck/L6V80Hca97NB68G3fjJXEDZx0VOEkzIEX8RINOhbxiLJuFcTdC5SsA6Ihgyz61WDqMjN+pOrwjWVHz7IfdV2JtPEaRM/w3LPondxbaKKUrhoP3X+gdyoAfR1a0k+x8u52EjvQ+nY51ZSOlKvdFQbujZQdYTNwrAaQUm43jlHi9iltKAsdqXfexeM6Q2rsc1yxT2DHWruyAkspEgHRtHlksGJv+lUTKVt6qVUBKK09JAmA==
+signature: v2:SzN4eV5XvhQf0/EJ1B6hj5Ek6k4qVyTHwGAEjsR3+EivxxvFmjxFdJaHP/w4AzFNLfVSTwz0lL40J5GDPiYjA9zoMk7hPYOtsUBJ9bSiglAJOhflelOkLOkZUOO4T9yMOkO7s1bJXUdtxjj1UAELeww6HuBmwFDQEt73GR7TUaEoOwqdQrtRw/cP0Bo8j4wqQO+03hLQwlw8BltD3Xg01j6IpHIttdQOaEWw87yLe5SgDkvkSM8oyKDwQsTyznOjWJbYYwV67eRJOg20ck/8WwDpfbtVToi6IrULEZFj6zuX06l+Q7NXr7W2hOM0Y8eSqavwr+hyx9iLrCNU0uTw1A==
 subtype: python3
 system: true
 tags: []
