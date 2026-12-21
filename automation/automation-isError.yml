@@ -1,9 +1,14 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: Entry to check
   isArray: true
   name: entryId
   required: true
+  supportedFeatures: []
   supportedModules: []
 comment: Check whether given entry/entries returned an error. Use ${lastCompletedTaskEntries}
   to check the previous task entries. If array is provided, will return yes if one
@@ -16,13 +21,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 enabled: true
@@ -39,7 +45,7 @@ restrictioncenter: {}
 runas: DBotWeakRole
 runonce: false
 script: |
-  // pack version: 1.22.52
+  // pack version: 1.22.83
   entryIds = (Array.isArray(args.entryId)) ? args.entryId : [args.entryId];
   for(var entryIdx=0; entryIdx < entryIds.length; ++entryIdx) {
       res = executeCommand("getEntry", {"id":entryIds[entryIdx]});
@@ -51,7 +57,7 @@ script: |
   }
   return 'no';
 scripttarget: 0
-signature: TAddBCVyzpKdXb7D3kz7nxg8MWv1439NLVYD6B8Vv85t2hGFSFOayiwfBG5djGvTrATspESkD72qEKh5Te5Z+LbwW8gIxBi6pX6qBssIG3exknfB4F1/N3e4LcZMyH6KQIdSCXyQf7Xf+4QmhE32FZ15VqrsA1RJi1FgC3qf9cNdsYb0TngEteDShZJsTJWz5x22Bq+cADBdFhIeIEe9KChurRFlUL8Nj1BYJd1BM8qRdYClw7kALi4MJCTExuy0qjzNH66rIctKQyIkI+30pEBrntslwJE6inhO9opR/ZiYKe49ZGuYtF4E82AjkCwT5iRuOKLTumpbNu9y6whEzQ==
+signature: v2:iSwT+lFh8qqlqr56VqLFxgVLBmuBQ7gUwZrYVa23oHawMYDRAZhYcHbGZlOPjxnMiPHYXxdVyTp+uqFwzD3Wu0cMrWUKbXqZKCfA8PJB4Xlujr3yrKQ4jYGl4l9MIBn1/eUI1veAAo/yK80U1j2IzY5m8DiFSVXSeRqnQyb/vpQ4TSpajkyFvZUfaMFm8+eER4Lx/xZEIt6FW9zByVMev4bTgGYVIUb/3O1vbgB8Y8TUHOfHrPId2RhbLQtkstNES97WZc1rlXhqPYZCkj+HonOD+B6fKkcVtgsPBt8jESF0dSaGMuFetiVwJTF3rYAnqgH4Kf3gnBKqHi0QjqSt8Q==
 system: true
 tags:
 - Condition
