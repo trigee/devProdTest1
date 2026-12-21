@@ -1,7 +1,12 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: The alert type for which to return alert field names.
   name: incident_type
   required: true
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "false"
@@ -11,6 +16,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "false"
@@ -20,6 +26,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "false"
@@ -31,6 +38,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "true"
@@ -39,6 +47,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 comment: Returns the alert field names associated to the specified alert type.
 commonfields:
@@ -49,13 +58,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules:
     - agentix
     - cloud
@@ -67,7 +77,7 @@ contentitemexportablefields:
 dependson:
   must:
   - '|||core-api-get'
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -81,8 +91,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('GetFieldsByAlertType', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
   from pprint import pformat
 
 
@@ -144,7 +154,7 @@ script: |
 
   register_module_line('GetFieldsByAlertType', 'end', __line__())
 scripttarget: 0
-signature: vd/Iqpm+SuaRf7kVOvUqgjuSRGCeC5uJ94Iha1YR7ioEmNIrt1JsbrSxwpu35YDyT88ZYX82ngyeNiFgASIhPO0algGoZHhcZ7pit8ZN/vuFPyZ1hRv+p2N3dlmlOvHIzNaEPknZi4wT/h07HoEVIkDI33DMfEhHg/Rq6LJu++558+ctGuW7br3PvjzOr+mTWkpfXj+yvD9afuP7VhgXDa4WAesNgWKgdRoqjdS91GWMqhufXWB+okENey65hsxNdFn8i6K0mBSisqRZ3C5MVMp7d0nWrTNEJDbYHgGDpaHu/N7h3cgEd6Odcuq+8RrDdz/dPJUWreEVGR1w5li+ZQ==
+signature: v2:tD3vphOGQbViJahwZ5iLGOaRtXDPWNQDNGZrVk9ojeTgKvVTvokM38741UIj1lx9gZRsPSOZDbBWqgWV57PrLv/r5R4PUm2Vbm6hXaUVj8gN3pFT/tvxSrueAspAyRhIOAdt2xCVB4a87dSErTSrCLt1zUqgeLFHYf5O5cpZhtvnpUgsT/nvaPVZcq2VJ2Q0zvmUh3xcCbr3G0Gli7iYdcsDbNgtYTYyebDRKg9PQUcbRvAblkkmW1bx5skIuyutmbNAREVqDa0qu4tYr9q35cKZ7GaxWpXAmogfPFKXw595Pz9eldmHlLg77b7CS2qQFlwOXkepKqi13od72jObBQ==
 subtype: python3
 system: true
 tags: []
