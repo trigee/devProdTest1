@@ -1,7 +1,12 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: The input to encode using Base64 format.
   name: input
   required: true
+  supportedFeatures: []
   supportedModules: []
 comment: Encodes an input to Base64 format.
 commonfields:
@@ -12,16 +17,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 engineinfo: {}
 mainengineinfo: {}
 name: Base64EncodeV2
@@ -38,8 +44,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('Base64EncodeV2', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
   import base64
 
 
@@ -65,7 +71,7 @@ script: |
 
   register_module_line('Base64EncodeV2', 'end', __line__())
 scripttarget: 0
-signature: il2sWg6vLT4M5XO0e4z6ZznxVthZtbSp8VfcAbkCYWpAu9sBZ41x9Fcy+NtfSRUmA3a2MGm+PVNHq14QGBosVpNZqFNFCM3a+LieLAZrSn6P9PFQGpPvHYU2/Xn9OR8vKKKQtfiNUihx0BOFLQLlYoj21PGQl7FKTY3jOkG6bYs1xqHC+VFOBn7bm1OHWANlwVA8PQGoMUJGITCQnGl+hFKKMFbib5LDTbGC/RC8QgfSZ5KpvTSWexm6PR0aJVmmuRpOcI+FTKfqajuom5AF3aHdDdKtEBYroAJNhk2ACBl0Z4aAA/lH2iUMAzM2KBfdXwrQuEs6CRLEWjlhBGg4Pg==
+signature: v2:Siyqjn11BFmMNF5eKNLuNqNvMz74phHp8HhKcilIM707cIBhbKFSMzoUEuKbTCYGdLijFbaoWEmMN3rSATNNiG0VO2cBgDdUM4M79XDEc5EBG+vwVVVrq5Nbfj/9kucplzvwulC0/nkxKxNlPvGqWEFfFFGwTd6e4sBan8Jz+qdn3Q1Tj6H4Xlm8vJL+ur7iSI+TRttczaU4cjgE0afccQIAz4aFvQM/RgTv3QtlTlIddLXfvNxZ58Dh5jL6FSxqTlssfZcup7ktUjV3TpS6U78evYcvDdyI2DYkNjO/VBaYAAifYfo48/L+7/6FuxttqfHx3EGCeppO807nDd/Nhw==
 subtype: python3
 system: true
 tags:
