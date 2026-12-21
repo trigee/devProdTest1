@@ -1,15 +1,22 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: CSV list of entry ids for the files to zip.
   isArray: true
   name: entryID
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: 'Name of the output file, for example: zipName="test" would result
     in output file "test.zip".'
   name: zipName
+  supportedFeatures: []
   supportedModules: []
 - description: 'Used to create a password protected zip file. Example: password="abcd".'
   name: password
+  supportedFeatures: []
   supportedModules: []
 comment: Zip a file and upload to war room.
 commonfields:
@@ -20,16 +27,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/py3-tools:1.0.0.11597437
+dockerimage: demisto/py3-tools:1.0.0.14648826
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -78,8 +86,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('ZipFile', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
   import re
   import shutil
   from os.path import isfile
@@ -205,7 +213,7 @@ script: |
 
   register_module_line('ZipFile', 'end', __line__())
 scripttarget: 0
-signature: 2LHpevzn4gKDcsVXiNzfeTxoo1WcBI+pRgIUG7r5Q5R72SGll/4WzTn4aAObLbfz7XsgUrZFWgHRzKnpaRAFKODTJ4QWKuOdbvXwGGQx9DXppTmMShU7yj4M4ojR7Xid2f8sMA7LwNACJmYELzj+FSrBR5whkLG1NJNbA/DmW2HmRzCah3FaGRc7dznjPuAz8pKi/gi0ltaqYRrUXN6nRnlwOUKyMo/Pgt+Z4/v3XVk69/+Nl26lPmfSEPL2M0ZyuwBdBgdX9jPEb22XdN7+eIEAVkdRgtoNZuDV7P64SXbob/GPvxk2Ypzn3Zte7Stikrk98sVtRPoBZJhkA9PDzg==
+signature: v2:0JetM4z5keWiB1lZSxk/o/jLRsbTlDtyrxiidH1tjwTeNiPM284h1YV+Ksu69VJ/YlLGHjZ4FnHoLOcVFDQUs75/AYqA+YR7zkfMhRHK8wPDkVLhqrQfk/m1oBum/cD0nzcEaxdy2c/gS7YJR2KFArAcpM9eiMhudLaxRnF2KQg1y286ggA/HET0Aid+Dx+xrpzpgiKoWugqg3oUjcFy1yBSbqFyr4sIQbBCAL9xx6WxH5KnKQrdvWd1P9qOAZKdnK27KnI+m2hNABgnuARA23Al7Snp/XOluDE+XpNTTtWXV2xGxDjLe+S10RNfQwm1GkcuEKI2tD18cGNAJrsqYg==
 subtype: python3
 system: true
 tags:
