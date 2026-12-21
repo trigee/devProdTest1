@@ -1,11 +1,17 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: Name of system on which to run the command
   name: system
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: Command to run
   name: cmd
   required: true
+  supportedFeatures: []
   supportedModules: []
 comment: Execute a command on a remote machine (without installing a D2 agent)
 commonfields:
@@ -16,13 +22,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 dependson:
@@ -36,7 +43,7 @@ restrictioncenter: {}
 runas: DBotWeakRole
 runonce: false
 script: |
-  // pack version: 1.22.52
+  // pack version: 1.22.83
   //Execute a command on a remote machine
   var output = [];
   var localSystem = false;
@@ -61,7 +68,7 @@ script: |
   }
   return output;
 scripttarget: 0
-signature: 1Ouv1pFCYzvsC5m0pweFIp85/NVbt7auFTxk7aJwc3DJvp5MSFBuMmv2OsFr76dEGWhQbgm12capcpMjpo+ihCLlKJicTv19wE/ebtEneWloWWasBI9VEP+a7KIgJxjbU0p0/bj3eeoazwzcBSWIjk3lMHOruN0RQp25su6uYAL1yyfPS5WimjZdOKbmUumlkulotXI/h7qSUjKfssDsfBTdNzUA7Trro0V9ZUpfGRE3BN+FkDNgisPZeNM5j/ZpEJX3rILGa3SZY1DTDgm6SX0r5uq6796Ro81Bg/cNXpPXdrCbaY+DvbowHkwcCQ6htHFgKEbupOSSrvkh5/bg0g==
+signature: v2:O/47YaminIe8dwJtmeF+jhetgPTg45ThQIoDMqaxs1IbKS74eHeUZ8WvPZKlqCm1qA4adf1fetE3cDJOdyadR4TuJTiTk6KakQd5ZvUmhHM4mHuK2IbuZJ/HHarHqVKTxzabf6jcsdkxdEB+xcWo91eKHbyyIxgm0UyeJsFg4S/Ug5OGu/g7A6CdLaiFziChj+7ql3tYijCCMkITHTFG8WpDh4OSLM0dl4F5ybDKD/qjqgivi6SvKfV6pg7PKxZoHlvryhYj0mUAnL4JP4l2FuD6cvTwBI719Q+yXXMe4GLH69B55ShuggNOOqVxP3VvFfL6VSuKBkrHNsUn/gCrEA==
 system: true
 tags:
 - endpoint
