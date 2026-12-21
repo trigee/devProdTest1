@@ -1,3 +1,7 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: |
     Accepts a list of domains to enrich.
@@ -8,6 +12,7 @@ args:
   isArray: true
   name: domain_list
   required: true
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "false"
@@ -21,6 +26,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "false"
@@ -30,6 +36,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 - description: |
     A list of integration brands to run enrichment against.
@@ -41,6 +48,7 @@ args:
     To see the available brands for the `domain` command, run: `!ProvidesCommand command=domain`.
   isArray: true
   name: brands
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "false"
@@ -55,6 +63,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 comment: Enriches Domain indicators with reputation data from multiple integrations
   and outputs a consolidated DomainEnrichment object. This script exclusively supports
@@ -68,13 +77,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 8.14.0
     isoverridable: false
-    itemVersion: 1.42.22
+    itemVersion: 1.43.8
     packID: Base
     packName: Base
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 dockerimage: demisto/python3:3.12.13.9059085
@@ -356,8 +366,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('EnrichDomainV2', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.42.22'
-  demisto.debug('pack id = Base, pack version = 1.42.22')
+  CONSTANT_PACK_VERSION = '1.43.8'
+  demisto.debug('pack id = Base, pack version = 1.43.8')
 
 
 
@@ -375,7 +385,7 @@ script: |
 
   register_module_line('EnrichDomainV2', 'end', __line__())
 scripttarget: 0
-signature: VE/nqcHjgcNnbhjD1OHTCEANfSY50r1n5km5NZVtKCwSoL9WDSbFeEEP/cKmyTZy9AEDKB0w7eTNVjNadCSNcJJcJldC6t8YYOw/uHwdiwWNGUMFk6Bh1hvpeUKa0I3u+yk9Tf6hqu2G4jJPDZee5NAzD5/AvoXFbwYXto+8LLfOIlh/pjyUMwIVRTUAW/jcEWNnKAcpBM3KQHEa72tu5l8kV2G+FsCOZLlowyuE09Tox0HCzJ4dJe1pgKVg5OIVYj2Xh/4qBh8MH9cdkg6Ki40/J5fWfrKoUeh0IBUwf6ZHvyjub6EM4/pEAuLT+BQlUuaye1XALuQyWfoFwGf3rg==
+signature: v2:xL7YoLaRF+yp339LDJMx52B0dC0RowSeudc9hSLRpesip3GB3feuyj+jlUgJkJ/eghq8ex2I2HwE16io0dncfYwhsjmRvOJEbowbuPLaamTXELQsVGYe3I1ew4Gs555fgXsn4UN23O+R7DZp/UZW3yY6KQR6c7On6yt3FqEmSueSrPAZWSS7cQAXByemVQQRWTR3ZKtswQNriGmgpsnlpvKa19NY/Iz/aAgapxaZMHtUqA1dbphJ2NfuEBudWAt5+Y2lSrCOZGcMbFJfYlF4/SHEgD5CTXXfoXvDqD2LBDyHrZPWsKRLvDnp+QCR8LtsylvvmNy+7qWQ7kYhL+X5LA==
 source: agentix
 subtype: python3
 system: true
