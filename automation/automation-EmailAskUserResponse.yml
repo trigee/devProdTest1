@@ -1,16 +1,23 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: Entry ID where EmailAskUser will complete when user replies.
   name: responseEntryId
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: Text to remove from the start of the answer. If the response contains
     a known prefix that should be removed, this argument should be used.
   name: prefix
+  supportedFeatures: []
   supportedModules: []
 - description: Text to remove from the end of the answer. If the response contains
     a known suffix that should be removed, this argument should be used.
   name: suffix
+  supportedFeatures: []
   supportedModules: []
 comment: Extract user's response from EmailAskUser reply. Returns the first textual
   response line of the provided entry that contains the reply body. Use ${lastCompletedTaskEntries}
@@ -23,13 +30,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 enabled: true
@@ -41,7 +49,7 @@ restrictioncenter: {}
 runas: DBotWeakRole
 runonce: false
 script: |
-  // pack version: 1.22.52
+  // pack version: 1.22.83
   var res = executeCommand("getEntry", {"id":args.responseEntryId});
   var prefix = args.prefix;
   var suffix = args.suffix;
@@ -68,7 +76,7 @@ script: |
       return res;
   }
 scripttarget: 0
-signature: N6qzEZYMX7Uf/wBKkYGaU3E405C/uczzxYG5BfJK+t886FfM/f2tCdrxsq4tapy2Mf4afqp70aZFC3n3fswTBXAtN9qpyWVEPR15/G0MiQdkFlga6INLzm3FJztoUtUGPDqD3O4/7ehRtQA2jI7dk/7UJ4IWeEnM8B+pHQ63oRMCZsk+2ENREEz4AA4TqGUHYAjLtPck0Gfi0yEZiY1e7GJ49s1PR1KHfvpJ3pXkfquZjAGNXphQ4+Ro+0G5JEdT1mvm/BW0C3t90VgyOE2W7lghPDpSScxUjRdqZxSjNNFdxF7cwC3r+VT4Ex57MSgPHA3evN9w4eP5Akp+Dl094w==
+signature: v2:Q0oklX5y10sIUqPh6WR3GiL1ekb+44JDxK851LH3lF4bbNgAhqPdAFcko53YeQ3QQhuczaD/z7ehp0gIA9TJNbM0Ildio8I7Fgr4c258FHpGU1S8ouHlbxePyVOA+qQhpZgSsEP8NejMoGr3h4dr+IFEeFbNKbmMe5qLuqlLyofpY1gzfm+Mc5EdYoqfJauL968aLodQh+B74vifVWhY0CBmfO+WXszhdk0iSpbOx2Vvc8ezwrUm84HjhKaQi5aIeA6mCHnKskdcRcECDE0fZmFatf06+IE7A+c7cuyKckrX0i0pYC4C6qca1XfAqCaNbLQFlcAGgA3T9G6stw1vfg==
 system: true
 tags:
 - Condition
