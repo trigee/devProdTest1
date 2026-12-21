@@ -1,8 +1,13 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: Amount of seconds to sleep.
   name: seconds
   required: true
+  supportedFeatures: []
   supportedModules: []
 comment: Sleep for X seconds.
 commonfields:
@@ -13,13 +18,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 enabled: true
@@ -32,7 +38,7 @@ restrictioncenter: {}
 runas: DBotWeakRole
 runonce: false
 script: |
-  // pack version: 1.22.52
+  // pack version: 1.22.83
   if (isDemistoVersionGE('8.0.0')) {
       pollingThreshold = 300;
       if (isDemistoVersionGE('8.4.0', 649563)) {
@@ -59,7 +65,7 @@ script: |
   // Sleep for the given number of seconds
   wait(parseInt(args.seconds));
 scripttarget: 0
-signature: w1+a75XUcDaKcKMNqW4TzVawZJpt6hBLcTQ/ysnKOsC1hIRZsRIYQRbT7NNrykVYy3ebEhMsUhTu+FeDs2nAtUCgmXBpWPHsfrrwQUGNGuqzyfefa4kH9uY7IhvOXjli+caQsCHmzBcpZVPc0hpTRqHjw/1NyVQ1lBb+wVoD+oGlqyxscZEvX8VUrCiSSZ4wPKL8adpNNumKhxu0SGthEq2GrzFLfl0CWfHmN85xqnQn4ofEk3r8eToWbD+99Cq+LxYqIU0oLUrP/iRakjYAbb77yL/iIy1LQMsnx3w9tZJq0LW3Q4gT+fEb/A9Kxfra3LsSwjYTKDhKIpqx0g0oIQ==
+signature: v2:aRgOL35ZbOwC4KkagiEYljQ0YxsFUblvQINx+wngU/WRReVxS+0eEGG4ilaJgvVPiIDoBiUQmeyqQtJSEoz2BECFeym1c1RLqTPLLhafQn2fJyoS0EsQfXydoBHrxXIboS5a9bs7gcZwgAFD+gLB89O8m33f8QE39qHiYonOL87gAdnEtgFRy/QIGzwdeFCHZWcPWLwYog0xbVioRfUK8vdH799GAIBi5aKmgVg4h1HJLf0KcrM4RQlG98jbNLsI9t9lPORZzXAgF6bK2+t8qapkcIbC6Kah0lCLybZJkVc5o5SlHK7VuHNYmMmZvazCyFa+64zf3r3VfBCGS8N+Cg==
 system: true
 tags:
 - Utility
