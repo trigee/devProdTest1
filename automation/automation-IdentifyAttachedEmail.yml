@@ -1,8 +1,13 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: Specific entryid to check if it is an email attachment. If not specified
     will check all entries of the incident.
   isArray: true
   name: entryid
+  supportedFeatures: []
   supportedModules: []
 comment: Identify whether the incident includes an email message attached as an eml
   or msg file and return the answer to playbook. Also saves the identified entry ID
@@ -16,16 +21,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -47,8 +53,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('IdentifyAttachedEmail', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
 
@@ -139,7 +145,7 @@ script: |
 
   register_module_line('IdentifyAttachedEmail', 'end', __line__())
 scripttarget: 0
-signature: j2CyGjvuG4v1L0N82yNd91fPSJnyA/YTCGqtuM+pkm0oJSNAIoKT6vIr/bibskDbzOvt523/wZjYgEngj/XE7kotIhHk+egNWEIrpHv4z+w7RzQTrox61/64wiy8T6Us/102Y9k8qKU9Gd3AGB5oSRpJFlFvissK88i2R+trPTVr7dZU5gdT3/Te4aihSzS1c+UHcjP7EhNAmYNSUr5alN3S9aTEXptgaiRiEIX4WpUL0BtpS3wgTBPNiT3vgKrwQ42dGtAYCLKStptXXg0vTtNbpymyV3pO0TROjC22NqHkgjlsNFJiUsqlZpiD0ebQQX2g7zo6b4IBFfkjzX27pg==
+signature: v2:i4ccOtotZDbcOsyhOMz2KwoJDcjQhJ3rr3q6C0GPT0sYK9FrWWSzkzJz21IrN+vuDhTLyyIWFNM95PQs+4oOBp66lwtp8/ixSiK1yFn/E5YUFJL8qe9FLvOVu3FRjpexIT5GGp1V2qfYbZA6RMU+1Kv/+YmIz/e9nK6GESFS9oNpIBwjER4QEtWWbR4dobwY8Yc24ID/JEM084U6CpIIbr/Y9SFO9IHr9PR2NQGhASWaI1yIVgtpInihczX9c1YsDbBUzNfHns7ARyYE4Hyxo18gkmBpfJ4WFPCPdIIRTwRCE0prB/hgULjwRfrexy8N3LYmUEwi2CAUp+VvVOrzSw==
 subtype: python3
 system: true
 tags:
