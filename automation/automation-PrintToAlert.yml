@@ -1,11 +1,17 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: The value to print to the war-room of specified alert.
   name: value
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: The alert ID to print to.
   name: alert_id
   required: true
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "false"
@@ -14,6 +20,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 comment: Prints a value to the specified alert's war-room. The alert must be in status
   "Under Investigation".
@@ -25,16 +32,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 8.7.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10116658
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -48,8 +56,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('PrintToAlert', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
 
@@ -100,7 +108,7 @@ script: |
 
   register_module_line('PrintToAlert', 'end', __line__())
 scripttarget: 0
-signature: Do75ROhVYdZoVYqtwf3LU/Kh+RMmNrUSep8Hviy/cWIqhG4+AqVbu36itIgSQGxYh4AH1+eFDRFWelPXaKfNrT9YS/LH7HMEC91Kzc3D13faDzO8u2O8khGbHfpyEvGLTvhlBdU1ozM34cggUFAZgR9qc0P9/tO8Z7KRUTxUHWlhGH7MkgzEk98gcbt/2b1/rOfu/kMyk53AEzk9nR8bKqxKw3VK4daQ/ixR4tIK11IwyhUtTfpYlb1wBHesS4xSt1FaXS4zUtK/aQXh5sORk6NrZkyg5AMEowicVSUbeR94GQB319SUYoyrVzVvHD/nJT3u0bAZOsPCzyNlQBwcQw==
+signature: v2:aASGaG6uKpDcr5KlOouuYmrhxJNwtSwL2+u8oqvNJXET/twEhpSV73dpdToGdMb3rQKeD0FLOqJFKLjCRrek/V3cjmTJHMYd9JhEXfSu2G7uGv/hiuGoV6zikPa9DsviIsDyK5hhCbO9JkMNWzW/LaNUMHDG/9m166ss1RLAC6TJ5WTXQxFlcx+KTqVpNNpdRoGOl57NvNaaQe+fKQRDjXGozNOxG8C+ud9PTNvxJJ0fFIF20KSe7/tQMIl7vYAXJr+4mnx1ciRATdhyv2G+c/GJFWxNm6st7PQKJ2hsrrGln10xJNnQqEy1Cgx0xfJg4WUnzhXRRB4Oj/yBXXRhsQ==
 subtype: python3
 system: true
 tags: []
