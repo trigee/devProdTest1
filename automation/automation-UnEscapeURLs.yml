@@ -1,7 +1,12 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: The URL(s) to process.
   isArray: true
   name: input
+  supportedFeatures: []
   supportedModules: []
 comment: |-
   Extract URLs redirected by security tools like Proofpoint.
@@ -15,13 +20,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 enabled: true
@@ -33,7 +39,7 @@ restrictioncenter: {}
 runas: DBotWeakRole
 runonce: false
 script: |
-  // pack version: 1.22.52
+  // pack version: 1.22.83
   function format_url(input) {
       // Check if it is a Microsoft ATP Safe Link
       var atp_link_re = /(https:\/\/\w*|\w*)\.safelinks\.protection\.outlook\.com\/.*\?url=/;
@@ -152,7 +158,7 @@ script: |
   urls = format_url_list(unformatted_urls);
   return urls;
 scripttarget: 0
-signature: kWPXgUAJYdeAv5Aw+AVkf9xhe86fwHwg7DLpo1mbf243eSek834LwcFubQyHqKE649wpBLi/BsWc1317V00XWC38DQtvq5ey3QHllSO9w7ttOKh9sh8OJQpQL15lwHhH9q9zGYIrVfB6dOYhxBUWo+8jvHfz6BhFTvwfc+kShW+GfCxYvplMvXR3XrHBiOqceHljJBS80HThVZbRO7L6mx62fEXZz8JFgIVLBIU0MEhunYT6ndisMNuIKNT+cuKMdUy5NJzEmgZlOcA+cOEE/tpjRenLtqzWVxkDo8mtxnNzNYrYzmMJsyPVtx2tWvqnDmgbScUJQAylXhste2EYnQ==
+signature: v2:EKW5Y/kLY8R+ac6gaYDsRzcvaqLhiSnkgA2zCisLgRF+juf1L597OL0swwwk56mq2k0nl+z73Q1arpkZDkgXRu4sMbaKKeqLF32oY3hhE2ToVbYNUxqwKSJon8l+1v7U41DFAbpFJvgySkulZzHEWBnn0HeHFoMrd9bieBLqd85/mQssaXyg/DaRu36ZAwLADIehX3E6MeZRrxkaFnG0uTxeKFKSJ4mVXe5OTwXTNDJgiyN9aFHB2ruGyBFKIv8LtVcwyrbJ5EuYBr5zO6iQ7uiuLafQzIiGG58XjN9You6HoeKV9pNThn+ue523xQjAKRUhelS8I5ZzFThrxRJevg==
 system: true
 tags:
 - indicator-format
