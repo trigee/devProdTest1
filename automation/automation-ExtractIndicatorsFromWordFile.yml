@@ -1,12 +1,19 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: The entry ID of the word document to be parsed for indicators. The
     document can be either in DOC or DOCX format.
   name: entryID
   required: true
+  supportedFeatures: []
   supportedModules: []
 comment: |-
   Used to extract indicators from Word files (DOC, DOCX).
   The script does not extract data from macros (e.g., embedded code).
+
+  Note: The extraction output is limited to 1000 values per indicator type.
 
   This automation runs using the default Limited User role, unless you explicitly change the permissions.
   For more information, see the section about permissions here: - For Cortex XSOAR 6 see https://docs-cortex.paloaltonetworks.com/r/Cortex-XSOAR/6.x/Cortex-XSOAR-Playbook-Design-Guide/Automations - For Cortex XSOAR 8 Cloud see https://docs-cortex.paloaltonetworks.com/r/Cortex-XSOAR/8/Cortex-XSOAR-Cloud-Documentation/Create-a-script - For Cortex XSOAR 8.7 On-prem see https://docs-cortex.paloaltonetworks.com/r/Cortex-XSOAR/8.7/Cortex-XSOAR-On-prem-Documentation/Create-a-script
@@ -18,16 +25,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/office-utils:2.0.0.9067966
+dockerimage: demisto/office-utils:2.0.0.15586092
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -41,8 +49,8 @@ runas: DBotRole
 runonce: false
 script: |
   register_module_line('ExtractIndicatorsFromWordFile', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
   import subprocess
 
 
@@ -67,14 +75,16 @@ script: |
           self.core_properties = {}
 
       def get_file_details(self):
-          file_path_data = demisto.getFilePath(demisto.args().get("entryID"))
+          entry_id = demisto.args().get("entryID")
+          file_path_data = demisto.getFilePath(entry_id)
           self.file_path = file_path_data.get("path")
           self.file_name = file_path_data.get("name")
-          file_entry = demisto.dt(self.get_context(), "File(val.EntryID === '{}')".format(demisto.args().get("entryID")))
-          if isinstance(file_entry, list):
-              file_entry = file_entry[0]
+          context_files = argToList((self.get_context() or {}).get("File"))
+          file_entry: dict = next(
+              (file for file in context_files if isinstance(file, dict) and file.get("EntryID") == entry_id), {}
+          )
 
-          self.file_type = file_entry.get("Type")
+          self.file_type = file_entry.get("Type", "")
 
       def convert_doc_to_docx(self):
           output = subprocess.check_output(
@@ -197,7 +207,7 @@ script: |
 
   register_module_line('ExtractIndicatorsFromWordFile', 'end', __line__())
 scripttarget: 0
-signature: 39DrxG91B3Zof7Mw+C/1KUxLgp8CNJLrZPpTUCLJsHGHbEtD8c1jPwdvHRLyN4g7OX4G6wbPlkCEN9o2K5qhfSm0Duhof47N63z+ZMOFzn3UNYD9gefkNiYg8agTAly7Zp5HZ9F1GFK6JnixvVAUP3KO7QKP0XRvxCPvISuXmAbBtxNk6hghmyeRAd9DomSL6GxxltXRLJZhNsf9LZLgmkDzFVeljcgVYKV58HHXsYi/KJntaiB/6MQpz02pcmxr3DkoA53CB45nftXAsgSmORyfltLaZyCOkkq11e6LvrX/COijb2kZNLsEJ2kohDopLXuCLtsWoLZSMSau8oh3Jg==
+signature: v2:yhRkJ0lLDZzEsYOJ6XKYwrc5EMd03zOxmO4k019VJMeyYannwTlmBhao5+glgSn0dajc5NPXXnKE4EK5SPL3Dz2iNh74H3w2VwE9cwwp6OusBpOx0rcwgItU3vZ36JtCcWzjrZBtSey51x1ksg7o4ujhORgZPRNtJ/SGnoNjmNN7FUUbvVgGGbDq5nM6i0zmv0e/baEYj/b4BMb2c4J6MVdotBKJgmHgrEVWFKHsrg3HMRRg3p1e3ajuX4vkmQjpUj8Bwnhfl4cytXQYOqJCU7ohBrdnqOtdcwnziDagKsR7PZP39LmIIdISS8y11nWC9UXuC4z9XkQQ+e8jxcYOIA==
 subtype: python3
 system: true
 tags:
