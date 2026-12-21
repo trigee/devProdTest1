@@ -1,9 +1,15 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: 'Country Code Alpha 2 (Example: US).'
   name: country_code
+  supportedFeatures: []
   supportedModules: []
 - description: Country Name.
   name: country_name
+  supportedFeatures: []
   supportedModules: []
 comment: |-
   Convert country name to country code or country code to country name.
@@ -22,16 +28,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 6.5.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -45,8 +52,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('ConvertCountryCodeCountryName', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
 
@@ -601,7 +608,7 @@ script: |
 
   register_module_line('ConvertCountryCodeCountryName', 'end', __line__())
 scripttarget: 0
-signature: 1hRtC80TQzRYBpkWNq9bn3LGWlgtx+pqNvOnhgIJuGxFkTL3rPsqCcESnnMi1MDAzlk5mkWvREx9fwYaTkE3EaVfkS8M8/v128LYwCQueib489kdisRB7+9QdkDnpRKKrnXPsyOzHvzBJ5rz2DEuRhOxz8Ie02lKGMjiAVDIIdfiD0llUnummbvTEsvsYh6nYYIE18fy58nkTX4x4PrK/1K0mqbuuzhq9gQ9hqU4yIsdyx2Vqaytz4uzG6sWNRV+fKiFWKwfQjTiHwhEssztIeefftsQe5LFw+WbnIQKB2RNo47euFc/HMg07PfogVsyO0pklJv9223oyIpauK7WDQ==
+signature: v2:ujWvxwZJFXLXqO1j2Xv0Uvoy5lnyQoQef3Da0P1Dt/d82UODRxk2YK2RO66LaFkBlvFSTexYJxl6FQHamotK3d2DeS0YLia9qUjmFuCfPFtxNiqVP4Fei7tfQmQBB6GLq6EAKvs9PvZf8TAKl98AmEOwBbkHlw12Dm2amlVaSdiKrSBK6/9qnTuRjLzBbOI15GEqaFJHrGuA2Oh22r72Z7fvxjeqQQKDeIKpcGNDuqMUu/3g+Gq2lNymSEe2fOF+Ja8MYHCHC+wnetLcIXi3e0yBaA1WWle0Kf1AQ/hl70UZjtI8t4Eac2lw2juqzu1hIfAkMkFispvyO/JLDaFEhQ==
 subtype: python3
 system: true
 tags:
