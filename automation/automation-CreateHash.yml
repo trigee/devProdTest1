@@ -1,7 +1,12 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: Text or string for which a hash should be created.
   name: text
   required: true
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: sha256
@@ -14,6 +19,7 @@ args:
   - sha1
   - blake
   required: true
+  supportedFeatures: []
   supportedModules: []
 comment: |
   Creating a hash of a given input, support sha1, sha256, sha512, md5 and blake. Wrapper for https://docs.python.org/3/library/hashlib.html.
@@ -25,16 +31,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 6.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -52,8 +59,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('CreateHash', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
   import hashlib
   from hashlib import blake2b
 
@@ -106,7 +113,7 @@ script: |
 
   register_module_line('CreateHash', 'end', __line__())
 scripttarget: 0
-signature: C2ScgSepTTqMZptyj3YogFLuGCmAu7BNRzQWS0IgQrh0yv/CVy/vaRFklnl/TtG1+M2gSdWvz7EHI1a3aDcJvNdVEEXyDUzjshHNPAEs67EVoqdMXsWT4cV2Q7lnZITKpqpgEVJ9QQBhB9AADf63NRDiE4J8zGSt1IvL2ZLPCjDXNPI4pp+GWv/5Sr34X69jbIz2L4NNUuNk2rczR0N9kcD56Wtz+Jdh1o6lyjA2DV3RKGHO5js85ieT03X4dvWeVwdQQeDh9hnCsa1+GyOxZRT7emKVtC3z5BIUJIGdyqHBcMPjIdPAdpevfynzzrOFGO/tt+GYMNa0nwX2bIXYtA==
+signature: v2:MXe2WuZBAlUDez7OR3njbYDh05e64D85IzRF9WivZLpeaWOjOd1xpuUY8jSnduG6PW98m/+PsidL2Z+8A0V2J+WR/rU+VBL7XOxeJ2z37iJQO0PCLycLrXfCpYe6Q2SH7LbGW5uyZw8Lxr6/GuqaeEtJMVaM2B2RTH9bIA48CTSUM8hBN6n4H7DJa3OiCD3VwnHr6xnp3NZQAZvAEcYb0+xxDAs3wTgu56m51MsoqC/nH6VlLkVeiTHRmv2324UAFCKC+8pziNCcJ1p8CwWmMeqXfwoLEdsfu6/oLEY95eSgYAzvBoe34W1rvvC2gqwGV5iQHeQGfbsZ3q1F7kMq+Q==
 subtype: python3
 system: true
 tags:
