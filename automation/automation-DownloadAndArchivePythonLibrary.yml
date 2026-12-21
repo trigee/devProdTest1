@@ -1,7 +1,12 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: The Python library you wish to download and archive.
   name: library_name
   required: true
+  supportedFeatures: []
   supportedModules: []
 comment: The script downloads a Python library using PIP, archives it, and returns
   the file to the war room.
@@ -13,16 +18,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 6.10.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/py3-tools:1.0.0.11597437
+dockerimage: demisto/py3-tools:1.0.0.14648826
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -36,8 +42,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('DownloadAndArchivePythonLibrary', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
   import shlex
   import subprocess
   import zipfile
@@ -95,7 +101,7 @@ script: |
 
   register_module_line('DownloadAndArchivePythonLibrary', 'end', __line__())
 scripttarget: 0
-signature: TnVszZPaikHUTWt6+QVp5EKIXeJYMhl9D6YrKc/lsuWGSAZpzrYKq8fLa+YprX1gDn4AjAAIPLjQDaXazV/ObfGXyCKbudGtG9usLahhDF6DqKX/gg1rM9JtgY4Sy/gEXZILsdp/g7qVRiDPFwn9RpJNZ6C+XerecWRy18rzsvMARrwKuE5pQfRey5pDhF+u+5wz3SDnIC4OcdIgRpeAT/RGi0EbSF9KwKEX56UCzS92FrX2+qy+VBk2W3QniOCxgyiiXJdx9ArXua4widBw00qkUZjDT2F1zYSGSKl1V+x+iq83Cf/nI4I/I4pXptftZVWB0PiTYV/95ViGLjmP5g==
+signature: v2:OvHfUCVAvs04MEQGvkCXsdQ5lqKG7audKHULjw/p8Iap5mfvDHT/hbc9T2rGpfPI50/ssgRp2qfPSGldyR3wlP7tJcHmwY8t4zktORlVKF+pqfb2AZ52zG/icQZDzljmn3oCuPsABbW/lL8unYQC/Etc+mT0EpvvSkfd8KIPa7ZgknT0h/pxpqcZsL07SQFDORn0ygjDaG+ZtlKdFaIKk+1/6AVSZRwc7mqb//D6eamrIXwLlg3fFnL4Xpg19bX7ZIFnS+EOyaujsIGzzAMiyBqyZIetIcWtPYTLDkqaFo2SVG4xLR0LKyc6QRlB7BY0CaOUDR5U+PQGuuBo19JN/A==
 subtype: python3
 system: true
 tags:
