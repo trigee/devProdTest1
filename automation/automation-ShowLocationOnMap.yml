@@ -1,3 +1,7 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 comment: Show indicator geo location on map.
 commonfields:
   id: ShowLocationOnMap
@@ -7,16 +11,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -30,8 +35,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('ShowLocationOnMap', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
   loc = demisto.get(demisto.args().get("indicator") or {}, "CustomFields.geolocation")
@@ -57,7 +62,7 @@ script: |
 
   register_module_line('ShowLocationOnMap', 'end', __line__())
 scripttarget: 0
-signature: oHGv+y6uqmI6bgdce6Hc70Ht5TCiYFOgCkA/SB4eZVy7U0FDASOIZ3aLqKg7yN2WkpGeVSo5tWIIuT1M3X62+9Q885vwlKaf+Jvry4OjvhBK0tZcFR667ht9YzlAGWMXZvVHIWP50AgRWqHHm/5SomaWx8Rok19IqfnfvZf4xnuyyjAMcLpJGFsw+CqWphY6vZviWDEpUqa0XGHnoLtH5fCv4WZBW7BXG7/VJzo+bG8F4hoDfCzbQ9oStnLyLSj2s0OfjLggrCrXbLy8CzTjwr3d8PROjbEIQqRWp5K9RYxfq8W4VQl1rhAPipNr9VvfQjt4FXbXpikqF8FWsU6mYQ==
+signature: v2:nMQGo3Ud3UU6k1y3426gQ96rUnL4HiO6cKL46eTNOxqG+Mm1QaLnNabnKtLi5XQZ0lf3EYQLN42Pci9fGkEARzpS4M1kL1q4EtAyTamFZrJFdBVkXNiVs5i5A0o4qPmgI/egzvm8ECrMzJST5d5uowyILys7dPdNC4Hn76xT/VBC7hT6QC2adu3pfaRfeCnnqdHKIFG4QTh9preJo7eC1NeR9PPL7Noz+0utEtQMV6Yt+jr9Lz9Ph8E6A8LIDYSgy0NfbnjDJNHZkC7cOR6/+Dd5mwfiiHJgqLNv370YGbAMoVzQo+YCBMzGSvgmot/3ZpssBSvv4C2wQdGpy/tjqA==
 subtype: python3
 system: true
 tags:
