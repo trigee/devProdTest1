@@ -1,18 +1,26 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: The incident samples (raw events).
   name: incidentSamples
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: Incidents fields to consider on matching.
   name: incidentFields
+  supportedFeatures: []
   supportedModules: []
 - description: The current mapper.
   name: currentMapper
+  supportedFeatures: []
   supportedModules: []
 - description: The type of the incident samples.
   name: incidentSamplesType
   predefined:
   - ""
+  supportedFeatures: []
   supportedModules: []
 comment: Deprecated. No available replacement. Suggests a classifier mapping based
   on an advanced name matching algorithm.
@@ -24,13 +32,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.42.22
+    itemVersion: 1.43.8
     packID: Base
     packName: Base
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 deprecated: true
@@ -47,8 +56,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('DBotSuggestClassifierMapping', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.42.22'
-  demisto.debug('pack id = Base, pack version = 1.42.22')
+  CONSTANT_PACK_VERSION = '1.43.8'
+  demisto.debug('pack id = Base, pack version = 1.43.8')
 
 
   import itertools
@@ -806,7 +815,7 @@ script: |
 
   register_module_line('DBotSuggestClassifierMapping', 'end', __line__())
 scripttarget: 0
-signature: Dd3i1ygViQ3FygsTJBuduBO1IBekUq7Cog/0IPDsovHHPoloE1of9PNWxjB+XNvnefjoENWjAF9WRtFnGJhL5cTfS800IPqthX7iWjItmjxa2TskYJzke5SM69Fu3gFoAAlW8RIXCGd8S3Bf2ucJGOF8MpbnT118sJXi2tCl5E8Fy6mfoxyyObo5OcTZLEEeaEr3k3NtovuhYhI7sr1KFGqOq9Cq0rJP8EPgU2zEzrbf8bipqy0SJNhvnzWJKU9PNpX2uaylV1d6ksQyNdOwHqvuKZhZBz8bpLxInx92hOXlr2GMqlDM6GxWdPXcaGOAfic8jDuXzBLKzZ5wvQwhkg==
+signature: v2:RXxa2rtI/qfEdA683Ti6b0vjUTXzETXNIEdZNozNxXF8RYYCdy6S5bskDqZvVVps2LBauV/5WLf4tXjUqRTIgvrcJDQ0x75+cImoPNGf1RExwD5ftTe+5dM8imI3qMxcGD87E0R84sYHJktofcn5ZjcKHAR1rnUi9yN7i/xX0qwe9ggF2EU16ya5RG0x5Oc4Um5isNxlrmhTM9hFT3L4GUT40lBBoOU5wis7e/UiMvq256LkZlyIFyM7lf/kf/WrJK9uXq2zrpRKorvzbeyQbXgAdFOiKSuBBD3/GuclPtieTtuO3P34MtB/G6Gu0WA6mClizCo6GGwyJ68gDXZYdg==
 subtype: python2
 system: true
 tags:
