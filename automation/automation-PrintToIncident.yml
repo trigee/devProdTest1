@@ -1,11 +1,17 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: The value to print to the war-room of specified incident.
   name: value
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: The incident ID to print to.
   name: incident_id
   required: true
+  supportedFeatures: []
   supportedModules: []
 comment: Prints a value to the specified incident's war-room.
 commonfields:
@@ -16,16 +22,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 8.6.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10116658
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -39,8 +46,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('PrintToIncident', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
 
@@ -86,7 +93,7 @@ script: |
 
   register_module_line('PrintToIncident', 'end', __line__())
 scripttarget: 0
-signature: GeW8GmbCPm+elRikgTw9RI7Jo6/ACrrX31WfnBZEK72xsEx6pJT3Rvvn3GlYqkn8d95X4rKv+LKELMSAthVlwazlvj3cTQ3ehtUHcHe795VsLNWtps5CNO4S/4lB+FRVQDKokihiU2wbfrEZ6VZMtoSMCiJHczmg56pGeDk6jxZd8IWflpYv1hR32V/MFq1nZ674WfKrFVU8CFL6FmEUijH5iMeH+A6TybbR7gMlImVZv1+CYzgJilyTMfsrqgp0r2CYc+LH/S08hSqXGxdGdv7kUKg7x7lCZmT/PjVG1ndulRNxz57YWAzvdBWuWQHmCTlv5rqpMdLOxKLWGjMkNQ==
+signature: v2:sOnvt9ekPIrZoxmHcW/x2R6n7LJHtLDP2wLh4lQJNm7uKVpoJ3v1z9T2Pke/1uvBDoRAY2A7beSw+c9pmEKGPny2JXhsvLLOwdFYliPIt9y6q7dbtSgys6Gdwd7jc8UMaTQD0UJOioMzNSbRW0PMXz9BKFimZOcj/e70chId9+Z/f8TP3ivq+QkJYY5fqZjBKVUnIhvS0ZRCt6vgZwkzcWqfO8cV4qbLDs++NGP5aHruKrJVicoWr1VL7kRv3Gl/8p4xRa8Q8DCYBh+hMgAfuImQaMJ0iu3IRZLJFyNLAMc3+mJk3UtmEL5k2gMhu1B5cXAzvsfb/mZN8MbB7npuEQ==
 subtype: python3
 system: true
 tags: []
