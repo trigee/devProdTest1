@@ -1,17 +1,24 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: The query for the Indicators that you want to export. (e.g. type:IP
     and reputation:Bad and expirationStatus:active). You can and should generate the
     query from the Indicators search screen.
   name: query
   required: true
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "7"
   description: Indicator last seen days  (default is 7).  Needs to be a number.
   name: seenDays
+  supportedFeatures: []
   supportedModules: []
 - description: 'Comma separated list of columns (fields) for the CSV.  (Default is:
     id,indicator_type,value,source,score,relatedIncCount,setBy,sourceBrands,modified).'
   name: columns
+  supportedFeatures: []
   supportedModules: []
 comment: This automation uses the Core REST API Integration to batch export Indicators
   to CSV and return the resulting CSV file to the war room.
@@ -23,13 +30,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 6.5.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules:
     - agentix
     - cloud
@@ -42,7 +50,7 @@ dependson:
   must:
   - core-api-post
   - core-api-get
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -56,8 +64,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('ExportIndicatorsToCSV', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
 
@@ -108,7 +116,7 @@ script: |
 
   register_module_line('ExportIndicatorsToCSV', 'end', __line__())
 scripttarget: 0
-signature: 39BnjAvQgnP8q+oWa61nTi7ghUbQ1yQ+oBRqwIgDlIzP4N3ucjojtR4O7n03fNopkGZ5FrKctHiezAxHjXOpn3mCO3b3w7C3Vv56Cc3gJjSONbhM41gn5CdEJ1h+h8o4mUIxDzo5VPKnnq48oYKZ98Lr/0xSlKbedEKfBBkNT8rH5UIUVGVAEf1OsSwEz0nN39HX3rc4uvkwm5g8H7tuO32u20UEI3iLo6TxkZss0PPSjZi3x9pmW26vlNx4XCA4Y6CGz/1dMvfR52+KsiczHawgV9kPYPXwuCQ/uoTb+woXOsw9Kk4mYX8IQ9gkqFqaX6wm0KbF6k//AmrFhKmjqw==
+signature: v2:pRVlA/Myc1j05KM8UvMhcIPo3bFE+NaUpuKpY0CD0kmoSrnt5Hm5uchP05LBfxZ5uLADWUUF3Gb3NKUphPIXhr2QrU8hUiCkryjuEVAZ2dJYfwHqNpaabPS64ij1MyXMLpnYhxxLEDbesDWEV8Kyp3I0psRw/X9FnuIDxjKQDsVdbpScq1IJHIkq0ZBuC23YmxKmeQjWefZOLcLiRW7HUaJsfTpRfHzm1s9qGVyMiTsJroMdHbyNaCE6liEaDSnIcXJuUYrgtUuJCuvgVpmJucyJFvSc51rfpYJR8QkXNorC7Up/iOHdFYQx/YntqNDSgMbB9OFA2xJHO2duMkoPAg==
 subtype: python3
 system: true
 tags:
