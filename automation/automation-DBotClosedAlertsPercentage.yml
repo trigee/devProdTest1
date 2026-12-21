@@ -1,3 +1,7 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 comment: Data output script for populating dashboard pie graph widget with the percentage
   of alerts closed by DBot vs. alerts closed by analysts.
 commonfields:
@@ -8,13 +12,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 enabled: true
@@ -26,7 +31,7 @@ restrictioncenter: {}
 runas: DBotRole
 runonce: false
 script: |
-  // pack version: 1.22.52
+  // pack version: 1.22.83
   var res = executeCommand("getIncidents", {
       'query': 'status:closed and closingUser:DBot',
       'fromdate': args.from,
@@ -46,7 +51,7 @@ script: |
   var result = Math.round(closedByDbot * 100 / overallClosed);
   return isNaN(result) ? 0 : result;
 scripttarget: 0
-signature: EiRY+s4pw+H7AESLqaXq63CmbCqZPtLIRa6d+GiXziknjmuaIw9nFPIVC4FdTQnkN+rolnNW4duTXpuNzb7+VHBZSsZv0bm4yyV4fMad3aLBwflj8Y28FgYOxSQYSSY6JUezUITYiKbzqCX9AizyZLMaIW8AOWz+5imgHCX2QKUN9vKuHGlVH5MP+RvVB2/J76RpZqCepSVH5CWUDbIkZ/IfJ0YOUvHucld+/JJoGht6wV71Jwps7iLHSobPHpsH9eC8VHcEoeZx+Kd10sQ8jpENJmR6oHYWqyW0xiBYJJI8o5NItbQcEPSGTo4cfinlohLusAwhlly58DjzCpuuww==
+signature: v2:pvADjgK5hkcPtFa9/fDK5NZ+hqsiv5eWIgkpWNXBEoJr/kFfMDUarR2OUBo825qn9GiBCXZvVOTMJN2Nx+5LILXBA/RKm+Z41otXaACMy9IufINRkUn9l8mybuqvJQg64S1xVxLELb5ZR8np0h3dmk3ypqWm8zFbBS6t2hHOOWPh4SKQBAXhiIstE4gDaHJJkBffgWyB9/TsFVPbOoEces/Qa7Q/FMOqeWdPU0NP7JE8fqS9OLF4RMa96iSb3zIukU1v9e6HkqMLWB7y0ydafAfjZ2d5TmosFciUok1yl5kc4+oH3Qh0MyB/GeUC+a98C6a+366MHN9sJq7PRoH0xQ==
 system: true
 tags:
 - widget
