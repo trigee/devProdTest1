@@ -1,3 +1,7 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - auto: PREDEFINED
   defaultValue: "true"
@@ -7,6 +11,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "true"
@@ -16,6 +21,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 comment: List all Docker images that are in use by the installed integrations and
   automations.
@@ -27,16 +33,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 6.1.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.14.13053055
 engineinfo: {}
 mainengineinfo: {}
 name: ListUsedDockerImages
@@ -56,8 +63,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('ListUsedDockerImages', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
 
@@ -324,7 +331,7 @@ script: |
 
   register_module_line('ListUsedDockerImages', 'end', __line__())
 scripttarget: 0
-signature: ZJ34w00s5Z01e4AlcRAlS1LJx+DIUGz14bXP1eHcvMsmWPO2AOk5VcxHIsZJYW3kipo/MZQ2zc9nwoL95jkI9LVz+ZYvui+JvGPa21eIWih1x91fXx0XDwvIng2GKbgCfIfbhXe1K9qB9z9QktjtthQQ404/Du5HLNz/SCIf4fwJdQ5xqKgyJOviRpOwxrTUwdjI12p5xwcMBmp4avChwZryQl75KRh27SDGg3r96KJ7hZdplmaTflJULFILiGlSY/TrMxjn259f6tC02ncBSBz623xSjLr/ttAM+eDQS/N/wzGb2gZWH607XgqGplOp+32EUivX4yrjheGWGjx05A==
+signature: v2:OgXYGpAKybyYpwVu/B7BDZAj6DK/e51M4FfgcXXqSSVpws/1Bi8VYYf5V1vjvSYwMod85DPxVvgIfJZ/wViiKNmmSqbM1iTIVpRipxSKh2oo8P7cj91kxOKiQx6mda3zxRwgB/MRuUF9E3ffHn5W+ZRbUXi0gVNCA6OtNMQAqvuu+b7l6pbD5tR3dBsxaPm5GzVMlbcriJrzmUpGR1Tx+QKwjZAMJR1wo/YwRPEOSmkooEjJQW08tZ7ee08FOkYURZlxCj2yHReHq2RU/7po5oni54jjxjrWom/HcwJJL6oJke8I4xoR2Qu1UZ1UHNz565lR961Cnwp3xo8QIMIZ3g==
 subtype: python3
 system: true
 tags:
