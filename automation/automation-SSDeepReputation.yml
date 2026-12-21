@@ -1,14 +1,21 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: Ssdeep value.
   name: input
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "1"
   description: Check similar values in this time frame (days).
   name: timeFrameDays
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "50"
   description: Consider ssdeep similar above this threshold.
   name: threshold
+  supportedFeatures: []
   supportedModules: []
 comment: Calculate ssdeep reputation based on similar files (by ssdeep similarity)
   on the system.
@@ -20,16 +27,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.15587674
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -43,8 +51,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('SSDeepReputation', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
   from typing import Any, cast
@@ -94,13 +102,11 @@ script: |
               if res and isinstance(res, list) and len(res) > 0:
                   contents = res[0].get("Contents", {})
                   context = contents.get("context") if isinstance(contents, dict) else {}
-                  # Sanitize ssdeep value to prevent DT query syntax errors
-                  ssdeep_value = str(ssdeep_indicator.get("value", "")).replace("'", "\\'")
-                  file_obj = demisto.dt(context, f"File(val.SSDeep == '{ssdeep_value}')")
-                  if file_obj is None:
-                      file_obj = {}
-                  elif isinstance(file_obj, list) and len(file_obj) > 0:
-                      file_obj = file_obj[0]
+                  ssdeep_value = str(ssdeep_indicator.get("value", ""))
+                  context_files = argToList(context.get("File")) if isinstance(context, dict) else []
+                  file_obj: dict = next(
+                      (file for file in context_files if isinstance(file, dict) and file.get("SSDeep") == ssdeep_value), {}
+                  )
 
                   if isinstance(file_obj, dict):
                       related_indicators.append(get_indicator_from_value(file_obj.get("MD5")))
@@ -186,7 +192,7 @@ script: |
 
   register_module_line('SSDeepReputation', 'end', __line__())
 scripttarget: 0
-signature: gC7Nx+PkPJPMhOgSCEOx4oSCWrFV65c/h1N/PoKeP017CZABV/rbLkCMAy/zpbMPkamIRJioolgk2pKwAwMgIVi4PrXX5uyQk+18nIybKzuqOYSj6RGqhbO9PXYRh+3OW3LflTzTr1Qn5agI4eC075zBz2uyfcTndWR5nuDCoKOyxb6QT6pRV0iBekFkZd46gMhUJwLieRWKhqIJ9M/obPXN0HSp/rJpw96Fhgsw8DbiL6csrWxlqGrY+zLrABjs7RWkMoXDvv40jkxXlZxX5z0ou8ZgFcZYvSVncqYbKUOmi7mZ5TbIDcTI+kpCnqKHz8iuqhw4F6DdlOiaTnXoPw==
+signature: v2:YV0M8eNzy5zxR1lWChF++fGeL+fXyUWgFlCwBbTHrClVvFdmov/o25Xynd01Tf0giFHMJRwdAlhGKhN7YOCwl2F7p5lY4qFF+JFz3HOLp7bG87QhXpAV3JZoDnCWqSH1CO6ERKQiWObyjx9R0VOpqEdQmGWUtxO5nx/kAvXDYhgv9B9+NF5lFiMD9GDCRypJY5nYTSYfIwUGRn5/ycHJaLv5nHvEcvpXdHC1ii0ip6R6brqWmnp7aMG0mYZjCcqakYIKg4vZK43cRnaeyyGKz9MrIo29d7hqxBK+7xWO36Ao+ppKh+WtgrfOkggpNIyw+bkwfsq2jXVMjablh09PPQ==
 subtype: python3
 system: true
 tags:
