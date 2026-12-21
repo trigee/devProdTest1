@@ -1,11 +1,17 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: The entry ID of the QR code image.
   name: entry_id
   required: true
+  supportedFeatures: []
   supportedModules: []
-comment: Extracts the text from a QR code. The output of this script includes the
-  output of the script "extractIndicators" run on the text extracted from the QR code.
+comment: |-
+  Extracts the text from a QR code. The output of this script includes the output of the script "extractIndicators" run on the text extracted from the QR code.
+  Note: The extraction output is limited to 1000 values per indicator type.
 commonfields:
   id: ReadQRCode
   version: -1
@@ -14,16 +20,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 6.10.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/qrcode:1.0.0.11458275
+dockerimage: demisto/qrcode:1.0.0.14169403
 engineinfo: {}
 mainengineinfo: {}
 name: ReadQRCode
@@ -46,8 +53,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('ReadQRCode', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
   from typing import IO
@@ -139,7 +146,7 @@ script: |
 
   register_module_line('ReadQRCode', 'end', __line__())
 scripttarget: 0
-signature: n3sDm55LALM0hqdIlz2f3QrnQltAcmxTYSDkC7bVNqjsLpaDuIC7LhzdCHb8EAzwKhd2pQEXCMmnp+qWPBkWGacgZKGQ1eImXy2zxI7BXIYM51f9dwPP9LPH3H07KY2vvcPUX2R1ddoTSZCUX06Srr8B4xetZ/8KRxCEnb5ap5X+0KgNHq4rdXhjTs+PuYzFPPg87spuprcaWiBZk5xNmaPJ9tg2NEb1c3M6YNGZjBLNqRSW5HtEBdLDVTTpB1V6kAUxtS6IMpZKcu1+EDRimFlMh0HE14IYaqhmCNU/pUMfvF4fG0DLqbJCx42So6yPHcPHpKq4jRNIQkVJRlypmQ==
+signature: v2:ewXbItbkpd/sujb1QwV7Ag7dtXnDPdl7umHhi4b2aiRN6chhFKvmi2bFlZb24jTQV2GbGpoXwwzBwaBqSO7DVnbTGHE9rfgqLXkdFvxcdB708kdFiPQa41DhN3dbU3SSKMipxfv/Eos3+XJVApewG1YOdspUt4ZXr4vzK8JLvEt5MD7OZ7O8aRtSZIYKGQ2Fz/Jvqn70HZ5Nr15EeyUxL1cU9DG8TJDYH1CmEckmJBqcevGTBUCVvR8upQK9yrUJY5h6hGKayPTvXi7kjfEZH4AOaXTM61/8Z7ZAThJaxsC2YnhoKwXVhkmfZLeksfW3qvFmjwtfs64AfIHAEtjN1w==
 subtype: python3
 system: true
 tags: []
