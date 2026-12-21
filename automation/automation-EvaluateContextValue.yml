@@ -1,7 +1,12 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: The ID to identify the output value.
   name: id
   required: true
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: raw
@@ -13,21 +18,26 @@ args:
   - raw
   - url
   - base64
+  supportedFeatures: []
   supportedModules: []
 - description: The DT expression for retrieving a value from the context data.
   name: value_dt
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: The DT expression for retrieving data for the evaluation from the value.
   name: eval_dt
+  supportedFeatures: []
   supportedModules: []
 - description: The key name that is associated with the value before it's passed to
     eval_dt. If this parameter is provided, eval_dt receives a key-value pair (the
     key name and the value for the evaluation) in a dictionary.
   name: eval_key
+  supportedFeatures: []
   supportedModules: []
 - description: The sub-playbook ID to get its local context from the context data.
   name: playbook_id
+  supportedFeatures: []
   supportedModules: []
 comment: The script is for use with GenericPolling, which checks the completion condition.
   It uses a DT to retrieve a value from the context data and evaluates it using another
@@ -40,16 +50,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 6.10.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -70,8 +81,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('EvaluateContextValue', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
   import urllib.parse
@@ -152,7 +163,7 @@ script: |
 
   register_module_line('EvaluateContextValue', 'end', __line__())
 scripttarget: 0
-signature: lq/eA8j+C9OFNopDqttk6h3gFW59FWfVQzC1RpSe1jowGUeLBCvT1SzRCuYuneV+6KPMd/hq1llIBV1Q5fKSxDhBbRjrCuljgtEua9uZKITbUXpBH+MQ8PUDvrAGJxBFl2z264j/N6izkOp/BMQ7kjxnXw+z8612FhvKfRL33N55dZIJiR9NUtubOPQ8CShG/SvY4abCyPCfBA74QKE0m6W3c+Vuvggn7m0SBeWZZPI0cXXZsYFOdlW2PxfpxwssBGJcKYFv2HeZGfGCK01cR7APEdc6tHDUQrWo1bnZHb8X8iNoEL9leY99uUBY60vojglhykNk3rE5f6vVtyConA==
+signature: v2:CSsBKdvMgNpjaXDLfp/AfqjzPHvMgNNnnVcZlqKZ9ja5OARRLLPsh1pjmdC+2rBnO1ouX2W1/BHnCwPlY+kaFduc41zLzRrSVn+EeWksmW2RUSeWLcJcsV7rMAZ3fm5emnyJq0uenXBa+k0Bw/sJiuqUGDZkW0aI9WI5tq1HMYSQxFojs1j/oET9DwK+rlrvPSNfggIP/A2gX5rDoJhCJs3x35Pl5ubnVeWBDJrCgNc4ODqUYb81soRkulp9zonH+vNkXoSa3DqA6v/2RNS4gfD4waNkpSu7xJuVG/rNHTMmOPivY9mAQ6cuHmi/pT7jPGiYDAvzJnyYVDRgQFtFsg==
 subtype: python3
 system: true
 tags:
