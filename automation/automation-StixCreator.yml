@@ -1,3 +1,7 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: A JSON object of all indicators and their fields, indicator index mapped
     to XSOAR common indicator fields. Indicator keys that don't match the XSOAR common
@@ -6,11 +10,13 @@ args:
     indicator value (e.g. 8.8.8.8 for ip).
   name: indicators
   required: true
+  supportedFeatures: []
   supportedModules: []
 - default: true
   defaultValue: "true"
   description: Adds a second backslash to all existing backslashes in the value field.
   name: doubleBackslash
+  supportedFeatures: []
   supportedModules: []
 comment: Gets a list of indicators from the indicators argument, and generates a JSON
   file in STIX 2.1 format.
@@ -22,16 +28,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/py3-tools:1.0.0.11597437
+dockerimage: demisto/py3-tools:1.0.0.14648826
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -68,8 +75,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('StixCreator', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
   import dateparser
 
 
@@ -930,11 +937,43 @@ script: |
           self.has_extension = fields_to_present != {"name", "type"}
           self.types_for_indicator_sdo = types_for_indicator_sdo or []
 
-      def create_indicators(self, indicator_searcher: IndicatorsSearcher, is_manifest: bool):
+      @staticmethod
+      def _produces_object(xsoar_indicator: dict, xsoar_type: str | None, is_manifest: bool) -> bool:
+          """Whether the given XSOAR indicator would produce a STIX object / manifest entry.
+
+          Indicators that never produce an output must not be counted when applying the
+          pagination offset window, otherwise the produced-object count drifts from the
+          actual number of emitted objects/entries. Two cases are skipped:
+          - Indicators whose type does not map to a known STIX type
+            (see `create_manifest_entry` / `create_stix_object`).
+          - In the non-manifest flow only, `file` indicators whose value is not a valid
+            hash (`get_hash_type` returns "Unknown"), which `create_stix_object` skips
+            (`create_manifest_entry` still emits an entry for them).
+          """
+          if not xsoar_type:
+              return False
+          stix_type = XSOAR_TYPES_TO_STIX_SCO.get(xsoar_type) or XSOAR_TYPES_TO_STIX_SDO.get(xsoar_type)
+          if not stix_type:
+              return False
+          return not (not is_manifest and stix_type == "file" and get_hash_type(xsoar_indicator.get("value")) == "Unknown")
+
+      def create_indicators(
+          self,
+          indicator_searcher: IndicatorsSearcher,
+          is_manifest: bool,
+          offset: int = 0,
+          limit: int = -1,
+      ):
           """
           Args:
               indicator_searcher: indicators list
               is_manifest: whether this call is for manifest or indicators
+              offset: number of produced objects to skip before starting to build STIX objects.
+                  Used by the no-cache pagination flow to avoid creating STIX objects for
+                  indicators that would be discarded by the caller's slicing.
+              limit: maximum number of produced objects to build (STIX objects / manifest entries).
+                  A negative value means no limit. Combined with `offset`, only the
+                  [offset, offset + limit) window is materialized.
 
           Returns: Created indicators and its extensions.
           """
@@ -942,11 +981,33 @@ script: |
           extensions_dict: dict = {}
           iocs = []
           extensions = []
+          # `produced_index` counts indicators that would produce an object (matching the
+          # semantics of the previous `iocs[offset:offset + limit]` slice), so we can skip
+          # building STIX objects/manifest entries that fall outside the requested window.
+          produced_index = 0
+          window_end = offset + limit if limit >= 0 else None
+          window_full = False
           for ioc in indicator_searcher:
               found_indicators = ioc.get("iocs") or []
+              # `total` reflects the full result-set size and is returned by the server on every
+              # page, so it is already correct after the first page even if we break out early.
               total = ioc.get("total")
               for xsoar_indicator in found_indicators:
                   xsoar_type = xsoar_indicator.get("indicator_type")
+                  # Skip building objects for indicators outside the requested window. We only
+                  # count indicators that would actually produce an object, since indicators
+                  # that never produced one never counted towards the offset.
+                  if not self._produces_object(xsoar_indicator, xsoar_type, is_manifest):
+                      continue
+                  if produced_index < offset:
+                      produced_index += 1
+                      continue
+                  if window_end is not None and produced_index >= window_end:
+                      # The requested window is full - stop iterating and fetching more pages
+                      # from the searcher instead of scanning the remaining indicators.
+                      window_full = True
+                      break
+                  produced_index += 1
                   if is_manifest:
                       manifest_entry = self.create_manifest_entry(xsoar_indicator, xsoar_type)
                       if manifest_entry:
@@ -963,6 +1024,8 @@ script: |
                               extensions.append(extension_definition)
                       elif stix_ioc:
                           iocs.append(stix_ioc)
+              if window_full:
+                  break
 
           demisto.info(f"T2API: indicators count: {len(iocs)}")
           if (
@@ -3296,7 +3359,7 @@ script: |
 
   register_module_line('StixCreator', 'end', __line__())
 scripttarget: 0
-signature: uwnz3UljK+3Vd7klEKrnkZBbrJcGxcqr/B7nxOS46n4U0p1M2aj/izBcG/zqRQG9mzcebtSoZ5+cXONGW1HxlezlqGgxxOZWWzMX/gzCUwqLKDone40QBDKU2RZNwuuE4achkYCtXcuzyidf3B/OF2ow8TOANnGBYUY7M8gV5ZwaHbwF2rwt2McUjiBzBHiwQYrSnHl8LLPjHV2IzvbbxTJIFQrUF2ApMAMBVXmgJh32qhRD/HCN+Z3DOnBtZs9h9skRKC0cKOhYqHlmxJbYXfDdKnQsg4mahvajBVHSMki9EZR90G9/KgcPMH9kH9sGZwTUFMnu5XEn8Wibs95+2Q==
+signature: v2:RxamZgLNBJqNcrWDlpev0VUA0/KYQpAdPIuJx35CI4T0QuuVpeUmhSd+E+RYs8Rc+kgWfyAdaKSijHn5U97yMDZRmQpXxmhas251zIGb5MXXBlmRoBq6qTsr3SVBGkqjMjFEQXy9pUsgViaHT8Byxgab/KJV1gy+3x32vCj3Ws31xj4deNav4vk2Ar6xAF6SeGCiOxZN2NkkZZe1Fr8aJlFYyWPoa6LmFvfN3PoDiNdAY3DzDUGMvEqqAYnuU7aYUwEN7Y3Atpi2sPN4k+vV82vhuXcXcamoINUFfbhy+HQZDD8YB/w2zMe2In1ITqxLGzKdJQY+/yu9bHwJx3S00A==
 subtype: python3
 system: true
 tags: []
