@@ -1,8 +1,13 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: Domain to look up.
   name: domain
   required: true
+  supportedFeatures: []
   supportedModules: []
 comment: A context script for Domain entities.
 commonfields:
@@ -13,16 +18,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -36,8 +42,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('DomainReputation', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
 
@@ -71,7 +77,7 @@ script: |
 
   register_module_line('DomainReputation', 'end', __line__())
 scripttarget: 0
-signature: 35JlLJZs4wITkWBa8vBwumq7lSc+J0XuvrzGWvnHoJl/l+LoFPahNcSUm5dNs2FbwvgJPPLAQQ1LXgahCDKEz3foV0HNGwzxrnQi95NzSh5FXDu8jeUDgQHdVstC3mTktwPW59lWlUrGhBSf9L5kV4PP7oG0GKbrL4HLrDhSaSS7TRZmo+s5APPb1CFvtgb8J1qr2y178hrcElXdM6FBN24yrZ4y3U2b5EtkrZ4WjLPbdOT7i/HVKiriLEIEI58xX3dMsAslkssVH3J3kr1yLKVTNs/sjE+2IoqW4+mEyOQRvuqZHQJPSb99YFJ9+ANqpM2JkPJ3y2mKigBA+4dSVQ==
+signature: v2:siGfdnzHemDZ+qCruxFt1YGn1UlHrEKza9w0c2Yggyhcxy+kcpu7TfORy6UxjR8eKZgW7rk2QSfF6D8v+/q75I3BOzTU2iya7OE8q6HRwzppBYpQsiJJ/tT0zLDmHMBZ8BHzUOczvXMPOIAptt5GZkoEX3FzLjnkpJkQXcNULEOGOfTxV2UphM4s5vgb0Dge8ayaW0RBGsMZN83rDh1VWNeU65n8KGfTxLnklXg8EG0HTT1YKLbDI6Kbz5aOI6FAQZYhF0dZoiuP2UVdusY1Z6i96yCNL6haU7PMMbiHOpiRh7u/tEcmv84TH+GiqrL5y7GAa3D3lb8+ene85AZtXg==
 subtype: python3
 system: true
 tags:
