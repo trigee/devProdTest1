@@ -1,7 +1,12 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: The entry id of the excel file.
   name: entryId
   required: true
+  supportedFeatures: []
   supportedModules: []
 comment: The automation takes Excel file (entryID) as an input and parses its content
   to the war room and context.
@@ -13,16 +18,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/py3-tools:1.0.0.11597437
+dockerimage: demisto/py3-tools:1.0.0.14648826
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -39,8 +45,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('ParseExcel', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
   import xlrd
 
@@ -94,7 +100,7 @@ script: |
 
   register_module_line('ParseExcel', 'end', __line__())
 scripttarget: 0
-signature: a+yeIw2LakB1rAZAChd3aNVQIYwWsUT+nbxxRPeMhzAx1mY5+0yEf4/GxHDAC5kC2FSYsBTKnHmJpKvTfiWde4eJ7NUS655PqDWkFyRBJr+woIn4Zh+Ldn8Uz6o3CnGGMJ92II7aMFO4q8AZzqxx9rVCIkpJ2J4USLH6pse7u3IZggJXQB1r2vTG7eM3Z4qCTsncHioHko06QQ3vslVyr6CD5hNO2HN3C7H0IpmXZakcOfEeBeg+47X9sjGoM++cGaWxUCfFptFJZ7/Vvtya3L4RjoHVrHWQIeqs0np78Pal8yYZUHwWORu6dQcuOZVJrPEcWBJPPO3Qn/f2pDwjBw==
+signature: v2:gQNKdBy8j81HpUG3Ln7Ucv13Z+mmkqXuI8X/uf/SkIIbkttQlRCgy2fiXspjPqtW/zFC2XzFvLauutT41RkYcl6lAJuBb4u/KNjILjRVnPhL642OzBwj73PwgMGn1rz5daDmhZheC2mkXm3ubv08rKUvvIJWGDlDC/Vp/PeSIa/4sNNLcT2Fhy1ncs5l6NBQiZnwHJWbu8mnQH15NSlh2Y9t+AQYWyvBF6Zoegntzb8klC0IHlmCXsRPvxoxuKwi26yRcD7HFkxAM2l7goIFjMwEzfMqkS/8WZ483WezCt8VIu61iOCwS1fgWuywN5xbidW4SjVqioBQuHkqWatW/g==
 subtype: python3
 system: true
 tags: []
