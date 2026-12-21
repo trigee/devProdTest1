@@ -1,22 +1,31 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: Who has prepared this as-built.
   name: author
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: Whom this as-built was prepared for.
   name: customer
   required: true
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "7"
   description: Days back to search for incidents.
   name: days
+  supportedFeatures: []
   supportedModules: []
 - description: Maximum number of results to return - default 1000.
   name: size
+  supportedFeatures: []
   supportedModules: []
 - description: Retrieve more information such as dependencies from a specific use
     case.
   name: playbook
+  supportedFeatures: []
   supportedModules: []
 comment: Generate an as built document, as HTML, based on the running XSOAR instance.
   Requires an instance of the Demisto API integration configured.
@@ -28,13 +37,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 6.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules:
     - agentix
     - cloud
@@ -43,7 +53,7 @@ contentitemexportablefields:
     - xsiam
     - edr
     toServerVersion: ""
-dockerimage: demisto/teams:1.0.0.10133006
+dockerimage: demisto/teams:1.0.0.14846051
 engineinfo: {}
 mainengineinfo: {}
 name: GenerateAsBuilt
@@ -53,8 +63,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('GenerateAsBuilt', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
   import jinja2
 
@@ -970,7 +980,7 @@ script: |
 
   register_module_line('GenerateAsBuilt', 'end', __line__())
 scripttarget: 0
-signature: lTDFeF7M9ucWHKMyl60pMAfk0HKhDndw+TiqBErCghEZnlx5w983ldzzUPARJiim3tAEn3h9V5yFiZcx8ZvkTiyFbt4OYfxHKcxoM7Ao3pwKVf1P1JxIRYuf9E04LyxiXCk9KEakoNnnuoRUw/wxB0nz+BwrCdsYiTX/NFmLMKUKOpKQUL43UrlgyN3FmZKL/6f9ZmXkm4XuzNQDMFvjse2PIXXYec2TdtbW+ejHy0inaAE5KR3nns+WDp/X0X8qN2izj3XGyVexoaIeafO7Yyab4J/Oj12Mbhzc1JEz7IR1Ii/fVCjEFsTJtikPMt/FWbDB8V0jOjypWSH82G0DLA==
+signature: v2:eTlaBLOmnkNeBIiEPkfCX3PtYQGTvpRk92Vjjb2tV+Dhf40TqyP9qew2wD4qqA32Lrlab7nvnFxGYBKVkiI5ct2V2lmw0UJCX/HZIy8+hOBeFQK5JKQ2J20AW1mf+517Xbi98LDrLe3hICCpgcW1Fvp967cj3h3252+2DLkk+KFR5WTtnHiMVqdcHQpw2lN4DMhSRjz+UkmTwZAJ38rVJ3sBcGG6LsXtbNTYCkhZqzPczGN4cUe/LXHIO7p9Q2u+r6qvJN9I1yMDt6KW2jXhueR8fSx4eu3TJw+glcbwbvO0mTBrWZwVk/BHqrgaNOTmWdFFe5yRf6vG+Rf08CTYNg==
 subtype: python3
 system: true
 tags: []
