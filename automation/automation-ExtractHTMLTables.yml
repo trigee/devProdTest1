@@ -1,11 +1,17 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: The HTML to extract tables from.
   name: html
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: Extract only the tables with given indexes - 0 based.
   name: indexes
+  supportedFeatures: []
   supportedModules: []
 comment: |-
   Find tables inside HTML and extract the contents into objects using the following logic:
@@ -21,16 +27,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/bs4-py3:1.0.0.10120494
+dockerimage: demisto/bs4-py3:1.0.0.14788468
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -44,8 +51,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('ExtractHTMLTables', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
   from bs4 import BeautifulSoup
 
@@ -112,7 +119,7 @@ script: |
 
   register_module_line('ExtractHTMLTables', 'end', __line__())
 scripttarget: 0
-signature: rpn0x65QKL5qwLu1Mtb6stWGJUB3cyj6IIT9b4WOdHzRJnoVdtbnTFIT06bCa7aOSjnJzAYREm0h6vwmYnzr4r4KZ7lFTrzH7FDwLzdJzM0/OSEQkxNEWsQQ+WD9AdU1qGqO/ky60LCiXwWAtzUX8nsuiwKlz/6In9emRtgDZy+MxfBm55rTD8gljuBfwoB0axxr9bV0/s9cwNQAqK+FF7pu8OoXakX5LMQNFyrXIbyhh5FM8vJ2mUnm1Zz7b7kHgB6pCZacMhT3cwHt2Opab/f/e8YzdBFETWuAKhR/GYH/LuyTLeA07z4Vu5Qi1/jSqTIt9E1oI+dtIxJ8grK1Kg==
+signature: v2:Gb3pYT6GX7RGeTpzVjbvwUEKDzHWUfQIGUcTybQKIZYWbkzztNTxxnv+R0w6ly/q5jdUvbJx3yMFjO0TawO0GcxJz7I/AErneBvUq2xR+bsS/+uS9GG1gwKXwTAgwxyjdi5TMptJhVdcOrPpL2REdttJl4Pb6XSuGYxD8ZuLpW4BwNp6F05B+EtGdggDnFnYKjFEX8chsNIJEn/Qr9VzhPxi+fDeMzschu9pUYbdaHkSv6PR4BOiN9PHx20o7rQttaZeEjQEtToKwcRC/xw7zE+RHsgoiCv6iZCHH75SRxXcbtLjDnGXRQlpwIu5aM42iyOD7uRpiVVxJRLFG3XxTQ==
 subtype: python3
 system: true
 tags:
