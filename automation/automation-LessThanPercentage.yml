@@ -1,12 +1,18 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: First percentage.
   name: firstPercentage
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: Second percentage.
   name: secondPercentage
   required: true
+  supportedFeatures: []
   supportedModules: []
 comment: |-
   Checks if one percentage is less than another
@@ -21,13 +27,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 enabled: true
@@ -44,7 +51,7 @@ restrictioncenter: {}
 runas: DBotWeakRole
 runonce: false
 script: |
-  // pack version: 1.22.52
+  // pack version: 1.22.83
   first = parseFloat(args.firstPercentage);
   if (!first) {
       throw 'firstPercentage is not valid: '+args.firstPercentage;
@@ -59,7 +66,7 @@ script: |
       return 'more';
   }
 scripttarget: 0
-signature: jNuGlsEDxIBQ3YaagmQ8qaLxoVvV3ioW3m/lDI++pRXEUGlLoqaZtNbhJsvlH2mX81ZhYB3KLD0ZVrGHnOJTusznVU3r9bE39GyTwaqPMgLkpYz7znDsbv+iMQPAwbBMw5ErlkOSXuKjuBjSisMz5YEGk/L4LwwzAXsnYCN2jv8v+QzNxvq8ZPsZ6U0Gg101mu8nCAt9BQ7HymxU0LFBP0GYd+mRtYNKaRV4yy9i5h+PvWzU0mbagVgG+j3zZr2jzE5/9wljdcnz6P4sG7xZ1H8F/lpv20bb0xmEI2VoQySgmOoBXdqb/rOmjXgHvXyq9/POiYqyq0IbV/ASxojrSA==
+signature: v2:byACaLNL7zmtbQ/4f8RPYjz/QQd/kwtugpFbbcQqu7wWqNILGoqAvAmX0cWbgC7sk0VAUm+vu3+P0y1UlvrfL82vOTlz5+Ul9BT1R99vNqYId7YbjxjrBiI1JmcbKutjiLgYm0/HMsIgGAOOae7AfH9i11PFWif1F2jbYi8oOlcQrxchMNDasUJTNEynJsr4qmpHg/FLFU0tYpHPNrnYyrFIALcfMqlxCtpj8T7jIJBunUINEG/a4/CrFMeF/AvelqbCPnT05WVyz3kYB5nkxpnF9KiEaLK0un6CLy3rzmLWZ5x96L8iJh07NwOdh0okmjStBoO9eNbnKh3UVP+ubw==
 system: true
 tags:
 - Utility
