@@ -1,19 +1,26 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: A comma-separated list of hostnames to check.
   isArray: true
   name: hostName
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: The regex pattern for the organization's hostname for example \w\w\w\d$|\w\w\w$.
     for hosts that look like pcx1 or pcx.
   name: internalRegex
+  supportedFeatures: []
   supportedModules: []
 - description: 'The domain name for the organization. For a single domain use this
     format: "bla.com". For multiple domains use this format: (bla.com|blabla.com),
     where the pipe and the brackets are the OR condition for regex.'
   name: domainName
   required: true
+  supportedFeatures: []
   supportedModules: []
 comment: Checks if the supplied hostnames match either the organization's internal
   naming convention or the domain suffix.
@@ -25,16 +32,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.14.13053055
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -56,8 +64,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('IsInternalHostName', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
   import re
 
 
@@ -95,7 +103,7 @@ script: |
 
   register_module_line('IsInternalHostName', 'end', __line__())
 scripttarget: 0
-signature: 2rGbzFIHsiTe3XTzbOzLpAt03umNQRPoq62eyW67hQjAGbkZwUz7j7L5eMGttN9zgUP0nymVe2Z8Fc7NZZGIyYCnspN7wR7fCI+uPiooRyCVQTPo+fQquQZJkzlh3/zh3E7ajh9FAKicygwReWAvbLy6efD6e1YdbpTAfrGauryr8bDXItGaRQD7jBh2gjG/oTXWdiIhVEJlQXitJRP8yRstkp42Bpiax7sXsbV26Hq9f2CgtvZVHUu+5NMUJvKgrYDSDAZc0+4O7YMzDTSQtmR9WVc8bOqC+A4WHc8xTWMGExMgw4GnRq3biFnEQHw3xersHdKwj34bAzSgAB6p/Q==
+signature: v2:mTvMLaPsInyn6cCF5pbJLq4Kv3fzRPN7GLWbww8LUpskFBl7wMEqE8/s782gFxXFxa/hvhUC+uOBSaQVs+dAQuL20of9ax26DaYHwyjfS2NBHS9pnBYD1xhGvcjjbSmOGltdPp3ORDTbDbxXDNXZQ9s6sC1bjHP9iQsbBmpdQCY4RKm8BnGR6TITps7fIh4pKFdh8/fGCtVBHLEBsQN1YVGiXhwleejNOkpO1u+9308HAVbFFbDcYeYfyNGHD/px/qtYfy21oyHKhoIXaFKPTHcJ/DiEkX+6gq7m4J+0VJBpkI4rSv47PdSQN98elpXRZoOzwz0S1ZgbUAld4YsrKQ==
 subtype: python3
 system: true
 tags:
