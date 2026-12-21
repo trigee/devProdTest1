@@ -1,13 +1,20 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: Name of the file to validate.
   name: filename
+  supportedFeatures: []
   supportedModules: []
 - description: Base64 encoded contents of the file to validate.
   name: data
+  supportedFeatures: []
   supportedModules: []
 - description: ID of War Room file entry for the ZIP content pack or the integration/automation
     YAML.
   name: entry_id
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "yes"
@@ -16,6 +23,7 @@ args:
   predefined:
   - "yes"
   - "no"
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "no"
@@ -25,6 +33,7 @@ args:
   predefined:
   - "yes"
   - "no"
+  supportedFeatures: []
   supportedModules: []
 comment: Runs validation and linting using the Demisto SDK on content items, such
   as integrations, automations and content packs. This automation script is used as
@@ -37,16 +46,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.5.0
     isoverridable: false
-    itemVersion: 1.42.22
+    itemVersion: 1.43.8
     packID: Base
     packName: Base
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/xsoar-tools:1.0.0.11807991
+dockerimage: demisto/xsoar-tools:1.0.0.14665672
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -70,8 +80,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('ValidateContent', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.42.22'
-  demisto.debug('pack id = Base, pack version = 1.42.22')
+  CONSTANT_PACK_VERSION = '1.43.8'
+  demisto.debug('pack id = Base, pack version = 1.43.8')
   import io
   import json
   import os
@@ -381,6 +391,9 @@ script: |
   def prepare_content_pack_for_validation(filename: str, data: bytes, content_dir_path: str) -> str:
       from demisto_sdk.commands.init.contribution_converter import ContributionConverter
 
+      # Use only the base name of the file.
+      filename = os.path.basename(filename)
+
       # Write zip file data to file system.
       zip_path = os.path.abspath(os.path.join(content_dir_path, filename))
       with open(zip_path, "wb") as fp:
@@ -396,6 +409,9 @@ script: |
 
   def prepare_single_content_item_for_validation(file_name: str, data: bytes, packs_path: str) -> str:
       from demisto_sdk.commands.init.contribution_converter import ContributionConverter
+
+      # Use only the base name of the file.
+      file_name = os.path.basename(file_name)
 
       pack_name = "TmpPack"
       pack_path = os.path.join(packs_path, pack_name)
@@ -903,7 +919,7 @@ script: |
 
   register_module_line('ValidateContent', 'end', __line__())
 scripttarget: 0
-signature: Hkyi7gg8WualgvYYQy9MrrAdL8ABSbPn5rGfCUyHfGpDq6FUjmqiFNWXw7onTP8J40znLke0XRJmxGjAVuXwiB8rOhVCK0WVBeZeVyFrHo/tORfip8G/7qqJkTjl0K21lSjX26jwhjrt3yACQ7NfT3qILLIJsrP0o0iRVc0MpZuPE+FNTPsbhbd3regGB5nnUSUXHa+o2EDMQ6Uma7gd/F5odr1iyzVH3yVp+CHbPI4KWMf15tqODZmUrw8MHet1SZ2LYIy2WCeda6bd0FOEruDMPCpxkUAIvM3tqhU2D+7GxvHyit+rwfzDZM99cRF+3y3GjUPDexkckvsGx3NL4A==
+signature: v2:lPozRO2Q3jDxPYBMVoAU5Zd34lS71TLu2EeVy8eO8xAZSJLUMpH7U9NeT09cV7AbjxH485qWPY3MCsVF8cH23vQMwL33zgFGSICowjiS398dx/JYFj/NzziGzffqAuWtnlFV8N8tAqAq59yjQgll/EbcUYhIrrihZ84X+yWlldakFhBYuPqMeECITWQofo1ByJrdMhd7xBJZEx3pt0+cEK2UctYjjvtafdYagGMH6+Awy/RuhJN5T9n4nYK1b1snnuZOpytHjaU8Hvk/TRGvPD5Pj3dgFC5EnP1ggKEw9SWaDjm7yEwUqBpZb4A/qTFrXLSwAjy2wnWnyCURRapqMA==
 subtype: python3
 system: true
 tags: []
