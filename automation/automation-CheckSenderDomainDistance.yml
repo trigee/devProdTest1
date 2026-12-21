@@ -1,3 +1,7 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: The domain to be measured against the domain in the sender's email
@@ -5,14 +9,17 @@ args:
     are assigned jane@acme.com (could be multiple domains with a comma separator).
   name: domain
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: Sender email address.
   name: sender
   required: true
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "3"
   description: Distance that is considered close.
   name: distance
+  supportedFeatures: []
   supportedModules: []
 comment: Get the string distance for the sender from our domain.
 commonfields:
@@ -23,16 +30,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 engineinfo: {}
 mainengineinfo: {}
 name: CheckSenderDomainDistance
@@ -48,8 +56,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('CheckSenderDomainDistance', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
 
@@ -130,7 +138,7 @@ script: |
 
   register_module_line('CheckSenderDomainDistance', 'end', __line__())
 scripttarget: 0
-signature: dKZwyzr5wrYYN5ee0acE/4QuySGh5YZSgQ1FJjMtS2osVS8MMoezzhuTZkSd4dQ5b6nf8cQ7OvgxvzoYUAQANxhgtV/Hj+w67HQhNCN4rnW0fqpWAAtpRI3pScOl8E76lbq3Ji7zLm+vELrFY4J6stByGqXFwtRnxC+csW34RJsvXuEmrivT63qH6k+nEp05wvVBvLWM1tFzmXvczGAB7y/jG4netgkiHHjFUiuC7h2lvfdu35mjQYjMWwzInWyBc5KZNQay5ImyQpyRBUYiZE+6+UpgQBY2kY8Uu/56qJIwQHB2vVpUK9QRHah1tW2DJ7p6F+sqZrvxZw4mHI0+lw==
+signature: v2:0k1sG38tGkC0SMuKPQUfxTLAjCkyP3rmKRNcjqt3px8iJDBTHNOskSNhrF1optfeSGwkZnkcQ9GkpEapDUSyRM9Qr+Oy/i/FBTj2+YyQ9b3LrDLtWVayH+cOXP2wQfcz/1HOLv0wP/DNqjqVU4pgS2uboK3w/bxqLUTn1uyEdaAR4BNzw8cB06ybejJrt0zvfPwgKB42/fYLmk+eyJtjQoEt9sFZmTOsfReaNWeywSdpnydLyxVRIsVapNbHkeZeUY9PBg0UF8Xv3sOHlr72Ej+06jv3xyyvMbedotp/W+82U0RA6P9eM7r3NshBMsLbe4RaWmlHkL8B8xcQcWhKNA==
 subtype: python3
 system: true
 tags:
