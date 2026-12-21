@@ -1,24 +1,33 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: Additional text by which to query incidents.
   name: query
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: Phishing
   description: A comma-separated list of incident types by which to filter.
   name: incidentTypes
+  supportedFeatures: []
   supportedModules: []
 - description: 'The start date by which to filter incidents. Date format will be the
     same as in the incidents query page (valid strings example: "3 days ago", ""2019-01-01T00:00:00
     +0200").'
   name: fromDate
+  supportedFeatures: []
   supportedModules: []
 - description: 'The end date by which to filter incidents. Date format will be the
     same as in the incidents query page (valid strings example: "3 days ago", ""2019-01-01T00:00:00
     +0200").'
   name: toDate
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "3000"
   description: The maximum number of incidents to fetch.
   name: limit
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "false"
@@ -27,6 +36,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: created
@@ -35,27 +45,33 @@ args:
   predefined:
   - created
   - modified
+  supportedFeatures: []
   supportedModules: []
 - description: The field name with the label. Supports a comma-separated list, the
     first non-empty value will be taken.
   name: tagField
   required: true
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "15"
   description: Sample text of which the total number of words are less than or equal
     to this number will be ignored.
   name: removeShortTextThreshold
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "0.99"
   description: Remove emails with similarity greater than this threshold, range 0-1,
     where 1 is completly identical.
   name: dedupThreshold
+  supportedFeatures: []
   supportedModules: []
 - description: If non-empty, hash every word with this seed.
   name: hashSeed
+  supportedFeatures: []
   supportedModules: []
 - description: The model name to store in the system.
   name: modelName
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: '*'
   description: 'A comma-separated list of email tags values and mapping. The script
@@ -68,18 +84,22 @@ args:
     The input will be: malicious, credentials harvesting:malicious, inner communitcation:non-malicious,
     external legit email:non-malicious.'
   name: phishingLabels
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: emailsubject
   description: Incident field name with the email subject.
   name: emailsubject
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: emailbody
   description: Incident field name with the email body (text).
   name: emailbody
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: emailbodyhtml
   description: Incident field name with the email body (html).
   name: emailbodyhtml
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: Any
@@ -99,6 +119,7 @@ args:
   - Italian
   - Dutch
   - Other
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: auto
@@ -115,6 +136,7 @@ args:
   - auto
   - from_scratch
   - fine_tune
+  supportedFeatures: []
   supportedModules: []
 comment: Create a phishing classifier using machine learning technique, based on email
   content.
@@ -126,16 +148,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.42.22
+    itemVersion: 1.43.8
     packID: Base
     packName: Base
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.14.13053055
 engineinfo: {}
 mainengineinfo: {}
 name: DBotBuildPhishingClassifier
@@ -148,8 +171,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('DBotBuildPhishingClassifier', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.42.22'
-  demisto.debug('pack id = Base, pack version = 1.42.22')
+  CONSTANT_PACK_VERSION = '1.43.8'
+  demisto.debug('pack id = Base, pack version = 1.43.8')
   import base64
   import gc
 
@@ -253,7 +276,7 @@ script: |
 
   register_module_line('DBotBuildPhishingClassifier', 'end', __line__())
 scripttarget: 0
-signature: ajEEgB7KXx3UiQmQQmQKHJyK0xx6QQ9rFb0ixqSzra8VJpsvFpbCUC+tkWWWz88S5uHzAWP2mU+uF89GRK+2bh5IHL0nKoTbbNCbgVxJHcv/9i1yd6UPsj39x4hPfSe1IGuosKa5507c9ByQ21symHrZ9Q6cdbvjuJUAgO8SjHY2IsSLnQ+Uh6fXwY7k2k6l0/UirtUW7en1l0E047ZFaiOpQDwmbclEVtP85IQ7rO+LCJzt5ywhYy8a1JxOeCQRX0AtYno/Z3Pv0it+WylM7svg1rNdjtIur+Sr2snMmk6A7ULb1CLzV2PxaTJ/0bCs3MsfQ4v5+l8/pptRTlA34g==
+signature: v2:HHcyVM9454MaDaIIPEXDogiZHYjMrLFjLJWKQYU89MqoCo6PyIMU5xxYKXlro04Jv9Jyb1yk9iq9MMNCkPacLjoJmvzu56k3V8KSMHMQtjVwcagwzXjClvof/adB7jgBuwd4eFm/b0HC7uB6mlUc0HdOWa9VO/zqq3EjrEEjmPkyMVWldeVeHeMvMPAMCSoK2IEmSwF/7tx3NO3R8u0kQ6z39VWeClPwiEFBG4YEU4v+SXfMOOFBwtb1K0jlgyYrOYYX/NSA/5LLfwN5qej1q6ec2I7i15hJsz3HA6oZgvWH977bcjTjezqJ8Bq4YDwtWM4oJ8Zbd/Y8dtSxW9owTQ==
 subtype: python3
 system: true
 tags:
