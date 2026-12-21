@@ -1,15 +1,22 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: The ID of the alert from which to get context values. The default is
     the current alert.
   name: incident_id
+  supportedFeatures: []
   supportedModules: []
 - description: The key to get.
   name: get_key
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: The key to set. The default is "get_key".
   name: set_key
+  supportedFeatures: []
   supportedModules: []
 comment: Gets a value from the specified alert's context.
 commonfields:
@@ -20,16 +27,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -43,8 +51,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('GetByAlertId', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
   from functools import reduce
 
 
@@ -86,7 +94,7 @@ script: |
 
   register_module_line('GetByAlertId', 'end', __line__())
 scripttarget: 0
-signature: kcR8fSpJlpE6cA41M06BVxbtnC07IT4XaYr87N4nrMkBmsSW2iS7TqMyhr/pS0PCg0vdtMkmiXhVqQgpCAqodcQSnFwqqhaj6Da3IqYNcIK7y2syE+95U5yG357vKhL4QBs9eYAo0QA4TMNf8ubxSlkzyDBDfn25Tm1cPeV926Ri5tmgoHSy+Mm9Yn2VQmV5JNR2zNs3cw1R1zExWzzy5BXyqOVdpyhN8XpUH5dl78I4mH3SmWWfJwljN4nakryMLDZl/zI0cc3BPwJJ+9raGm6CMFCiNz78A+nSBXXFi3B7mfmmwV3m6Tlq+lXCSnoYNFKSg1fLnV3M1JOkA+d2ow==
+signature: v2:w5ZPWGwUu9iPpthmNN2hgASEfmzYd6nmGb/PcCXLv41AwI2IRs/lSmKNjbCE110PHrKiETeLGYj6b0k1oHoAVrHENl+Ql/fT/gEFuJVy4r39+rqKVW977MdqAd5KfzX49wOQUGP/4woFfRjmGhtZGjpO+gxC0GXnmIJuQY9qu1yTxyV0sg1U5yHKHXxCybuPeGa8PTMTXHtvQieF9eQgbCDqSIxYFZ4+8JMq+iOivNXRrv9IjGBO+3P3jhYJLFgHoBiLJVUsoBXBQ/wwELjQDmCZYEglBBU9sP4V6j66gp0+7PZjZA0Y+yfrCtKRHTxgg7syBKPszJFqImWa4z6uCw==
 subtype: python3
 system: true
 tags: []
