@@ -1,17 +1,24 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: The incident ids to run the command on. Can be passed in as CSV format
     for multiple.
   isArray: true
   name: incident_ids
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: The command name to run.
   name: command
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: 'The arguments to pass into the command. The format should be like:
     {"argument_name": "argument_value"}.'
   name: arguments
+  supportedFeatures: []
   supportedModules: []
 comment: A wrapper script for the executeCommandAt command to be used in playbooks
   or the war-room.
@@ -23,16 +30,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 6.10.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -46,8 +54,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('ExecuteCommandAt', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
   import json
@@ -92,7 +100,7 @@ script: |
 
   register_module_line('ExecuteCommandAt', 'end', __line__())
 scripttarget: 0
-signature: SSVmrbQbBv+ufu+F1Sea0NVonpmws4CBdFZ6dx8bTc7cezpeMqJy8SNtTg1xQ7HzTfZ71HGuGbPGup3liXAzntL7z4ba6Q00Acj6e1+r5TZSCyp0RX3XGPYnoI5aR6vQDKfI88lOr37Lj+8ry6MKbwr5phpLtIkF8BoxFx2vvfg1YURtHYe4gS8hULYZqp5mVj9R5v4LJ6c2J1RaB+ZPa4quSdCeWb8CP4lS0gZAFAYRI74w/zvVMGQdMqjUKgohFUr8DNQ7mdlBDemc7/Gj6X3jOqQqLDL+LT/5JTXMiDAU2sF/Z4ra0xjGfETkEfeaQgO8lJECa0zR5yyfw5wdng==
+signature: v2:wK0g3KTMsCAd0Ts01qrDxRaInSe3asdHMErA8e1v+h/dnGvQ4yFhC3IfOSmhi8z0++Qd9iL+pv7C6VG+Km6f/B+PEk2vfxrlN8Fld89tXPetNbYoP0Q4xxZ+uQkEpY1BJMK6t3P6JCYmUFebPoZN3kKoleThE7h54pQu6H+n0wdHdcLxv2o6C/RJj4NR+JzzsgTQkHttjTos3rr9Y7Gw3oTD77wmcxKDLiy5Ko7ZqTeLRMO0h1ex1wpP4i1BqIOiCf+/FShQNNZ6xjRy0jWeQ0qMXvOIbSrEWM9M3sy/ugsiPdV+zvUEAzki9plYNm8twI7MyqK/knXGRl8Z+INPfA==
 subtype: python3
 system: true
 tags: []
