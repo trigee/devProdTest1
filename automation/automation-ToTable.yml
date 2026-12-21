@@ -1,16 +1,23 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: The data to display as table - expecting array of objects
   isArray: true
   name: data
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: Title for the table
   name: title
+  supportedFeatures: []
   supportedModules: []
 - description: Comma-separated list of columns to display. Accepts nested columns
     using dot notation.
   name: columns
+  supportedFeatures: []
   supportedModules: []
 comment: Convert an array to a nice table display. Usually, from the context.
 commonfields:
@@ -21,13 +28,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 enabled: true
@@ -39,7 +47,7 @@ restrictioncenter: {}
 runas: DBotWeakRole
 runonce: false
 script: |
-  // pack version: 1.22.52
+  // pack version: 1.22.83
   var data = args.data;
   var headers = args.columns ? args.columns.split(',') : null;
   if(!Array.isArray(data)) {
@@ -52,7 +60,7 @@ script: |
   });
   return {Type: entryTypes.note, Contents: tableToMarkdown(args.title, flatData, headers), ContentsFormat: formats.markdown};
 scripttarget: 0
-signature: NXEC1JuMvIwas52d+kQeJXfZm/zrDqkrHGj493ouXxCMDAw4/pymk1ht9jotxb3GnHprD1CMqGvWtUtRh3yo/cb8Tj55vWexQhlsi42gbFirRw/Qsi1ID9jwk7nrYhE2R2kcImLHiajRDuTfNF+wmbTpvFCKHGzPlh6n69K/HHtTka6AriVobrvCNQsNM6vDeSy02OqXrsP62p2XeuNgNg8UC1D2HzfmlzTEdcNOWUaw4OxVq/sHgYO9ny1WD3WD9I4MT2QF/F1VqS+nx0lvvP/RxzV5lU2c4Pa+T8twbAMxeiJeecwE9mkQNOluPUnq/fqW/2W0M85JJq4TW6XDMA==
+signature: v2:CZJXrOVl2kOPSCAhLZRK35tAZbAOKYY2PIiFD9K5mRGEGiSSZyPobuyED2rqAIRTwGjFOWQ9AQ99o8Qg1KXr6hj8/sXyt2C3s15t4z6T9xWFraH9oZrhpztHsZTzNZs9yJeVWcaBNKa0tGBrqmKnB/BRMdVS4clzOFSBDQ/VEHKs7Hn5iFAS3W4gaurjSMxoAA5kiasmH8eBQvBouxDV11Pa6d7sT2dmu3VmN1u7YG4YRlbJazXW7ll61SpvcWr6e1P2tLDkE6aRAQIDJdW30JgRNohtAMXCPqcUQ/LxZ2zwBOBYmJzPMLzvppEuYiSVlugUoZ6sufonhWn+a7ZvLw==
 system: true
 tags:
 - Utility
