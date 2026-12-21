@@ -1,3 +1,7 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 comment: This widget displays the incident verdict or the alert verdict based on the
   'incident.verdict' or 'alert.verdict' field.
 commonfields:
@@ -8,16 +12,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 6.10.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -31,8 +36,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('VerdictResult', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
 
@@ -65,7 +70,7 @@ script: |
 
   register_module_line('VerdictResult', 'end', __line__())
 scripttarget: 0
-signature: YtVaP7QzhK9nJc04g8uZ5vLCWqlJVG+Ixx4lu8yPOHxdIJwRLLMLZ6C/ElvL14qZKasTr7O5XL4RrfvIq1DxP2O05mCPuNUzC9/cnZJC4IH7fuaySSGUrgxTvIFBRpNkzVruOIAN8iZDI0hNn3A89zMrWUl3lBqefUiAJ588Qy0Lfx83zAj2mM//cRVgTJuPJGqSgs2ff8lTFrD5xb5vr84c+TVTzOuYszEBHpL8vhaUnqx6q5P1yLXRfNLmGEtFy6tsyd7YhXZwxsJg1NfKzejXTfHi1KOFUL4mY4DydMfvG+xu7wA9XN81oeXX6i3eOMNFGCCciR0LYyIqdGOZ2A==
+signature: v2:GS30AMK+dkjeBOubkVzkZHuL6k2EeyACJZb2BMbCfnXdH5w7o8QZTmoSP56/PXNEoFg1YtAwsMAIuyH/albFh4rpPUz65WiTGQcCVEDmhnMxum/utVa3+w46tSxiO9J4357deHM+D0dZWrWoLIJxmW6S4DVsGsizmGVE40CCjneKEY56ksj4lggncoWGlKi/ysYfZ835TtkkTljdW01RHu4rUNIPzKAiY1iDA7FlUVKTSnxz4pHi+ju6P44v4U3IRjKSOWfh/Npb1693I08FM0GUJ0voQ9Asp5S9RvcQYcnJCdSPYkGGSktBfB7HqsB00wBpCRMGE8HuYvc38jmKVQ==
 subtype: python3
 system: true
 tags:
