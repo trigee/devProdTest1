@@ -1,3 +1,7 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - auto: PREDEFINED
   default: true
@@ -9,6 +13,7 @@ args:
   - "3.1"
   - "3.0"
   required: true
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   description: Attack Vector. Can be "N", "A", "L", or "P".
@@ -19,6 +24,7 @@ args:
   - L
   - P
   required: true
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   description: Attack Complexity. Can be "L" or "H".
@@ -27,6 +33,7 @@ args:
   - L
   - H
   required: true
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   description: Privileges Required. Can be "N", "L", or "H".
@@ -36,6 +43,7 @@ args:
   - L
   - H
   required: true
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   description: User Interaction. Can be "N" or "R".
@@ -44,6 +52,7 @@ args:
   - "N"
   - R
   required: true
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   description: Scope. Can be "U" or "C".
@@ -52,6 +61,7 @@ args:
   - U
   - C
   required: true
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   description: Confidentiality. Can be "H", "L", or "N".
@@ -61,6 +71,7 @@ args:
   - L
   - "N"
   required: true
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   description: Integrity. Can be "H", "L", or "N".
@@ -70,6 +81,7 @@ args:
   - L
   - "N"
   required: true
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   description: Availability. Can be "H", "L", or "N".
@@ -79,6 +91,7 @@ args:
   - L
   - "N"
   required: true
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: X
@@ -91,6 +104,7 @@ args:
   - F
   - P
   - U
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: X
@@ -102,6 +116,7 @@ args:
   - W
   - T
   - O
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: X
@@ -112,6 +127,7 @@ args:
   - C
   - R
   - U
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: X
@@ -123,6 +139,7 @@ args:
   - H
   - M
   - L
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: X
@@ -133,6 +150,7 @@ args:
   - H
   - M
   - L
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: X
@@ -144,6 +162,7 @@ args:
   - H
   - M
   - L
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: X
@@ -156,6 +175,7 @@ args:
   - A
   - L
   - P
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: X
@@ -165,6 +185,7 @@ args:
   - X
   - L
   - H
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: X
@@ -176,6 +197,7 @@ args:
   - "N"
   - L
   - H
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: X
@@ -185,6 +207,7 @@ args:
   - X
   - "N"
   - R
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: X
@@ -194,6 +217,7 @@ args:
   - X
   - U
   - C
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: X
@@ -205,6 +229,7 @@ args:
   - "N"
   - L
   - H
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: X
@@ -215,6 +240,7 @@ args:
   - "N"
   - L
   - H
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: X
@@ -225,6 +251,7 @@ args:
   - "N"
   - L
   - H
+  supportedFeatures: []
   supportedModules: []
 comment: This script calculates the CVSS Base Score, Temporal Score, and Environmental
   Score using either the CVSS 3.0 or CVSS 3.1 calculator according to https://www.first.org/cvss/
@@ -237,16 +264,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.14.13053055
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -294,8 +322,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('CVSSCalculator', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
   import math
   from typing import Any
 
@@ -549,7 +577,7 @@ script: |
 
   register_module_line('CVSSCalculator', 'end', __line__())
 scripttarget: 0
-signature: LZt0AhPFeB5XNKMbyIvhjathfzn3rKr1ocyhTLIS3mXXZDubybcmuRKu4mVnkmCZBx9UkWKsrp96K4lpKIfnTg5PA5+B48qOimexooJWO7ovPXfSzgvbvEymS80w7lQK0aJ2p/rX7FMsPCyUMOM/pEtIAn6kSw6IW2lwpF8qhfhryFbFqg2JskpZKtIXv+Ho6Dmfe3ro7g7Ehn5gwmSUhl0IwJ6yXhU0k4iqx1F7hr9k82URwdYbcWtPhKRA7SrD9JE4fBpmIM6DWUzUee2x2gh6DNojfsaCtU5Zl80lshoR1rxWxj/Tm5OuvNNmVZiAYfGNU09c0YunrHHFMl6bBw==
+signature: v2:YximBS8cjObLQ7w86kyNi2uxH7eTuItRy/Dc5iPjuLyXUFghrs1XpkWleHoa53Mu/+VNwx8VzDa/riIXMMCejKWj3xVp8QrcZ6Gli+HUPUBpS0XhXdO46z8k2FaLViIQ8u88wG+648OQVtKtV4OMNbgWvmasjKD4Vr5mCf/fizlyJS31jqV7I9SjUogwr3o+GUzBzhEmRoTVwCC9D0HyXMRyWvbbvCzAdgeC54kMWQha5wTcAORb8Y7KiScC3Tf7WEriCxtPYErKFU+OgcDJPik7P81a47fP7pThtfFxOFd7gNbG0X2jWyEZXJtsu7clqXjJI5SstkW72KY97OsdRQ==
 subtype: python3
 system: true
 tags: []
