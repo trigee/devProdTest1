@@ -1,9 +1,15 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: Alert object.
   name: incident
+  supportedFeatures: []
   supportedModules: []
 - description: Field definition object.
   name: field
+  supportedFeatures: []
   supportedModules: []
 comment: When you apply this script to an alert field, that alert field is hidden
   for new alerts, and it displays in edit mode.
@@ -15,16 +21,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -38,8 +45,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('hideFieldsOnNewAlert', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
 
@@ -82,7 +89,7 @@ script: |
 
   register_module_line('hideFieldsOnNewAlert', 'end', __line__())
 scripttarget: 0
-signature: BqG+2zQroewoGtJwZi8DuERokijee/bfGzDxT1ilCQ8XzOcaxfyGry6DAciQfku412KqV9z32/YEQ+cmG5gzP2ZXf/lQNyVIab3gqgShrYuVbmkBLK7F9EwGCk7E3HCq928jwyudXP7y6H2+x0kWTyzAl1dUeMfelFVSUfVwl9qMFMXWeh8cc7at8GXsDtKecmRO4nK+uteLTFcRZKfelE7Ro9fJNdKf983zb4x4s41fJbEeUGTBywO3ldpXxdpOz8nIZYHBCrHqRHp8DGalTUUT9Jo2g8vWRaBfYAc4OoxsXFdeu+b5dOwFwk51L7gEyJs4lDQjynovhvMhmUlvew==
+signature: v2:PTHgV1GsWVr/1FbGIAGbcoDIUTK6GtN++GxNeXuTqSAsBqBvUlSFbo5OI+nYYyXoj8HXcSbAsbB2h69jqNXK8jZVAqg5kqkhgR4SpwK6JDGU4zzbJdXKhNP61LPlfptGR05wmQzvbPmUiaqFGLAB5iPAdHGcGm//s71bWGRB1C4OHor/6cKOrR82ODfLxgBSIIARDaPmFtRQTmafg+CNYUpSFEsEuLKNWk96kB4AaaMqCtDd20c6Nt9aNmFo/eahlM/TulTXz6SjHbBEnE4+iX3zb6BtAatneXQSdxtxJe3anHZvpROOglBSrh86dUFIZNE8i2o3yDSYLaPCSUEL0Q==
 subtype: python3
 system: true
 tags:
