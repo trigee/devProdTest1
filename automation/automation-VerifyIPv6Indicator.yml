@@ -1,8 +1,13 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: The IPv6 to vriefy.
   isArray: true
   name: input
+  supportedFeatures: []
   supportedModules: []
 comment: Verify that the address is a valid IPv6 address.
 commonfields:
@@ -13,16 +18,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.5.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -36,8 +42,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('VerifyIPv6Indicator', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
   from ipaddress import IPv6Address
 
 
@@ -66,7 +72,7 @@ script: |
               continue
 
           else:
-              item = re.sub("[^a-f0-9:%th.]+", "", item)  # Remove leading char caught as part of the regex
+              item = re.sub("[^a-fA-F0-9:%th.]+", "", item)  # Remove leading char caught as part of the regex
               demisto.info(f"Changed item to {item!s}")
 
           if is_valid_ipv6_address(item):
@@ -86,7 +92,7 @@ script: |
 
   register_module_line('VerifyIPv6Indicator', 'end', __line__())
 scripttarget: 0
-signature: HsgSqlfA6UgiU68t8axAVhmIva05J4N8F/TqEwwdkcE8HF1lnkFPa0jEg0CWv1w3NmOUPzK0j1EU+ZkhDnJUPUaMiq/WiUdTvnSC7AaX627AntFA4Yfb2+rumR42okxUCCjDrBeAsyvtMtr3HlcObIZdqSIX0RrCWgPqi6yWCB+NmRq85Ju6TpAHRVa31K0mnEYYDYJLy4NVq8K1xkoK8drljw+yK76IZCVG2rGYsG3bGUb7oyM6Zbv5XGcm2mvRlQx62OsQtewEPID7/j6vrVCd5cvDf2sxGYC5GaIy3ZDP8FuF5WkBg9GLLOPaVnSe3/GKpWF8kygkcEs5g3SdvQ==
+signature: v2:XyVjhALIgzjv0+JWuBxNIPpPbdLsUdWn/60mu6Bm5TdYjHmp89b4R1+nY6+N8VgLbg9v9E185I+9pISLWhiiWQsc6wHdCMGgk8hC/nltKZNMHLJhBuwcgbbcBHt/NKw+aJOW1PRarsxUaasPB+HnQ+3tH2S/bYZFFHSPe/D6+LIn16Dw8upcSa9xJkaYRhl2Xhs/OKNfRnrXtmfgvzuAr0wj61wj96BaIydKdaL3qUmS3ts6FHddr2TEr6631VUmVLGw5nbJcdMgA3yPFQFd+HsyvPqscnTTnQ5P5THIRh7+KM65lWtevnvn8dwVu83rKNUHlK7haVOcokCYe1hXeQ==
 subtype: python3
 system: true
 tags:
