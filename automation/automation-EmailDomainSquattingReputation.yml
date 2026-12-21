@@ -1,17 +1,24 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: The email address to check.
   name: email
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: The domain list to check against for squatting (comma separated).
   isArray: true
   name: domain
   required: true
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "3"
   description: The similarity threshold.
   name: threshold
+  supportedFeatures: []
   supportedModules: []
 comment: Check if an email address's domain is trying to squat other domain using
   Levenshtein distance algorithm.
@@ -23,13 +30,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 engineinfo: {}
@@ -75,7 +83,7 @@ restrictioncenter: {}
 runas: DBotWeakRole
 runonce: false
 script: |
-  // pack version: 1.22.52
+  // pack version: 1.22.83
   function levenshtein(str1, str2) {
       const len1 = str1.length;
       const len2 = str2.length;
@@ -178,7 +186,7 @@ script: |
       EntryContext: ec
   };
 scripttarget: 0
-signature: tVT5bJ4+L6twZxCJz6y1DpUU6pNHkQoUTR9zqxtCRnQyyIrVYEfN7NJQs/QYs4MJMK5+4ehAVAz6LT6OFBk0kO8AW6xPNfWdZMhzwNgibBgrV8M3ddmrQobufaLOWadOuPpvK0S3T/hxNa9VRrAUbWSthHIJoIthHP7Q0iCVyVJg2CP4AanuK4i+YaL7Z2vJgC7H6/041m3YacHVed9zOCI9gUG623A26TWL9gZSyRv+MCOq29jbE6VXQb1babeqDDb4do6lioehu8PvF7cLTAdLIwhbFubYKKET0ZHPWxlcaC8pGKXYFyGAqoGh42Afg8E+pq7YkC1PnMheEytC+w==
+signature: v2:qlqIFlQt6NcfdvOjVrrgrozL6kd8UZ47TyAZ5OSgBn1gGbrXFXtcrA+zbRgXFuvZ7BV2iameWtekO41UN3FhnuoiAJH5YctFCLuR++XoGDgPWSfgk7qDrnC0MMyeeGRDTXguQnhtYt+UYx8CGZpB1yPCiFCPLoOrjsv2oIr5DvEylsNiUcKAbjWbRIi7uFoUlTPxCYfEs+unfp3YeePVR4/kNts6SVGC6zlt0cRk8OXYXPjGP9MPR25rGG6Q3dhpYZosw+plXNSWwSFbegeYA9JysPx0w3BpNcWvf2FMBCd238MGjrxdFtR9LhAZA6xos3KOKQU3WvUKEMG+OWT5JQ==
 system: true
 tags:
 - email
