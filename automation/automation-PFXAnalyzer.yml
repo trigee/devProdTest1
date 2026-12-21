@@ -1,12 +1,18 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: The ID of the file entry from the incident context that contains the
     PFX file.
   name: fileEntryId
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: Password for the PFX file (if encrypted).
   name: pfxPassword
+  supportedFeatures: []
   supportedModules: []
 comment: This script is designed to analyze a PFX (Personal Information Exchange)
   file for various suspicious or noteworthy characteristics from a security perspective.
@@ -18,16 +24,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 6.10.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/crypto:1.0.0.10120494
+dockerimage: demisto/crypto:1.0.0.14788468
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -78,8 +85,8 @@ runas: DBotWeakRole
 runonce: true
 script: |
   register_module_line('PFXAnalyzer', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
   from cryptography.hazmat.primitives.serialization import pkcs12
@@ -417,7 +424,7 @@ script: |
 
   register_module_line('PFXAnalyzer', 'end', __line__())
 scripttarget: 0
-signature: x7ygv/CZzCUScVKRKxdrqqN08ciOW3ET6NzpSQalfM9M/GhQExLFWZMmjHG3mTN1kwZIDzNIW+8E3cnAwl3IBHTyI/8qiDldJfqN/Xo73Ae01x9NSm9wBxUpLuPczLV6X0Jye+Oe+XTBfA56/WOdGYF6oOCBfzPXd1PgK6w6cNkZe2Gfxax+xgFbnpazvXlvvQIduDZgHkw+4rR2+SyjncGfbzTHY0UxdrI7niBpCRfLIuwKUTm/a+tcajcEL8ovOIaw1j0OXAogvAT/fYwvLfpGW2EDCs5PDDEnPyzWwNfcl4acDs12DRR1Xmz7+lsvn5+tff9eYLZhsHMd0tentA==
+signature: v2:urZ24dwiNEE4RgAAMbnHMPlAj9AD5v+lo8srv4e1zR8V6RashcUpveiQxjr0RxRvaGxvIs1Np+kdWFk+DLgUNJqpkU7tsUgzFRNLzUAtBYv8CveMzeQLl4zy/rX6ikqzMrBykXuT6LR34L9y0oLF0sM3Ri9DvIXuNUEU7eYybAWG8SswrqSxUjyiMJduyv3h5yn93jhGcVdOcSeOsL+TGz8np1073gIb2BwNPVebFrmJrSSaE16a5+TpXM7kFqhgqhQwVcUbgpvdhvojU7GwLZVNPm0g+QaFqoQ7ZKKMlHmXDcvnAFOnpLPG4MbBWdTk724TjDlIWvM7F+6K+ur3aw==
 subtype: python3
 system: true
 tags: []
