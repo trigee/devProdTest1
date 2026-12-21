@@ -1,10 +1,16 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: The domain to query.
   name: domain
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: 'IP of the DNS Server to use (default: system settings).'
   name: server
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "false"
@@ -13,10 +19,12 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: CNAME,NS,A,AAAA
   description: 'Comma separated list of query types (default: CNAME,NS,A,AAAA).'
   name: qtype
+  supportedFeatures: []
   supportedModules: []
 comment: Returns DNS details for a domain.
 commonfields:
@@ -27,16 +35,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/netutils:1.0.0.11867191
+dockerimage: demisto/netutils:1.0.0.14788468
 engineinfo: {}
 mainengineinfo: {}
 name: GetDomainDNSDetails
@@ -68,8 +77,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('GetDomainDNSDetails', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
 
@@ -164,7 +173,7 @@ script: |
 
   register_module_line('GetDomainDNSDetails', 'end', __line__())
 scripttarget: 0
-signature: Y5FtBPDSDvIMxbAFard0iyTeCo7VvLWQnlwhaEeVi3yGHbf0QlSYDiCyK+ClOnzReVd0nCV/6eB7D32PQAdl3o0BC21aMkvz+GJiY+wLBrNpqZstkYLF/F5Ko7N7jPziqjJNRCVNzvFJ9XnRVixNpYgGArvf7Cbrx2GkCbW2ZZnIaQW0SjjAQ6yxwQcxVhk5fWNpVGGb5YZ1gc/PY0UZLnzWyJllN61d7+FolzPWUaGSZ5vF1LcLLPEOikdCKYJt15Zrg0y+mEifGLXGEREqNvu1ufXwfAxt8pv/XHzL9D7VKTjCwb7uU4ulMT7Mnze/GoRDGUt8IG9YVKBeVLP+Qw==
+signature: v2:ZtzEttkuh1XSWRht912wOhhUrJEHNuS1D2SGGgDYZ/8aqlE8HgHMjnMadTsLrHFtXw6Yz+Vf7JPTMJjpqSWpjA21+3plR30bokRpQ0FRaIc4y7UzXFxcq+StgO9QJPiUJFy45m9+HBwWiXxR4sb4VMkUD9aw7j8UhU2mlvOwIpg02ExxtBh3lsbXONDe70U4FttT67d+kKB7PDzfyCYaJQ2Pa9fXEfLKNp3X6/rB0uZFulD0Ze8Ex/XAVsQugHvrqe63J6uvf4sZg75ZUt0FSH/D2zMkCOQM9x3HplGbx5YWuC0Sa6J3iDWusSCbHpy9iq5zk2A5IB8WKYa8mVTaaA==
 subtype: python3
 system: true
 tags: []
