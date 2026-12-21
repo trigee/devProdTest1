@@ -1,7 +1,12 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: The input text to hightlight the words in.
   name: text
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: Terms to hightlight in the text. Can be words or sentances (that does
     not includes comma). Notice that if you used a sentances and word, the word shouldn't
@@ -9,6 +14,7 @@ args:
     value.
   name: terms
   required: true
+  supportedFeatures: []
   supportedModules: []
 comment: Highlight words inside a given text.
 commonfields:
@@ -19,16 +25,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.42.22
+    itemVersion: 1.43.8
     packID: Base
     packName: Base
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 engineinfo: {}
 mainengineinfo: {}
 name: HighlightWords
@@ -41,8 +48,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('HighlightWords', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.42.22'
-  demisto.debug('pack id = Base, pack version = 1.42.22')
+  CONSTANT_PACK_VERSION = '1.43.8'
+  demisto.debug('pack id = Base, pack version = 1.43.8')
 
 
 
@@ -105,7 +112,7 @@ script: |
 
   register_module_line('HighlightWords', 'end', __line__())
 scripttarget: 0
-signature: 3D/zVWEfDK54H6pSxArGzIiXG75rNBBP+oDw3XfcJLm2HueCVy0hjK2fTfkAsnuYlS6i88weBKh8yeIV71GN3HB3cEwWMByok/pFAQ2Vo72UqbWyvGndkRGz+/K5VS0CUae9SWDW2zN+Ygb/bCyIdOxClqXiexZiPHlvaz3EhN0BkEgSbM/zRmQZ9LAU/Cz+KgQwyCnVCS6KRy1WwF8VmnnQVCOY0Rublo2LxvG7Fr0WEnpMWXRLmMBgaJtzdyonf8yPD5zU+WeLP1oya71m0O7Pi8AqNfrbfgG2yLGyIuSh/9hTgXL8aAosCsF/iYbPzQ2F/bxW+rjRPzBBPyChJw==
+signature: v2:3dV/JhMXiVI2tXALSB6hgknh1vQANfKAkvptGIPguLzRtwI3j1DJmK5HZVEc2ha4RhNneo0h1Rqwgm1vMNQ9+VsY7ixnJ1e3qqJ49EBYMnPphSk2srUkrFEzl8/RS+RGyHUIrVdUejExU47V0OLVivMBxy5nRlw4hhsHzF2oYlaoqqOCQRIol7lASSkzLuUFYTBUEiGIOEHUEnIdT+L92HCOR+FKVVTegItmEP7vk8qPfnavgmKrrSLwiiNAfefiiaDo4kyLgHcm0pHVtgv/26sBrS8nY8inHg7UQhtPUrRGV0IXG2UZByrtnDVpvh12B0i645PMHhGq7RXHxLfXUw==
 subtype: python3
 system: true
 tags: []
