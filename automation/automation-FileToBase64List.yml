@@ -1,11 +1,17 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: The file entry ID.
   name: entryId
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: The list name in which to store the file. The list must exist in Demisto.
   name: listName
   required: true
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "false"
@@ -14,6 +20,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 comment: |
   Encode a file as base64 and store it in a Demisto list.
@@ -25,16 +32,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -48,8 +56,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('FileToBase64List', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
   import base64
   import zlib
 
@@ -98,7 +106,7 @@ script: |
 
   register_module_line('FileToBase64List', 'end', __line__())
 scripttarget: 0
-signature: mTGV0ztHw+EFxytyV3QpqGiPB0FAiWeiP2nWAQ1qN4dlxg2bPiE4ax10x8FED6x3ULa6awMrxTssSh3JaGDSVUyyIO5R89ljnZAqcI+tGH1L5b+MLnHbKd0nFJjtEyCp7sC6yckZ06lWrAA8uP7Xkk5YGUjfaaMtrIBe4jEtoZNi0aDVBGKR1sESNAYP3eZDWhfcpnm03D4IQNvwcsTGH5FmYsJrL1q2Uv+YvjLFwwVHKG9IlyrWa5mweTNOKy/yiRAYOZTYDhKhRztQYbLke438JfMinACud0bdZOGKkfmQbVO8qQ5cDkGtu/+filNrvB2WlIfevwl7go8Pn7vSZg==
+signature: v2:KOmXriiUyqA5G514/q49QCCHwhzpZxB32g8odnaj+WMt+t/NeSdQLnBYe8NYRWgbGxVlNHywCGB/WX7AjZBXk5D6FoVO9mqavHajbHdbiT3ssoZjmTflrizEDYAEiq43K22Qvru4EtL6LNdqJN0iOiTO/TcJlOLQ8Bo9kP2o5GJbqMVj+s9H2TH/6YEmkTO7HNl3dlUnH4j7fCSTwDePOJ2HVOdWSEYkwF1PDl0tVHP6BCLZ603bnvaxtOJPHXNeu+pMeFnwhExNqklmXamw14raVTznhZz472JtyFG8WxrgsnPfkBP3tZJ3GRsYlEQ4w5ORXIUNW5ckSp5L59Mexg==
 subtype: python3
 system: true
 tags:
