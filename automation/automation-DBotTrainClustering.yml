@@ -1,7 +1,12 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: Comma-separated list of incident fields to take into account when training
     the clustering.
   name: fieldsForClustering
+  supportedFeatures: []
   supportedModules: []
 - description: Incident field that represents the family name for each cluster created.
     The model determines how many incidents in the cluster have the same value in
@@ -9,31 +14,38 @@ args:
     value, determine the cluster name.
   isArray: true
   name: fieldForClusterName
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: 1 month ago
   description: The start date by which to filter incidents. Date format will be the
     same as in the incidents query page, for example, "3 days ago", ""2019-01-01T00:00:00
     +0200").
   name: fromDate
+  supportedFeatures: []
   supportedModules: []
 - description: The end date by which to filter incidents. Date format will be the
     same as in the incidents query page, for example, "3 days ago", ""2019-01-01T00:00:00
     +0200").
   name: toDate
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "3000"
   description: The maximum number of incidents to query.
   name: limit
+  supportedFeatures: []
   supportedModules: []
 - description: Argument for the query.
   name: query
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "2"
   description: Minimum number of incidents a cluster should contain for it to be retained.
   name: minNumberofIncidentPerCluster
+  supportedFeatures: []
   supportedModules: []
 - description: Name of the model.
   name: modelName
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "False"
@@ -42,11 +54,13 @@ args:
   predefined:
   - "True"
   - "False"
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "0.4"
   description: Keep samples in the cluster when the family ratio is above this number.
     Will be effective only if fieldForClusterName is given.
   name: minHomogeneityCluster
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   description: Whether to override the existing model if a model with the same name
@@ -55,14 +69,17 @@ args:
   predefined:
   - "True"
   - "False"
+  supportedFeatures: []
   supportedModules: []
 - description: Type of incident to train the model on. If empty, will consider all
     types.
   name: type
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "0.3"
   description: If a field has a higher missing value than this ratio it will be removed.
   name: maxRatioOfMissingValue
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "False"
@@ -72,6 +89,7 @@ args:
   predefined:
   - "False"
   - "True"
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "False"
@@ -80,10 +98,12 @@ args:
   predefined:
   - "True"
   - "False"
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "24"
   description: Period of time (in hours) before retraining the model. Default is "24".
   name: modelExpiration
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "True"
@@ -92,17 +112,21 @@ args:
   predefined:
   - "True"
   - "False"
+  supportedFeatures: []
   supportedModules: []
 - description: Search query input from the dashboard.
   name: searchQuery
+  supportedFeatures: []
   supportedModules: []
 - description: Comma-separated list of additional incident fields to display, but
     which will not be taken into account when computing similarity.
   name: fieldsToDisplay
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "500"
   description: Number of features per field.
   name: numberOfFeaturesPerField
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: char
@@ -112,6 +136,7 @@ args:
   predefined:
   - char
   - word
+  supportedFeatures: []
   supportedModules: []
 comment: |
   This script helps organizes and groups incidents based on their similarities using clustering algorithms.
@@ -125,16 +150,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 6.2.0
     isoverridable: false
-    itemVersion: 1.42.22
+    itemVersion: 1.43.8
     packID: Base
     packName: Base
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/mlclustering:1.0.0.11879924
+dockerimage: demisto/mlclustering:1.0.0.14942575
 engineinfo: {}
 mainengineinfo: {}
 name: DBotTrainClustering
@@ -148,8 +174,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('DBotTrainClustering', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.42.22'
-  demisto.debug('pack id = Base, pack version = 1.42.22')
+  CONSTANT_PACK_VERSION = '1.43.8'
+  demisto.debug('pack id = Base, pack version = 1.43.8')
   import builtins
   import collections
   import math
@@ -1196,7 +1222,7 @@ script: |
 
   register_module_line('DBotTrainClustering', 'end', __line__())
 scripttarget: 0
-signature: BDFtLKCd8zb63EAjvi0HJF7Q6oU2waFBkXSL/wNpzMii0KR9Pxlp5DAnkhc2kewjTwep5SaQub+AFh2mxNX8s3J8tYIDAwErDOWFugyrBcTJp2IWzZEhdDHEuHrUQ3yrg7ouNPzhbEqZzaJhAeHb4G82jubg1roqbaOT0gDjWO8PIDDmSVD98n559CpViCAn9HYHLJJeKAK9KWyuHGnMk5fZvnY7t3MGM6vpDFyLE9G9wYqtFQaZzzYxXx6cYW47ril+pdbEy2DO79EKvUoOr8QAUkMRD7U+HQGx1/zjNttuQyukNZ8hq49EYQQUNSM35uVUSRBcSMyO/oSe144/aA==
+signature: v2:h8hSCaJns+yUF0JEa3FTI0AQWcRuh5WgzE7/654rKcBCoZw4969YjXAH8aGjQJjgiPiXB7JJcsTmZJIs6kxj/JN3+erhmopRRnWKL/A3q02PJgu9F5WBQS3Ig4Naj61AysO1bouqt0AQGd0TpMAPm+WfAavR2WFz5swWIV65vu0zr69nI0cRijdxKD8tgjbak1TqCWBAw6FH5VuTdIf+3cI9vacYpUv576fRWLHYOSSHBpPkj7UlIfzFS+19Pa1XYZypbT/s/+xS6RWxU6+CZ/R/eb//rOayPOqNAqg1rpH2b8S6tVBOIoRBDuC9/olXFj7U3PTFKsAok6/rxHXPkQ==
 subtype: python3
 system: true
 tags:
