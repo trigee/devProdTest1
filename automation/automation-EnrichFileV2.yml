@@ -1,9 +1,14 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: 'A comma-separated list of File hashes to enrich. Supported types are:
     MD5, SHA1, SHA256, and SHA512.'
   isArray: true
   name: file_hash
   required: true
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "false"
@@ -16,6 +21,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "false"
@@ -25,6 +31,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 - description: |
     A list of integration brands to run enrichment against.
@@ -36,6 +43,7 @@ args:
     To see the available brands for the `file` command, run: `!ProvidesCommand command=file`.
   isArray: true
   name: brands
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "false"
@@ -49,6 +57,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 comment: Script that dynamically calls the EnrichFile managed script to avoid dependency
   conflicts between Base pack and managed content packs.
@@ -60,13 +69,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 8.14.0
     isoverridable: false
-    itemVersion: 1.42.22
+    itemVersion: 1.43.8
     packID: Base
     packName: Base
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 dockerimage: demisto/python3:3.12.13.9059085
@@ -342,8 +352,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('EnrichFileV2', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.42.22'
-  demisto.debug('pack id = Base, pack version = 1.42.22')
+  CONSTANT_PACK_VERSION = '1.43.8'
+  demisto.debug('pack id = Base, pack version = 1.43.8')
 
 
 
@@ -361,7 +371,7 @@ script: |
 
   register_module_line('EnrichFileV2', 'end', __line__())
 scripttarget: 0
-signature: s9Taqd+GOL4AABTiIv/AfHARsJILEOyxTw31kddWOHsPszuX5uf4/YWpFbGCAn5oBWq2N8BDXE5ESIdd/qlJe5cDgtY7rt0Hhit3556MAEHE4D0vJDbCz9SIq1XIvzhbDISaidTfooClp9273WKjLKr68cf68Si+ktqepGPFBwYwCuXzuEFgojYYXWstBbtiT6CNUrXYUgO8oGFe1bkrJ+V+Td82rvCG/ajJ11kK5BFQRwmIm9ft3sgEiLvfids0GjfLJNrQfrzG0cK+BYkwFtz7J8obWzdGzScVp83iFOIcPSJtKr0rDsjJKB7Ho9xv5eCeZmHAWjjUDfza6Ap/hQ==
+signature: v2:XSEB7cYdYgqJTTGJ0sahyDRYYt0vRPtGn4hwotHipIK5FlczUKBCVIZDXq9yT6aQWyGESskuj/RPfd1/Gj2fg9RgDZpv7jx7s+9eZAj1+nTR9vT7nJeGltM+pBS22yuwzyyLjWvFhkGFsSvBXCXjm3/kbvAOtsujJcrA20uqSogGSqZ8I5B1TZxq2+WDAVLRUtrZSKfM8d9rf+taY7iAEVFz4ajtW9sIGiQpXU0Uw/98ihh3afoSz+hIbCB3sAgB7XGQ2gCIlUe/dLSvTSUQ6lRdl2otj3VIsf6Pg09I69tzb3lEwPXtsDt0OK08dtsax1t7abjyUBQb7ISBILK2gw==
 source: agentix
 subtype: python3
 system: true
