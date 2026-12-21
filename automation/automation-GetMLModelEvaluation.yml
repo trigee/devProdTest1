@@ -1,22 +1,30 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: A list of labels of the test set.
   isArray: true
   name: yTrue
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: A list of dictionaries contain probability predictions for all classes.
   isArray: true
   name: yPred
   required: true
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "0.5"
   description: minimum precision of all classes, ranges 0-1.
   name: targetPrecision
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "0.0"
   description: minimum recall of all classes, ranges 0-1.
   isArray: true
   name: targetRecall
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "true"
   description: if set to 'true', the output will include a full explanation of the
@@ -26,6 +34,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 comment: Finds a threshold for ML model, and performs an evaluation based on it.
 commonfields:
@@ -36,16 +45,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.42.22
+    itemVersion: 1.43.8
     packID: Base
     packName: Base
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/ml:1.0.0.12042988
+dockerimage: demisto/ml:1.0.0.14942575
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -67,8 +77,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('GetMLModelEvaluation', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.42.22'
-  demisto.debug('pack id = Base, pack version = 1.42.22')
+  CONSTANT_PACK_VERSION = '1.43.8'
+  demisto.debug('pack id = Base, pack version = 1.43.8')
   import numpy as np
   import pandas as pd
 
@@ -202,8 +212,8 @@ script: |
 
       metrics_df, metrics_explanation = generate_metrics_df(y_true, y_true_per_class, y_pred, y_pred_per_class, found_threshold)
 
-      coverage = metrics_df.loc[["All"]]["Coverage"][0]
-      test_set_size = metrics_df.loc[["All"]]["Total"][0]
+      coverage = metrics_df.loc["All", "Coverage"]
+      test_set_size = metrics_df.loc["All", "Total"]
       human_readable_threshold = ["## Summary"]
       # in case the found threshold meets the target accuracy
       if actual_threshold_precision >= target_precision or abs(found_threshold - target_precision) < 10**-2:
@@ -466,7 +476,7 @@ script: |
 
   register_module_line('GetMLModelEvaluation', 'end', __line__())
 scripttarget: 0
-signature: bM/bjTYH8e1lwHU7EZIJNOO7kJT2Tg8tEztx1DH11unA3W5qkcZ7XSglqu8x06fqI9/GRd0i1zM4kTdSZiIRa2zIf4Xncj1lxb0R2yaH8SHZVnU3TMiSEgQOR7HlwgAEJNqFVMIsWiGS7K0wN790Fyps6GGRbwRc1QzmvEl2E3Tuc9rRoqtmsWITHqVogbMP/CWGwmBVGmmFcmDRENniU81LUIozOohXZ8m9aCDMkYO9exWwILAKvtGrTQMRHx4yQvf5z3xi7nMqr76l8Kq0isNxJD6O36cU7VRha0Vfas2Vcw+HPWb/WkeWxViuZieC7F7rqxApIDii1cZiS6FTiQ==
+signature: v2:Hsmh93LSUZ7wjM9VVln3ZSKvMshb3EtmJ7t2Yvokjfwr9cUHXFE2xSp2U+Mt843RWMpd4QrFr3qP6Mjb3DwfG8G+6x5CEy1g+5p+BJfqhptsG6cf4qrwR4FPjo2eEQboUVm+1pu7SjlNA2gpPxD6baQs3SPM76wJAB7EaSb151GlrsuQd4Il3UFuSumldYF5Ifo5VwSZaNJJYQQvjghyDz7RtBTkYDchbkgL/5Yeugnbd3RXH5xq38x/aXnK6jV2v4AFexc+/t7FDNFBbklr+Pph4HtFZuAlfvYEKTgR/vhGyr9GJygHN+eybUt7eN+YXeDvRkdxS00q3owYB9k4YQ==
 subtype: python3
 system: true
 tags:
