@@ -1,9 +1,14 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: The IDs of the relationships to delete. Can accept a list of ID's.
   isArray: true
   name: ids
   required: true
+  supportedFeatures: []
   supportedModules: []
 comment: This automation allows to delete a relationship between indicator objects
   based on the relationship id.
@@ -15,16 +20,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 6.2.0
     isoverridable: false
-    itemVersion: 1.42.22
+    itemVersion: 1.43.8
     packID: Base
     packName: Base
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.14.13053055
 engineinfo: {}
 mainengineinfo: {}
 name: DeleteIndicatorRelationships
@@ -37,8 +43,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('DeleteIndicatorRelationships', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.42.22'
-  demisto.debug('pack id = Base, pack version = 1.42.22')
+  CONSTANT_PACK_VERSION = '1.43.8'
+  demisto.debug('pack id = Base, pack version = 1.43.8')
 
 
 
@@ -67,7 +73,7 @@ script: |
 
   register_module_line('DeleteIndicatorRelationships', 'end', __line__())
 scripttarget: 0
-signature: gOqlAqF92KzswaytFuspvuHXG3eo0RQEyP/M+a7I+lwOvdl0s3QeGQta1iXhLStY/MW8jgsn60vdZcjAP5k0gwY2/k7eM/hb9qXIOZAW+vmdWQd5gdZmFPhhWlYQ7WRYSrTudoIaCbDqSe8AOiCbH8BzBfh4NqU3W0mSJhJYWR0o5JipL+a7KbNXXABzy0B2TyoPogbncyzkfKRgkoBdmpWfWxwoSWHymj+DmbZaRBJMxZDcce133aLOyT1WD3+mIJh5FKdI7jOtgU6jUMPH+sv6tiGOi/T58rP1NmYQ+BnTiVN9RE/6Z748v1vNZRxZUl0perHKBJ3DPNPM9VSDwA==
+signature: v2:gAh1L9JiAKPnybAFB+PnnmVil9jA06N87Yw7cxZJbjW+90GB0zGOxEVflzg6NuHFlIaN9FRCLzXDDuq2HDtXPudbFUxINDMEmY1ih2VadCGXDNe6taRopJCaCjHfy2IWe1p7cmRCzQp7FpPZa/VVEdOVy+9PpNxRnzy0lXuMSJ6kpmlX/lE0KHqkw4ffoaWTSUj+ldIHetHIOWJyi+EActQR8J6y4824wdvmZWvAI9BPPC451KFUg7Hb6ztE8MVYb6QDEar8U/UdiOUmYOmXH94qDepOmYViEm0NXnQykjXuwt6S5adgoJEn+jaBzM4b3vzBIQHXdWIVeQJnG/yxQQ==
 subtype: python3
 system: true
 tags:
