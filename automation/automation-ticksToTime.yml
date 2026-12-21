@@ -1,8 +1,13 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: Time in ticks
   name: ticks
   required: true
+  supportedFeatures: []
   supportedModules: []
 comment: 'Converting time in Ticks to readable time. Ticks are used to represent time
   by some vendors, most commonly by Microsoft. '
@@ -14,13 +19,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 enabled: true
@@ -32,7 +38,7 @@ restrictioncenter: {}
 runas: DBotWeakRole
 runonce: false
 script: |
-  // pack version: 1.22.52
+  // pack version: 1.22.83
   //get date in string
   var getDateString = function(obj) {
       var month = "0" + obj.Month;
@@ -75,7 +81,7 @@ script: |
 
   return({'HumanReadable': obj.Local.Display,'ContentsFormat': formats.json, 'Type': entryTypes['note'], 'Contents': obj});
 scripttarget: 0
-signature: m2NISv6qfFBFOHFYej9xV7c2Pd+9gEV8atma4NkJtEMYJ6VQLf9+UuYGtr9hlpPx6TjMTLOrvYC6Es3jhnMb9q/3AXkvUPaRfo3aX6qQCk85koci3XQ0I2b44nzCz8A1opY+Y7HTkx7b0mkdQj97yDMGPwUl+wETfd7CvDhiAnzgN5An+CfVn/dUdFauFHBipjZpKY9/qkSPix6A0va1h2rODYy+YL7sRXJ4DnbZoDdLDZjdD/qgdKhx9hzGQIKHpqsIa68wN8djJsdqZzudwUqVYcLY59ZNX0s3ev6waZir9mtfwawOf+JKcOR7KSrf+QiixTw36Uyc+9YMelqJmg==
+signature: v2:nDbXi0NMyofWHxWL5bSoViKwF9ofHTd3hKWdUEaLcahp4EWNaXdYfw5vVdMR09w/ZAke4PVxheyFo9yfmezXOvFcX5JnDNmaSCsMuN4H8pSl50EMcTOxFX7AbApQXu4DMJmiGGrBNm0vOhTKe0TXOFYwRQAb41BGAc+PElBm1eHtfHi3dKNXSolmKi9RCiS9SQvGb1TzmtbhkG+whZ1Xwv27WLFZRlkJ6rFwricpisw4uxxGKy8UxviEXwwL0lYN8pMspI0ouqwyK5NEUQlEAAFj/zDpoCMtAESF8kPOZvSWmLKgQJSzbR5Y7IK+3sJ8fbV+UcJGD6PpR6uTRipysA==
 system: true
 tags:
 - Utility
