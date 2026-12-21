@@ -1,11 +1,17 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: Entry ID of a valid xml file to convert to json format.
   name: entryID
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: The context key to push json result to.
   name: contextKey
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "True"
@@ -14,6 +20,7 @@ args:
   predefined:
   - "True"
   - "False"
+  supportedFeatures: []
   supportedModules: []
 comment: Converts XML file entry to JSON format
 commonfields:
@@ -24,16 +31,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/xml-feed:1.0.0.10133006
+dockerimage: demisto/xml-feed:1.0.0.14846051
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -44,8 +52,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('ConvertXmlFileToJson', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
   import xmltodict
 
@@ -84,7 +92,7 @@ script: |
 
   register_module_line('ConvertXmlFileToJson', 'end', __line__())
 scripttarget: 0
-signature: SFh3UTsi9mZgMxF+RmtT21Pq/rS0lGW3DekdWaJ6pBHo4vE38RJO7X2Wk1HF3+8W/7LOf4gkioN4++ONw/WfMtMbXy/yCStiOyA/7uhP86Ai1oiDEm+doIJENGDbRFKz+DQRyFhR6W6CENbNs+UBS4WxvNQ1FltYHAYsxzjhnTNqPWqBEAg+oRvpdX/hn+mjl+mWCD06aAmq2ak8NnyGHuYso+6rwj4R6t/N2UpSF2bnqMl5mxw8XNYs73KZE/+0N1ir3IXqQ0YJVO4V8O+NZypN0L/sYK6nDGgZEO6OgtAyDN/fTggYv42YxpQje25SAK9CewjQ8n5ibGl5km3SQg==
+signature: v2:Y7CD2KTT+ZL3nWxolJRkUb5oDQ5YDijgaCZf/SQTFDD1S+xaWmR4vM8fIuPYtz54usW4mhzBuF67Y5xzMQIEgk+Kk41YYCanCo58dnwofafNa0gjJg9yMY3qszijZRZR/hRoKr5o0CM+O/8AlDAzHk2eWRg5caFr5NZ4XeyqsyOdQOW0LjQUmjML38wF6VzmZesW4nFAUv2S8ZabOt6Q9elpYoY0SF3C6XqqADEWRKOYduXPG2G/3+HLf95mlYWg8cOPQc/nye5zKZUA+oZSs7wfZBUX43CmtmQ8eulMZ1VSjWRAmfu1n8vjb0LkD/wOnpQTeHlCz0iWEWLtCvXdKA==
 subtype: python3
 system: true
 tags:
