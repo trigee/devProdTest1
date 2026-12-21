@@ -1,15 +1,22 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: War Room entryID of the file to read.
   name: entryID
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: Password for the file, if encrypted.
   name: userPassword
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "20"
   description: Maximum number of images to extract from the PDF file.
   name: maxImages
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "true"
@@ -19,9 +26,11 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
-comment: Load a PDF file's content and metadata into context. Supports extraction
-  of hashes, urls, and emails when available.
+comment: |-
+  Load a PDF file's content and metadata into context. Supports extraction of hashes, urls, and emails when available.
+  Note: The extraction output is limited to 1000 values per indicator type.
 commonfields:
   id: ReadPDFFileV2
   version: -1
@@ -30,16 +39,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/readpdf:1.0.0.11193239
+dockerimage: demisto/readpdf:1.0.0.14169403
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -154,8 +164,8 @@ runas: DBotRole
 runonce: false
 script: |
   register_module_line('ReadPDFFileV2', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
   import contextlib
   import glob
   import html
@@ -849,7 +859,7 @@ script: |
 
   register_module_line('ReadPDFFileV2', 'end', __line__())
 scripttarget: 0
-signature: TYnyV/q6IB+3wvKe7ePjW3oXEVkHd7+CD+gW+mkQ0L0ZLJDV5TI5Q7g7T54iru5oWY8BZLedF8sm+N50cVRVArBom1GWcn/t+Sa7XoEs7UVBrhtVU2bLEgc4bnitPgJUGPX5zYPGCWS2aS1NuRe/HWgIpMqlQzULJe9ne807OwgSV5apUEpoXjbWfszLd9NTfy/dWhtVL0r8pvD/VgycqZphUZw//BqxjO6abZ6hwh91fWSkIhzZTsVIhrEmUbhHKB3vV2nKMnbkdGpxpoJKzNS/ZDiUVndYrIhgwbyIkEHd/9nQWExJnVu+AxlvfV/jHC9lg/qeghgUJ3+xfWAotg==
+signature: v2:YsgGn8vthHAGIvSVI6e5tHoB2Ho8JaBpZehn4ErLjNkRp8pjpc7RigIEDNmdpU8GHNkxzAOrnBetU3/eBf4PidS+c2i2IqDACTfxZw682Zf0ETc/4uUBcIhIOrbIFXUjknXXBqPyPgTuvIzR3kM3wi7oqQvZCtLZs/geM4GjL/Jg1HFFwByGR4cFQVvxAbld11iF5EdoBbhRqigaNiVTGu6KPSqomud1xeXlzAOY9Se9cd7IJ1rg6GroHKFLKNikGOR2uAcytMqHhSlxWVsGzBNgGaC2N+3cyekvKy80m7yDDHSuqN/LTYcj9xMKqG6ukx/TAyGmGH8liZ8YTf+PuQ==
 subtype: python3
 system: true
 tags:
