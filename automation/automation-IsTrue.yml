@@ -1,8 +1,13 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: The value to check if exists - can handle arrays as well
   isArray: true
   name: value
+  supportedFeatures: []
   supportedModules: []
 comment: Check if a given value is true. Will return 'no' otherwise
 commonfields:
@@ -13,13 +18,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 enabled: true
@@ -36,7 +42,7 @@ restrictioncenter: {}
 runas: DBotWeakRole
 runonce: false
 script: |
-  // pack version: 1.22.52
+  // pack version: 1.22.83
   if (typeof args.value === 'string' || args.value instanceof String) {
       if (args.value === 'true' || args.value === 'True') {
           return 'yes';
@@ -49,7 +55,7 @@ script: |
   }
   return 'no';
 scripttarget: 0
-signature: YB+wkKfVIS0bqullWirvCHfJKAhSUm4s0jnT/P9/2MvcndanhBbTFhULfzT4OkCcWJLmlPn9NYdIlbYwekDEFoH2WkWsMA3uEkGSGCMH+6hb26xg5syu9ODn0UlyO85u/qotll/eObN/TWfrPECYLMcWlUmiQ9GYKPFDb8a9S+7IkwCWLY7ZEb4bQJIrDaYh6vNTPuwkUeX2sIJMzrUp+RSxY03fdSIK498PJRqUEBqxYwkNRtcXRrV0lGrIGYrX5fGdgc7zwlLaCu5W72dIlW70hlXtG+RtFEKhS8GDPyoEIf/lD8B5Qc+YFsxeSP1sRckWU7L3CguRT9PlTJNG9A==
+signature: v2:ARQln196Yx4UbvwXPLtlYy9//RSF0UrvFXGrJwErOK0N/xEv8Js35Y1sYoXAtdmTjwtX/Odb/lHLyJRmK6LOv/pK0fxnNvQgKrX5kdB/nyfATSJQrM8acNjaziF0/W19U6AM4+WILRQkxG6a4RxonljcSvW8FDiBVdrxDZ65J83dTd9FHGNdjjQa0U6Q/68nMczoYZQoxBaDNewjZzmT6vHBuR8i4mLlonQayVo2wfNVp0TrreclG+aH9A7fSUMADdJxEb8zMWw4oEr9YpoeDf5lB6VXG08CMhJG1lYpr4nd9wgUVRq/3ffgumw5eg2SBKlcIorUAOSRKq0kKb05tg==
 system: true
 tags:
 - Utility
