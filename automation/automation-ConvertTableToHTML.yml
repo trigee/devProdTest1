@@ -1,19 +1,27 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: The table to convert to HTML
   isArray: true
   name: table
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: HTMLTable
   description: 'The context key for the converted HTML table (default is: HTMLTable).'
   name: context_key
+  supportedFeatures: []
   supportedModules: []
 - description: The optional title for the table
   name: title
+  supportedFeatures: []
   supportedModules: []
 - description: The headers for the HTML table.
   isArray: true
   name: headers
+  supportedFeatures: []
   supportedModules: []
 comment: Converts a given array to an HTML table
 commonfields:
@@ -24,13 +32,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 enabled: true
@@ -45,7 +54,7 @@ restrictioncenter: {}
 runas: DBotWeakRole
 runonce: false
 script: |
-  // pack version: 1.22.52
+  // pack version: 1.22.83
   headers = args.headers ? args.headers.split(",") : [];
   if (args.table) {
       ec = {};
@@ -58,7 +67,7 @@ script: |
   }
   return 'Data does not exist';
 scripttarget: 0
-signature: kM1cx+VIiom1QvV5mxUCKOhZmtdG1+SjXa4PthA+wmAJUv8yA/RAaisNqX1DK2bjn9O8SAoEoC56KVJ8o58i30phrKhJAThmzX27fWK0l87FtSk07KnGz7M9JyIkYFtj0i087HnZUSV9ysbh/+ZumICP6ba3Y5mZYRV0QHGPY0oMrEt1a/ChMM/Cq6tQXgdP0MF0BfW9+lWXFALZVNDX/rloUqIBn10ESh0c1xyzwSgK3sMh0gfd+6syEjCgbc/ayD0tVHnca6igyjwKXyznYwXsQn/rrZd7ceRo7ASscNqO3vwkeQnXZhsVrWfPotyqOUeRdydPc3q3RQ9AJIsvJw==
+signature: v2:C92b2Wm3BepjWZD4yEIrHfuZblY+O6BTsYhGiIa2Y2rMkWY4GfZhhFxWDYi577OgnH+ep2nhqY1vVm09K6v9wYWmbD/vbVPdF6zg2pH9LV8/05Fd/rDyEcIrckXGcUXoaOpPBkeYI+UjZeSp0N6FvgFazZPIYNZ8HPl/jlCKac48FDwcY97SSf4uzRCIFUI1le0TybcZESncbFbVD5d4+4Pl0Gg49pIqli98VxFQRU6aVESn2xnQFOe0IHqG13GQpPM5C0CU0XDFGgzhAFa3yDdsMtNGZu/Fhk4nTSB+BhuwfvFzXPOELZ+IKA0nzwEC+mv1X3fk6zsR2H2eOMtVPg==
 system: true
 tags:
 - Utility
