@@ -1,7 +1,12 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: The date to use in the object.
   name: date
+  supportedFeatures: []
   supportedModules: []
 - description: |-
     The date format for the result. Can be ISO/GMT/UTC/Locale/Date/Year/Month/Day/DayInWeek/Hours.
@@ -11,24 +16,31 @@ args:
     In Cortex versions 6.11 or later, or 8.1.0 or later, the time format returned when UTC or GMT is given has changed.
     Instead of 'Wed Jan 18 2023 12:59:12 GMT+0000 (UTC)', The output will be 'Wed, 18 Jan 2023 15:59:12 GMT'.
   name: dateFormat
+  supportedFeatures: []
   supportedModules: []
 - description: Prefix the keys in the context for the results.
   name: contextKey
+  supportedFeatures: []
   supportedModules: []
 - description: Will subtract minutesAgo minutes from current time.
   name: minutesAgo
+  supportedFeatures: []
   supportedModules: []
 - description: Will subtract hoursAgo hours from current time.
   name: hoursAgo
+  supportedFeatures: []
   supportedModules: []
 - description: Will subtract daysAgo days from current time.
   name: daysAgo
+  supportedFeatures: []
   supportedModules: []
 - description: Will subtract monthsAgo months from current time.
   name: monthsAgo
+  supportedFeatures: []
   supportedModules: []
 - description: Will subtract yearsAgo years from current time.
   name: yearsAgo
+  supportedFeatures: []
   supportedModules: []
 comment: |
   Retrieves the current date and time.
@@ -40,13 +52,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 enabled: true
@@ -65,7 +78,7 @@ restrictioncenter: {}
 runas: DBotWeakRole
 runonce: false
 script: |
-  // pack version: 1.22.52
+  // pack version: 1.22.83
   var d = new Date();
   if (args.date){
       if (args.date.length > 0){
@@ -151,7 +164,7 @@ script: |
       EntryContext : context
   };
 scripttarget: 0
-signature: 35mHCvjA673gTT76dUB8drJW+PL503e9wHfVsfuu/Stka1yxxL1+lRiYC9i3xHmiCIKqAVcXTDzMn/Rb4fEysc1XxtM7BB3SPTB1o8R482GbP9AvMqDwv8mc2nTYT0fhvyY5n9pNhyX76x4NVaBhvBKed17r/53uOxq7vnph3Arh28YhsGs3N2AQ90bX1whCUwNGbh2hM0yx93Pp/voxZuHipWNuP7/gie7AaSD5XA6JZeJNabeyyi+8JKVy7wRLFwJk4BZLOSwnSpHBtVKPV6NhRBz556HcO8DBgd8FH5U1Cfjf/MW4KXNLdV0h6Cattl/PSVpi0VumR4y19cZheA==
+signature: v2:Z9+MT42SRMcEgEnoohSCFH52xWP3nw2LbBgT4vz8Zk7sNkISxERRBZOXOf94pzs14v7MgrEhWCzFxf247Q3OgMuifH427rkGpiSKV0EX+OMed3xNlKrxNK/vM0d3/hneFSwZD6xOhKVP7JKkf0dpDsvZoaL0vyEPf6qxlg2pdqcMqPrnwgwyBV+Y+Fqd/1hsGlTHYCIvd2uYwMsVjYse0zprIWQWKzgcr/xNGE+p/FWcAkhIDeNy+SeWlsFY9aOut+6lfFDkWWKtyqso/xo7s4Pl0qenqYI794TGvo27wF9PWBa6LgasmbdGmRoghHDyBbzCjiNBgMWDzWiHGx/RFA==
 system: true
 tags:
 - Utility
