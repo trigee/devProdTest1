@@ -1,7 +1,12 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: Incident ID to get tasks from
   name: incidentId
+  supportedFeatures: []
   supportedModules: []
 comment: Show all scheduled entries for specific incident.
 commonfields:
@@ -12,13 +17,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 enabled: true
@@ -59,7 +65,7 @@ restrictioncenter: {}
 runas: DBotWeakRole
 runonce: false
 script: |
-  // pack version: 1.22.52
+  // pack version: 1.22.83
   var incidentId = args.incidentId;
 
   var entries = executeCommand("getEntries", { id: incidentId });
@@ -117,7 +123,7 @@ script: |
   return entryResult;
 scripttarget: 0
 sensitive: true
-signature: XU8VGB6H4Cjk2YOUnsXd/txgjFMjk5Wu1miFNGbO+7pB1+rWHufrAd7tM6cIskQNn5ysgVT9+DgOj1XHYJ5a2MJxBH2XH9C9B5/ki65W3E0yQizPXb1Igv1XrjT9ZxM+OhUMzBFM9AdVHB5SKLmeZ11+4aJ3xM5tZ7Y2fcrF3Iw+BZ403zuAtPibLM+zQr8q5sr/Nh10t4AgXesM3GG9z/3bNpX0ZDTlDJlMuJzdLjTxQi5BdR2VI8aTDlWmhOkiG7J+FX3oI/IdB5gUNEJcSW4rbsUZMDanunrTVNbUbGlHHi7oEG31RvoYYvcnGSM1p3Q/58159sZRRRIx4a69Ag==
+signature: v2:N7VnS3vZENrCPn2x+4loiDVgKCEMvLYD4JAab4eBr56oXRPXWgzcybmzkN46f/b0jZFtxgJZy6GrZXa7b4TXEBLHL9sjFFp6vhwbq83VD1fsZwNVH4pibSb/CgH3VW2yUCtXx0Z9GWn2vaqTM9fY5T6O+hyKDdeXOf+D3sM++6Ws7hECe+42QXn62G6gHJPFIuolveDftFPKCe0d2XQk6IHAXH0TwNnPMt0YBvSh3g/I84Z1U4j2guQ4nOUboSupWuBIXT3G6Lc9pLAkreCDEp6cTfl1RD54wVC4mcjU89PPip/l0kLzzMbbqzDZgdoMc+qWL7+/2+l1qjbxxNrSrA==
 system: true
 tags:
 - Utility
