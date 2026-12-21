@@ -1,23 +1,32 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: Additional text by which to query incidents.
   name: query
+  supportedFeatures: []
   supportedModules: []
 - description: A comma-separated list of incident types by which to filter.
   name: incidentTypes
+  supportedFeatures: []
   supportedModules: []
 - description: 'The start date by which to filter incidents. Date format will be the
     same as in the incidents query page, for example: "3 days ago", ""2019-01-01T00:00:00
     +0200").'
   name: fromDate
+  supportedFeatures: []
   supportedModules: []
 - description: 'The end date by which to filter incidents. Date format will be the
     same as in the incidents query page, for example: "3 days ago", ""2019-01-01T00:00:00
     +0200").'
   name: toDate
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "500"
   description: The maximum number of incidents to fetch.
   name: limit
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "false"
@@ -29,6 +38,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: created
@@ -39,10 +49,12 @@ args:
   predefined:
   - created
   - modified
+  supportedFeatures: []
   supportedModules: []
 - description: A comma-separated list of non-empty value incident field names by which
     to filter incidents.
   name: NonEmptyFields
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: pickle
@@ -51,13 +63,16 @@ args:
   predefined:
   - json
   - pickle
+  supportedFeatures: []
   supportedModules: []
 - description: A comma-separated list of fields in the object to poplulate.
   name: populateFields
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "100"
   description: Incidents query batch size.
   name: pageSize
+  supportedFeatures: []
   supportedModules: []
 comment: "Gets a list of incident objects and the associated incident outputs that\nmatch
   the specified query and filters. The results are returned in a structured data file.\n\nThis
@@ -74,17 +89,18 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.42.22
+    itemVersion: 1.43.8
     packID: Base
     packName: Base
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 deprecated: true
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 engineinfo: {}
 mainengineinfo: {}
 name: GetIncidentsByQuery
@@ -109,7 +125,7 @@ script: |-
 
   register_module_line('GetIncidentsByQuery', 'end', __line__())
 scripttarget: 0
-signature: IWXOL7h9YHyiZ1r8FuSEiUUhTMJS7DepYrHdQULC4b3j/CXesYHUridyw6RQu1m8GJwHcv7u/ZN2DS+rZK2GhFCK1P/kkr7JfzbURdLUK40E1fyViLW2e3HyYo2UHyMacNbE3zhB/WWjjkZ8JFrNqfPlMLc3nI01EvMepG19a181X14JzPAk+9CWRPgGOqmtvoDbwruQrbnVwojE6ZRFPzUB8c3INb8IINK9R7wzkjBuUnVsAMtm7JC3wQAv0s0pj/ASZfYYKMn+vDz6PfbApvz+fRGFwkb4FgoJJ4SLRA3h4K2cWkwulDCMzSdCc+LHwVKaTYfVR+jr9LBCgdalBw==
+signature: v2:m9ligketfkapp7/7HbBmiyRNHPyMCsEkvtX5YsYOhVXXxBb4ocoa4VcFTFeRMEG1cf38+ap4k8OSgGB3MdL+46S6jjUGFW+NfNyTmKHRHpY5dcNd2Y7Cf6fecCk3qgVastmAb6Estu7docO9JR0l+nw6p+PN0235KWvypYtaMD0rlx/efwQE2o47uSQHk1wf5FIHYa+BdpEln2uGxP1oznlDOyphltrQDr4mgj8oNqxOtXFQN8xI5kzyRa4+9rtw1uBc9JKuE3GUpRKSROq4VqFkVRoDQ0wij6Pt48UM86ivlt9L29qV6sFsEYMz//qJp27wZjzGrAjIaFVLKYXuaQ==
 subtype: python3
 system: true
 tags:
