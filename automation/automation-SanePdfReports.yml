@@ -1,38 +1,51 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: sane report json file contents base64.
   name: sane_pdf_report_base64
   required: true
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: portrait
   description: orientation of the report.
   name: orientation
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: A4
   description: the paper size of the report.
   name: paperSize
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "4000"
   description: timeout for the report generation execution time.
   name: resourceTimeout
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: pdf
   description: type of report generated.
   name: reportType
+  supportedFeatures: []
   supportedModules: []
 - description: customer's logo.
   name: customerLogo
+  supportedFeatures: []
   supportedModules: []
 - description: demito's logo.
   name: demistoLogo
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "false"
   description: flag to use headers in the report or not.
   name: disableHeaders
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "300"
   description: table text max length.
   name: tableTextMaxLength
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "false"
   description: use server preformatted time string in time section.
@@ -40,6 +53,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "false"
   description: add utf8 BOM to csv report.
@@ -47,6 +61,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 comment: Parse Sane-json-reports and export them as pdf files (used internally).
 commonfields:
@@ -57,16 +72,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.5.0
     isoverridable: false
-    itemVersion: 1.42.22
+    itemVersion: 1.43.8
     packID: Base
     packName: Base
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/sane-pdf-reports:1.0.0.11473180
+dockerimage: demisto/sane-pdf-reports:1.0.0.14089014
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -77,8 +93,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('SanePdfReports', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.42.22'
-  demisto.debug('pack id = Base, pack version = 1.42.22')
+  CONSTANT_PACK_VERSION = '1.43.8'
+  demisto.debug('pack id = Base, pack version = 1.43.8')
   import base64
   import http
   import os
@@ -337,7 +353,7 @@ script: |
 
   register_module_line('SanePdfReports', 'end', __line__())
 scripttarget: 0
-signature: LggsEQY1/2DdQY+ThSbc9TnFoFGg+Jgu3cremA43TbBNlcJNzn4pZBY+ex2GwX3o8G9YjdSV4cTfPUfdrt+A7bWO8iIlAsfTL0kjvQ7zymzCJCvGt6ULFmoZyZLecfAAINC0JGar5L3xfM7VMpubChcdBn4yBEOgGzaUDhl6936V3geNxhMOADp4PYCq71JpWzNkgzhi8s9oMJU4VR2IQ13hOaLNsimF4vBD0/hrvkHiclhhvjJQloeKqnchw8hRbGbp22MP26bSENcBWA2sfgytJvxELnpDJ4G0bpZpMbA6O+AvBwOimSMGsx8g0Q31qSdU1F8Zeigpd1gU4Eia5Q==
+signature: v2:DvZotexw2HseQRolxV0aVk+1lnrmu9Pgy4gC108UrwuD5IMnPdd3vH1o9eBiPO6qCC1W6E1WxZLcu/Iu1bS5bCPs7/ybgSpdj5hNQE253bXTE1WluDZzNqlxTWUfGmRMFAnR+4qaSKqNQPUtooP4eOlK66+pvGfH2CyvYUkRgSivbsiy3WqqqX3H08o6fkFPZouiZVL1woC1KAaW/jHbly212r8Ipku4wCTkuqaQZkFr5MlnNbkI//GWJKf973lJZg7E8u3gEV8MxYmUkU4kLr7R/agXKmyY02+miPZ37NHjZnlHWkDdjXnCYZf0EXL9vdXtlOc2+21CYay5nHNhQg==
 subtype: python3
 system: true
 tags:
