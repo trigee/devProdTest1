@@ -1,13 +1,19 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: The War Room entryID of the file to convert.
   name: entry_id
   required: true
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: pdf
   description: 'Output format to which to convert. Can specify only file extension,
     such as: "pdf" or <ext:writer> such  as  "txt:Text (Encoded)". Default is "pdf".'
   name: format
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "no"
@@ -19,6 +25,7 @@ args:
   predefined:
   - "yes"
   - "no"
+  supportedFeatures: []
   supportedModules: []
 comment: 'Converts a file from one format to a different format by using the convert-to
   function of Libre Office. For a list of supported input/output formats see:  https://wiki.openoffice.org/wiki/Framework/Article/Filter/FilterList_OOo_3_0'
@@ -30,16 +37,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/office-utils:2.0.0.9067966
+dockerimage: demisto/office-utils:2.0.0.15586092
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -68,8 +76,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('ConvertFile', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
   import glob
   import os
   import shutil
@@ -233,7 +241,7 @@ script: |
 
   register_module_line('ConvertFile', 'end', __line__())
 scripttarget: 0
-signature: pR9yTIGSBhw+dbk2ArY6qJJjbbikxA9tAxiUAWKaaLcFYyBYZCTxgomFmD8+tAYfgtUrM378xu8QHVgyJQiMZpEdaMXuVl3WXvfee48isoQ94sJv+iIuvdD34vXwqG5LYXZhJo7Wrce57qYot10pXKdHLWRcXD2zW0iI+L5QbfLcvMUXjJD4URlfdF/1B0Ho30eX599tYukaGgkorokijwXUJQWK7E3/As+9IBH4CuMY3niLt0v+/C1sBO71Nr9rImR3T0x5u6NZb5shZSzrPBvE9HpIBlYVsPBDCMhhi1MV1qrZT39BU+WOKhLCJmqUAU6uYI5Px3dswlcu8MlYNA==
+signature: v2:avoy+7GJbTHAeRuC+ri/84ZBrBIJU0aHYZWs0IkVZ3x8HaHnd2tdS9rRYCDuYD26CKJ705hlpdbGkI6vNAXYMO3ZGOxmExmzLiNwdxRJFHlf+x8l4/YaGtfyu2VOKZIAXKh/51O55asWTYYvMoD4j+fmQx1GCh8YSplEKaMor4wMcnl0blQ7+8jqJF+GekoAcAquynLwHzlGHxxgrEwhQ2TIjmAYBXYUnqAIUZaSBHv/Umo30ZWfgioeqx+as+InlRx872Kq6pmm7unUYucvKntUrLPRHbl3hRev6WAze+PDKdNM/oBUTQJI+oRRX9c7iQJqmhUirJXmJrjnkV8pFg==
 subtype: python3
 system: true
 tags:
