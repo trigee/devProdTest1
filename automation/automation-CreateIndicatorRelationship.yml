@@ -1,8 +1,13 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: The source of the relationship, for example 1.1.1.1. Only a single
     value is acceptable.
   name: entity_a
   required: true
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   description: The source type of the relationship, for example IP. The value must
@@ -34,12 +39,14 @@ args:
   - Infrastructure
   - Intrusion Set
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: A comma-separated list of destinations or second entity values, for
     example 3.3.3.3,2.2.2.2. This argument must be used with the entity_b_type argument
     and cannot be used in conjunction with the entity_b_query argument.
   isArray: true
   name: entity_b
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   description: The destination type of the relationship, for example IP. Only a single
@@ -71,6 +78,7 @@ args:
   - Course of Action
   - Infrastructure
   - Intrusion Set
+  supportedFeatures: []
   supportedModules: []
 - description: The indicator query for all the entity_b results. The indicators that
     are the results of the query will be used as the destination of the relationship.
@@ -81,6 +89,7 @@ args:
     This argument cannot be used in conjunction with the entity_b argument or the
     entity_b_type argument.
   name: entity_b_query
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: related-to
@@ -161,6 +170,7 @@ args:
   - detects
   - detected-by
   required: true
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   description: The reverse name of relationship to be created. If the argument isn't
@@ -239,6 +249,7 @@ args:
   - variant-of
   - detects
   - detected-by
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: A - Completely reliable
@@ -251,14 +262,17 @@ args:
   - D - Not usually reliable
   - E - Unreliable
   - F - Reliability cannot be judged
+  supportedFeatures: []
   supportedModules: []
 - description: Free text description to add to the relationship.
   name: description
+  supportedFeatures: []
   supportedModules: []
 - description: 'The time the relationship was seen. If left empty, the default value
     will be the time the relationship was created. Format (YYYY-MM-DDTHH:MM:SSZ).
     For example: 2020-02-02T19:00:00Z.'
   name: first_seen
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "false"
@@ -268,6 +282,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 comment: This automation creates a relationship between indicator objects.
 commonfields:
@@ -278,16 +293,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 6.2.0
     isoverridable: false
-    itemVersion: 1.42.22
+    itemVersion: 1.43.8
     packID: Base
     packName: Base
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.14.13053055
 engineinfo: {}
 mainengineinfo: {}
 name: CreateIndicatorRelationship
@@ -300,8 +316,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('CreateIndicatorRelationship', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.42.22'
-  demisto.debug('pack id = Base, pack version = 1.42.22')
+  CONSTANT_PACK_VERSION = '1.43.8'
+  demisto.debug('pack id = Base, pack version = 1.43.8')
 
 
 
@@ -541,7 +557,7 @@ script: |
 
   register_module_line('CreateIndicatorRelationship', 'end', __line__())
 scripttarget: 0
-signature: h0UseFVDgUJAgqLK7yMMMF5rszJvRdzfVNM7KYVGoQbYQDS/KvlO55e6wk3HiTjQfaRnXgK40DnYTf4hS+ot/n2miVwgkPBwbobHWIv49LMzdSfZ6VK37CmiMZmtWgWHh6W/rHYKGUwdYOpApoYESdtj4YtqT4OnEqAv43r3OkCc2N0rd+Qdt41ERIWd+vLy05Q26cToYHCLXMIEMCbNDyAQxEiPSW3pSCuRF8Lmqu/KXuuYoZmiwuzJBxuZAGfq6GOJftRV35wIX7Oau/AVIzgIPoCMDSIXj+Un8KOHsczSOjSVw6qndS06Cmb2c9kygwAm8+EFdAFR6a002BwiqQ==
+signature: v2:ieSGIj7OxPnXc9Q7MuAKtDi0+2sqXdXcVweXjOKJrgoXHtdFfg9kiOz/tY09A/vXjYMyU0B1uPbBrBunu0Bc06QKzz/YexktJK3OME1oJWL0uewSzSm+3GjRlGfU5kjA/3YSuGs8/LZLF9TuHIhP/YtweHLrTwyujNmjAUe+K1zh7uq6gGfmsIquCCOujukUhaMCM/ZX65o42LlWTAm2qyz5XGopFF5+bcpEtNqcrkHsQ42d7M6w7l2G6uFB6Kgr5NmUk1sJBAbNXgHq2mm89jaNhqxudPiTOzcz6e/T1VNjxl//py9UMe4uTnrpFSQIG48AlLO8CHu5VZ3AjUx4JQ==
 subtype: python3
 system: true
 tags:
