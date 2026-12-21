@@ -1,13 +1,19 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: The HTML to strip tags from.
   name: html
   required: true
+  supportedFeatures: []
   supportedModules: []
 - default: true
   defaultValue: body
   description: Specify HTML tag to extract the text from within.
   name: html_tag
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   default: true
@@ -18,6 +24,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   default: true
@@ -27,6 +34,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   default: true
@@ -38,6 +46,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   default: true
@@ -47,6 +56,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 comment: Extract regular text from the given HTML.
 commonfields:
@@ -57,16 +67,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10116658
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -84,8 +95,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('TextFromHTML', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
   import re
 
 
@@ -164,7 +175,7 @@ script: |
 
   register_module_line('TextFromHTML', 'end', __line__())
 scripttarget: 0
-signature: tsisuYm5nYhq1PAoyfry2sSUrx2KVr4V4w84MW0HQBzbk4w4UkkAovzbn4HDms0HBHHpdIy56U3l+ojMj4rMZHEI2cxKYOinN16nq5xjg+QWId2uQ91ydd2vdDwQMeEtCkQ92gjhkc/WrY7C2OXvZwkKLGBZv3I63oxycoDpsqnoVMJkQvtn45blXzqgIEKSudZ0N8eWBIAfwyxQH8HwwGyDnwC5x7r+7RVRjiWeF7A2mYB+13TY2en5Jh7XEr1Qxw1cnvYfaWlr94UNMZM7Cq30EtbPk2V/MjEoN1kbRfCBg1NhgYwjqTCnT2I1bxeE+u2IElz/HZWADKzlpGk6VA==
+signature: v2:c4sduRjliDxgCksv24D6oRQEQYNXzYCISDfoz/6lftFK9Cu2lKkL6ykZD9SC6yEVAxNarAztdwsAolIoykNbMATpS73UZ946aIg0CFITj03pSfg97He7ID+GdYVH7qfhoqRUVdUftAviFDVmn63dDz53qaDtbNKbi6Su073cSNqtfEANFlSf9ovfBW4wsJYCjSc72U1zgxj4MDCFi1Agabq2rWpYOjVTqcc5cvW72pJ5xT70gjelmyqQ7ZCoZbitEJjbpG5sJptGddCnwoyGm4WrZtNY3xyMIIkZuaKwjO9qU5rtF82jH5f6tjEokHs8jAIu6tcw3p6nMShlhELQ4w==
 subtype: python3
 system: true
 tags:
