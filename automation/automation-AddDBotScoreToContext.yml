@@ -1,19 +1,27 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: The indicator value (ex 1.1.1.1).
   name: indicator
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: The indicator type (ex ip, url, email, domain).
   name: indicatorType
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: The indicator score.
   name: score
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: The vendor to assign to this DBotScoreEntry.
   name: vendor
   required: true
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   description: The reputation reliability.
@@ -26,6 +34,7 @@ args:
   - D - Not usually reliable
   - E - Unreliable
   - F - Reliability cannot be judged
+  supportedFeatures: []
   supportedModules: []
 comment: Add DBot score to context for indicators with custom vendor, score, reliability,
   and type.
@@ -37,16 +46,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 6.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.14.13053055
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -60,8 +70,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('AddDBotScoreToContext', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
 
@@ -84,7 +94,7 @@ script: |
 
   register_module_line('AddDBotScoreToContext', 'end', __line__())
 scripttarget: 0
-signature: uoVS6DXYiBiweOW3J68zvhYvKFOHC75oHIddMua4EFhof5AHmyD7LyFcf3ugmMScCLps4I/r+DdwjpkQ5ZjdnPHAwx7l3msUZd7QsxOwlUy+35LahFcsyf8E2GvZq/LV5WWEqUvTZCcU0hiNLMFlyPo+TyPZMBzydEY5tL1hPCLfwp73PHZDNq+1nPtxHBOYQEIQMzdFL8BNAJmQAL4AGftFRhBC60JeBD/EhmLst44iV98HVpTbyjLFGzwmGetsxZYf79/kXZOILL01/Rv16pqmtXAlI4oQ7Tq2fo9SaCmlbUWyNJVzpKNfxO7aKzZ0KsQg9TS3zYM1PC/vsR1ELQ==
+signature: v2:oY4/RMPWoAXW3TsA5+AKpWdD9iZDLQuhxxg1H75qi96QmOQi2efpZqI/gBMoo8Ikj2A6OsxgtKt0yteXkwnGlsy9E3PiRKUm2FdshRqVLXBFQnkDK77o9hdKk7z7+ik6rV2khkiGLGHwYpo+oWv+dKHrIQ28PZizEJZZ9KYAaR1/JlyT2QqQykNGv8kuWE5WlOuSaS1+995cDgLIDUmkDV5wF44qxOWBMVJ0UImf1QBLQxSJkLl3Bx2oZDTGwxedJ1uBhmxkOJv2dZSrcwSl62w5kuAzrx0BVHuRIPyoe2aFjUGHngzNF+ddhHP7J+cE+OU/ixoOZ81CFe20+lU2KQ==
 subtype: python3
 system: true
 tags: []
