@@ -1,17 +1,24 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: A comma-separated list of strings to compare with the input string.
   isArray: true
   name: compareString
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: The input string(s) to compare.
   name: inputString
   required: true
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "3"
   description: Distance that is considered close.
   name: distance
+  supportedFeatures: []
   supportedModules: []
 comment: Get the string distance between inputString and compareString (compareString
   can be a comma-separated list) based on Levenshtein Distance algorithm.
@@ -23,16 +30,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 engineinfo: {}
 mainengineinfo: {}
 name: GetStringsDistance
@@ -48,8 +56,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('GetStringsDistance', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
 
@@ -129,7 +137,7 @@ script: |
 
   register_module_line('GetStringsDistance', 'end', __line__())
 scripttarget: 0
-signature: sdPQH9Fu60jIz20MLP2V58+uzQHXGiDOijramaSqaTZW4v6sDjEODFh+TJIC+tM1KtgNxL+AMTeLP0olGo29A0BAyS5raiS/yFD9C3B6V1KMkcDhnGwgvpMuHBZVeuWQnav7MGWEvwpBhssaterEorms0ZpBOjROsopv5TeLTegNWXBw0zU53l4iMvj5ugNmYOgv9aOUrlz4Hwvvy+vj2SUqlWRqWlTt6TA0CPx1RN7WkzlxhxuHpmO+j3KN5CI2RtF9ZK0Xsynqmo6kWmowiSbYvQGdjLdvRlBZOxLuyk3ukJEub8wwT9SuI0QHKo3YeCaBoLpfsz0QOrcvKxSRMA==
+signature: v2:tWkoZ3T2EMM3CEhgZjZCDdMc5HiWilvJQ/P8q1MNtIRStLLV6AsCunqMrB4c8wOL0AOPJXgRzYHOCfaP0ekIMb0Q2klr5/K1Bm0Kh/XIkMb+moY/Sl0T7tQG335jBrhFO2mi5rZkB+aRMSF/INAbIK1vLzcPM+2VzJWN6n37x9TRse92n8AuWCnEfgF7EpCjqPz7GcLzSfQ9Iqwp//0WLJgJc1HX/o85UFs27aFhssm+D0A5hiQcxw6lAksYQUwy/10TIePHDzTrQGx82OFcctJVQF6w95kfEQwGt/CSVIumUTg+tZMua8McLb3BE9Enqp/DrBtidGWR+u3J6onblg==
 subtype: python3
 system: true
 tags:
