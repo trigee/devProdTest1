@@ -1,11 +1,17 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: Certificate in PEM format. This argument is mutually exclusive with
     the "entry_id" argument.
   name: pem
+  supportedFeatures: []
   supportedModules: []
 - description: Certificate entry ID (in DER or PEM format). This argument is mutually
     exclusive with the "pem" argument.
   name: entry_id
+  supportedFeatures: []
   supportedModules: []
 comment: Extract fields from a certificate file and return the standard context.
 commonfields:
@@ -16,16 +22,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 6.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/crypto:1.0.0.10120494
+dockerimage: demisto/crypto:1.0.0.14788468
 engineinfo: {}
 mainengineinfo: {}
 name: CertificateExtract
@@ -151,8 +158,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('CertificateExtract', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
   from typing import Any, cast
 
 
@@ -662,7 +669,7 @@ script: |
 
   register_module_line('CertificateExtract', 'end', __line__())
 scripttarget: 0
-signature: SdTkIxMx0mWKS2Wz7dC6E2yfg+cQ1+/GNNqjTNv3QOdJ2b+JTiJW3T/zEzWfINcnF6BFaUHqFUF1iusuvYtNnz4cA+XkUsE7pXZDcGwGVVGwHvZKQHCRJKhkt2tUwScc2qpWKqEs74u5RxLQsgpxVapSZPsmWZCPVr+w9uCYP93aLqFJP4Me915nE8BQXILWfaqnCSRBUKrETiKcRsgOErP65mDrZeDBJ2IY2elpwX1Lxm7nTWFtNho6ewvP3wEhFVtTTWMoOv7yIqd6lu1/q6AzgVvxYoaZhzCJNlNj6Qigv64AZ3wGwQQK1t06U4ZYOqV/yNyXv5kTjLG2m7K41g==
+signature: v2:W40L8RABWgAOspQCZ0znaKNwJoqow3AkTVCC2Yv5x47kWth61xwYTAvYxIs6oLnvzoLvSkiJWB6CYmif0FST+B7SCJuU/zWJi8Iw9YVofLtOSaODmp6HiIvHyMs+jCN+8dRn28Clz508+YFssXz+C1AWH5KXqnjkI5r9ZlQkzgPs5aDVgMfHbV5RknHYZLnVTKxwxS3iJPoy4R1oBoKn/LPA/OvS+CPbpWCveICjw+vm93251lMC1jQrK15v1ZWVURTNTB/i9DcHiEXGzULGGpQYOGJzcHoBdV/Ik07Q+bLnjNC27A49HaoB+TcCGGnSp/diycsvRaUeMSfM94+1Cg==
 subtype: python3
 system: true
 tags: []
