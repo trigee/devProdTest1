@@ -1,15 +1,22 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: List name.
   name: listName
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: Key.
   name: keyName
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: Key Value.
   name: value
   required: true
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "false"
@@ -18,6 +25,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "false"
@@ -26,6 +34,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 comment: Adds/Replaces a key in key/value store backed by an XSOAR list.
 commonfields:
@@ -36,16 +45,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.14.13053055
 engineinfo: {}
 mainengineinfo: {}
 name: AddKeyToList
@@ -58,8 +68,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('AddKeyToList', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
 
@@ -158,7 +168,7 @@ script: |
 
   register_module_line('AddKeyToList', 'end', __line__())
 scripttarget: 0
-signature: rPAJTgpwSYoqmt/W7fGb0DT3LuKdvl1bot13iMjbIqSWTge6f7tp6JgH9Ssn4FDRLo3nYdhrHfmtlS8Harqv0PjcXrwtNPezxgPmfo3Kv9hhW7EMOs7ckfl9SB3i7lqn7oIK4amQTCXf1koukOjbG/KN0iI0PZE16vUDJDEQO/EJws6bwvIkacbACDpmeqNZt4iWB36s4tERKJVJ+pxCcFzel4VDLREpzlQLXjwTtQgfmMHfMUoDHSLj5bsmAKnBh+odO7JxCJI4s1DciwhXPSUu/JpVdQOcQy3WnU6rTteQjVElAZ4ubOcQ9h3YrhoRDzL/kHeuJ7Zv8uryZs/lHA==
+signature: v2:zTj59BW7BGqzIhKH3ntE2vzRUNm3YxGC1v5cfGM6JHT3Gt/wde3t+ZK/4Mk5Z/3g5gHTijtmlDM/2wv+ye2ygO1BbbJxAf87jz4py/jSB2LuFE63JA9Msvosryp16l3yDLPQJeJxEcHpCBAKlUXm70eHp2hzKl0ZX8YD0vIRZ4iaUhw6JKleNmntz9BLlLqxcoICivrUM30uFJJdoJR/hCOAIFvWwNnnCsEAmQgfdLdsjbpD8tUWi9NJv8c8nkyLBe7iyD3V83cFPbdNuQWaiWd4yDOaaEJP3AQtteVcgms3t4UJnVAc9k68rsvJdotZXHpMkkSPm8jQQl5q9BNAZQ==
 subtype: python3
 system: true
 tags: []
