@@ -1,22 +1,31 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: List of IDs to poll.
   name: ids
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: Name of the polling command to run.
   name: pollingCommand
   required: true
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: ids
   description: Name of the argument of the polling command.
   name: pollingCommandArgName
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: Commas separated arguments of the polling command.
   name: additionalPollingCommandArgNames
+  supportedFeatures: []
   supportedModules: []
 - description: Commas separated arguments values of the polling command.
   name: additionalPollingCommandArgValues
+  supportedFeatures: []
   supportedModules: []
 comment: "Runs a specified polling command one time. This is useful for initiating
   a local playbook context before running a polling scheduled task.\n\nThis automation
@@ -33,16 +42,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -56,8 +66,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('RunPollingCommand', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
 
@@ -114,7 +124,7 @@ script: |
 
   register_module_line('RunPollingCommand', 'end', __line__())
 scripttarget: 0
-signature: gHgjhXhycBv8waANISrjeno2rwz0nXWNJuCRxeWyfLKmkQQntVYGwluDxMyg6udQxfcl7w9lLO6ikndHjdk37gk4KvEXVyOAK7PihfqKzQXDgIdN0NUI/gVoBAujZsOnAKZ419PVrU9CBfaPtoZ3P9+Rn9EvxE5b66jgIxAdKmyB0l+3LWQsfSfqdq3BB8mt46GOuf0g7syroPL2U5WqV1wmkXNpq4qVNu80foxluDPCkMHz3c6VPfYZOwg3ISQUSCM0SojWi0TwcLH3eLlaM2OQO0dr8cTEgqqTQKQQ/BozODYDNoJ1P68Qrl/wY6wT+lVezuKs2VrBbfoBuYErjQ==
+signature: v2:fcjgqsV/YSffCvZ8krP9IYGPMN70LUPjOYeGJ/BS0rB/wBRNrXid98cCsRfuxS3HKf6Vz7LcQTq9yeR7qeUGF17pxoMSRSMvHgMIsW4qthTKABGJQd2uIOAwWBqIzo1ZGfnD+ZOux/X3jmGu+9R27bxUcbikPAgoX9OvJVk+YTiTc/spLGqYzThsahP//Tr1FbgXD/HH4G1zXhkiSJVuQj+XHj5HOq7fhqwKDjkvml1dQ6bZ7v6N0QySZJj5EXwnXa16XSLKJLpFz+Ozw4YG5EZ5J+bkT240yPC7eeiBXCbPHxVvlaPuf8jpdVmI9EpaQwpont7L0l/9cCyp/BT4Ig==
 subtype: python3
 system: true
 tags: []
