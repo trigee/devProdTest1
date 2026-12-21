@@ -1,3 +1,7 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: |
     Accepts a list of URLs to enrich.
@@ -8,6 +12,7 @@ args:
   isArray: true
   name: url_list
   required: true
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "false"
@@ -20,6 +25,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "false"
@@ -29,6 +35,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 - description: |
     A list of integration brands to run enrichment against.
@@ -39,6 +46,7 @@ args:
     To see the available brands for the `url` command, run: `!ProvidesCommand command=url`.
   isArray: true
   name: brands
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "false"
@@ -53,6 +61,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 comment: Script that dynamically calls the EnrichURL managed script to avoid dependency
   conflicts between Base pack and managed content packs.
@@ -64,13 +73,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 8.14.0
     isoverridable: false
-    itemVersion: 1.42.22
+    itemVersion: 1.43.8
     packID: Base
     packName: Base
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 dockerimage: demisto/python3:3.12.13.9059085
@@ -231,8 +241,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('EnrichURLV2', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.42.22'
-  demisto.debug('pack id = Base, pack version = 1.42.22')
+  CONSTANT_PACK_VERSION = '1.43.8'
+  demisto.debug('pack id = Base, pack version = 1.43.8')
 
 
 
@@ -250,7 +260,7 @@ script: |
 
   register_module_line('EnrichURLV2', 'end', __line__())
 scripttarget: 0
-signature: ashoSNPtHzOYLO+vg58gdbgWjcS9yqn3wnTwCKuBAALFx+aSeUq2IxTvd6N5dlhaup7Epw0Hmx0LU7kVu/SOP66NAVS2rog12IjZL4cQ+NjSwDp4KKNj3BLPR9XjdOFcx9jASu2ZLox28rs6B8Ildls026uah/qZH7XB6wdCPBaTq5JenCbARlQfDbenzwEvMIOegXCgGPm9I15zBRi0fNkKH6zUbnXzR3NGs0MbfdM4pb/DvvW3HPBY/UyFovUliMCgzKm/vPyY+7eYdTVvNF7SE3UyAcq+0kojHvXddo7RsRZ+VBaCkEU4W5aQ8VpL1vvSwOXE36meLF9vpUOmkA==
+signature: v2:QOTH0JskKyG3ceG/6yHY9dqdONVso4JQGsKgIlaPWomTlvDL3cQOsCPLle6TGAL1wrVuSYaFbx4CARQf0CVXH1U8yvldHWK/BNDy+ERXI7UjjioLgaAC6Pl2zHP75QnCEczCwXM2MGAgr8XXea4sqsw1ySN5E/m+zGyp3FMKTM+OxhSIN91FkMYWaEtQ+KALxEGpa9NB1VaCLCAeKfyA/HCWLFIW+dxD6PO1Xpt0Qn2gJk/k7gt8YrM4XhNxj+1rC5TJTFOyT/ZMCcrl9CDkeCrlqJURZplYk4vP0dyTH40PHQUC/pmZ0K6hbOnD43HuCJvYfpKzA68uoPlRIsCncQ==
 source: agentix
 subtype: python3
 system: true
