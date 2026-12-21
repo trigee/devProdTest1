@@ -1,6 +1,11 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: A comma-separated list of identical incident keys.
   name: similarIncidentKeys
+  supportedFeatures: []
   supportedModules: []
 - deprecated: true
   description: 'A comma-separated list of similar label keys. Comma separated value.
@@ -9,15 +14,18 @@ args:
     For example: the value "Email/subject:*" will consider  email subject similar,
     if one is substring of the other.'
   name: similarLabelsKeys
+  supportedFeatures: []
   supportedModules: []
 - description: A comma-separated list of similar context keys. Also supports allowing
     X different words between values (see the labels description).
   name: similarContextKeys
+  supportedFeatures: []
   supportedModules: []
 - deprecated: true
   description: A comma-separated list of Similar custom fields keys. Also supports
     allowing X different words between values (see the labels description).
   name: similarCustomFields
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "yes"
@@ -27,14 +35,17 @@ args:
   predefined:
   - "yes"
   - "no"
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "1000"
   description: Maximum number of incidents to query.
   name: maxNumberOfIncidents
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "72"
   description: Query incidents in the last X hours. Supports float value.
   name: hoursBack
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: created
@@ -44,17 +55,21 @@ args:
   - occurred
   - created
   - modified
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "10"
   description: Maximum number of results to display.
   name: maxResults
+  supportedFeatures: []
   supportedModules: []
 - description: A comma-separated list of similar incident fields keys. Also supports
     allowing X different words between values (see the labels description).
   name: similarIncidentFields
+  supportedFeatures: []
   supportedModules: []
 - description: Use this query condition when fetching duplicate incidents.
   name: filterQuery
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: AND
@@ -64,6 +79,7 @@ args:
   predefined:
   - AND
   - OR
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "yes"
@@ -75,6 +91,7 @@ args:
   predefined:
   - "yes"
   - "no"
+  supportedFeatures: []
   supportedModules: []
 comment: "Deprecated. Use DBotFindSimilarIncidents instead.\n\nFinds similar incidents
   by common incident keys, labels, custom fields or context keys.\nIt's highly recommended
@@ -94,13 +111,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 deprecated: true
@@ -136,7 +154,7 @@ script: |-
 
   register_module_line('FindSimilarIncidents', 'end', __line__())
 scripttarget: 0
-signature: Au3YuTXRUyyIOrXD5gjB60T60ldBkAl+nyj13UPbrgzDg6FuW+oxPNPuuYSff0ghXtgnKV3Wlk5phIsPZ6KYbbqBaJEigtb+etasC91HB6UxjEc71x7vPVaQKzdRxXRu5vvC01DnJIS/Ryd/nZ9taSz/eWYH7gUapVR++D6DI+tuAFJIehrYsdqcZIKPmZK5ERnoQvqMQu9VmYUOSTzJYYuhF8nStlxPQaiGzCymEgkbGSBgnYjDOtgPGR6YjTftyNoUMUbyPou4Tw6j6dXINnNw6EZhpzrAjPZ4C6HL14oft+LCOFagb+bt+Voy2XWDef73tSC32ihMZAyq5oTrYw==
+signature: v2:Evm4FPpJJQ0jMEUmONTZzzIS2wWNAW2aubc2lzi36lRuf/J+tOQYS+b2RYs0VCbD9ujKPkktLy4BrTzGYAMyKXQO2Jl/JT78Zgyfc3q12UuqN71mESoF4UDaWCjuKGYuAC50rD87/3duAeq9eOfkOvwmztWSw59Mhxy6gzKcho9wTVvg26wM0sXVjwmsAanJh4AEfPVuZ+E0dXNI1tEkp632NskWDEQkjyv3PjiVXf5A9qldz0UWF4WDb7YpzQWAh9l+Jgq5EZtalrl+c7/XoEGjMzKluSVySClsV5jkbGT5EKMY18ETcG+mkRmtB/TS3P5ExrfquujTI3yPcr+mVQ==
 subtype: python3
 system: true
 tags:
