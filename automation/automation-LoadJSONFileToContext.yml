@@ -1,11 +1,17 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: The Entry ID of the JSON file to load into context.
   name: entryID
   required: true
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: JSON
   description: The context key to put the loaded JSON under, default is JSON.
   name: contextKey
+  supportedFeatures: []
   supportedModules: []
 comment: Loads a JSON file from the war room to context.
 commonfields:
@@ -16,16 +22,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 6.5.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.14.13053055
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -39,8 +46,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('LoadJSONFileToContext', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
 
@@ -75,7 +82,7 @@ script: |
 
   register_module_line('LoadJSONFileToContext', 'end', __line__())
 scripttarget: 0
-signature: 2dQasjuFzlw52QLri84aaIckAi0LRYOZ5fflRurjDHcLHnf/hFd07l/j511/ESp8x4iecymUNb2rVjIYH+5MotejuFyVKAVcx3G5Im8S/29m85zbYfOTjU3WobLvPVXC8JIjk+GPnBk4NYoRSPKbRXwkpsra9Pnyhb9LfyrG4Rx+q7dNJwOWjd3QcUjt/91+LMgyMnuWFZc/QVI4xS9pVZxOS+67C70cryLfEdott5/t3I4qJg/vBH9/QPyHuUL3YkiYCeopwY1IzITNuOOreQBb+YGQ6z59WTateijlhLohcrS+jSH4tJQnQvvMH5UGuf/vd9VZW+sDi1zJF7WOfA==
+signature: v2:ZfpTTlaEegKSy0oASYb9dGNyqcyUa1i+XNO/PDTaKdAzm7BUnmdyFuObqZ2oRdeWrM/Xlk8QX1QjG40coKmHpQT/EYihF9A+CMyMJNV/KKkZ3AMtD8bCeYnNMStZHtSx4J7i0bTGBaZnnHcw2A5Tl0bgBJbNsHaK4zcasjM8gwfCpe9MbqHlm/2n+1m/BLAf0vsu01UzRXEoIUnQENIxa0VpRv6XNM3WitbuINDpfmK3ZPJ7maAg+qkoYl2Uwm45g8bf7hucf9CTc2ispDNdkq4CPUMKi+RsiL6vspcARSvmwil6dUi9Gc/5vpqQ1WRjDNzLybFGBy8iCRA5Q5zXNw==
 subtype: python3
 system: true
 tags:
