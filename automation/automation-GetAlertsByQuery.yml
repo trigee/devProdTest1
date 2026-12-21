@@ -1,23 +1,32 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: Additional text by which to query alerts.
   name: query
+  supportedFeatures: []
   supportedModules: []
 - description: A comma-separated list of alert types by which to filter.
   name: incidentTypes
+  supportedFeatures: []
   supportedModules: []
 - description: 'The start date by which to filter alerts. Date format will be the
     same as in the alerts query page, for example: "3 days ago", ""2019-01-01T00:00:00
     +0200").'
   name: fromDate
+  supportedFeatures: []
   supportedModules: []
 - description: 'The end date by which to filter alerts. Date format will be the same
     as in the alerts query page, for example: "3 days ago", ""2019-01-01T00:00:00
     +0200").'
   name: toDate
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "500"
   description: The maximum number of alerts to fetch.
   name: limit
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "false"
@@ -29,6 +38,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: created
@@ -39,10 +49,12 @@ args:
   predefined:
   - created
   - modified
+  supportedFeatures: []
   supportedModules: []
 - description: A comma-separated list of non-empty value alert field names by which
     to filter alerts.
   name: NonEmptyFields
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: pickle
@@ -51,13 +63,16 @@ args:
   predefined:
   - json
   - pickle
+  supportedFeatures: []
   supportedModules: []
 - description: A comma-separated list of fields in the object to poplulate.
   name: populateFields
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "100"
   description: Alerts query batch size.
   name: pageSize
+  supportedFeatures: []
   supportedModules: []
 comment: "Gets a list of alert objects and the associated alert outputs that\nmatch
   the specified query and filters. The results are returned in a structured data file.\n\nThis
@@ -74,16 +89,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.42.22
+    itemVersion: 1.43.8
     packID: Base
     packName: Base
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 engineinfo: {}
 mainengineinfo: {}
 name: GetAlertsByQuery
@@ -103,8 +119,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('GetAlertsByQuery', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.42.22'
-  demisto.debug('pack id = Base, pack version = 1.42.22')
+  CONSTANT_PACK_VERSION = '1.43.8'
+  demisto.debug('pack id = Base, pack version = 1.43.8')
   import pickle
   import uuid
 
@@ -387,7 +403,7 @@ script: |
 
   register_module_line('GetAlertsByQuery', 'end', __line__())
 scripttarget: 0
-signature: hFyq+GhykU88FhpPsQqOOe2Q6ZXNJylP0VV56+zUpDUFAr0c593adxheC+TGiDLnPNDjTROqH6bq5odj3BMEtWtSOoCEL4H7PFG5lDf3uYddfVgT4rdV0mXxYi9h1OjZBq3Hexgi/ReLVPkT6krZcRFrbNJN7DVrIHkaBeBXoPX9N7giIHUnjTBQULffvngblfRhHPPYY8VjDC/wNTCfN1iZWm2MbjAQUJDWdMk+MKXS1x9hDUZtOqgIKI7E8SBJcHbAf0fZM8mO244fDvUZfxZACQHukyKmBVUGpF1I/iSVvi4BUCFeDfTE/9hNodTJGdyw4AedkBWtVpVYydZWcg==
+signature: v2:rptP/bBCht9uIPTKIGyaNqvT2lBO+en/UMLNX0fE1+zwbIQ0LrwIfp8ZjiZyYlobQHY70FW3bj0LmEZjPHZUU2g0nA2Z8nvJoZGIyGz3qWMPIc8QZVN/G4nZ8nkJ+DaMK5mrk9LnyiV1WiE65YoWnGx/TagN4zEtrMeqlfpxX5xeGf+k6w99MixaIyfltSMcv6TNHIhaV4Vrva9PhC/DtTbHOQ1zDcmxOBlXuKjzUZbzEKpA3Ne9n59liUjqX7Qf1iU73BjKkPJS1ihrXFEe7oboDyQ/mIsHB7U6jezXj+S8+rRufVjYu2Go8I7459Sq+VBD0kYpvF7+WvNxzFgzsg==
 subtype: python3
 system: true
 tags:
