@@ -1,12 +1,18 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: Enter the EntryID of the file
   name: entryId
   required: true
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: /var/lib/demisto/
   description: Demisto lib location, default is "/var/lib/demisto/"
   name: demistoLibLocation
+  supportedFeatures: []
   supportedModules: []
 comment: Deprecated. Use PCAPMinerV2 instead. PCAPMiner is a tool to parse PCAP files
   and will return things like extracted files that are found, HTTP flows, and a variety
@@ -21,13 +27,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 deprecated: true
@@ -97,7 +104,7 @@ script: |
 
   demisto.results({'Type': entryTypes['note'], 'Contents': pyResults, 'EntryContext': {'pcap_results': pyResults}, 'ContentsFormat': formats['json'], 'HumanReadable': displayData})
 scripttarget: 0
-signature: dL6p/tHWiLIMBkoxN1NDjwIxtkiR+Di4u2XaQPb5NecGDxHClomBoGcJ8Y5SIzKvsI8HcSPpqZLRyA1ZJwCEJFTTIi1lioMFDsC2xnGT/9jbHqiM/niVwXT4/Ie0/xxtydx3ptvYzk4AvWT+4kmO+pEqp38qlBWhh7NotrITdWlg2FbJhWmfduxiM1/0ZgeCH+ZuO0wNMCUPWjQ/KG2JtIwzNcTnp9djFjFE9EXgrSGQDhUQayU7m3Xc2STuQSp/mfJ0qaWxkipQ5EMokHGVMP7Yc1ZY8B0EjyOZUUiwYV9ePPR1BemngnIpTj2AJn2YwaYKAk72v6KLCHvJgBwLrQ==
+signature: v2:VNXQgLN3O1+iCxCCIDlA+9e7CzCmg3ThCbf/aRNIO4e5b6v1ForysbccQznZiL22SdLAXeOxr4/CgMwr3SkDi1AbC/HGp3aRqNc4wziPZWR8GvwZBJ51TD8P6F1bUO4dq0YPXP49u7EwDs/zQAHPAwKMTRHLyN/YgsBemVtYvWFupFlzFj0/Hwd6Ertv/Yxi47I22BpZ0R3fzVmJBKJDZLEI6OqCtvMjx+fmCm7RHzwY88RBFjnvPMVXhMSzO5KNsrEGcqrKkJ3wF05cNO2pTf+N1Asd3ecyhMGVAFmZ+HaF5Jr0IMd6l0wro0bj84XUpbBKNtEDre3yZN86bm9usg==
 subtype: python2
 system: true
 tags:
