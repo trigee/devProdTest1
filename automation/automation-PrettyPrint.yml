@@ -1,8 +1,13 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: The value to pretty-print.
   name: value
   required: true
+  supportedFeatures: []
   supportedModules: []
 comment: |-
   Pretty-print data using Python's pprint library.  This is useful for seeing the structure of incident and context data.  Here's how to use it:
@@ -16,16 +21,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -39,8 +45,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('PrettyPrint', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
   from pprint import pformat
 
 
@@ -56,7 +62,7 @@ script: |
 
   register_module_line('PrettyPrint', 'end', __line__())
 scripttarget: 0
-signature: yILlyDR9X/UPtY3LX6UGN78Hp1py4BEqNMuDaJKE5CkHPm3cCmOMnuHM91vQ5sPB8YfZZsuob40DzckiMGRVF7o7V47xnnsdy/6XADBQjVLGggNBKpoFP9rtGztAejxv1fqLsMPi2sa40bl4INuUUG2/gp9IY58/hdFvTgBP+s1M4I8Qzx4zoczLdWhzeYkvEVN15iHVbkS9kQuM7WO8SEBQTEuKSAyJv//LxyZE3xjmaibKKO9bTgns/8Fl7r6Cbvl6Scuek8g9j9JtjuGZCidzv82C1UXm5V2/qEsWkR1zdHaXzvRR/dkiNVWgfmTKcbg3eW3YlHUCbKmET+3oMw==
+signature: v2:NNAu+0VHnvlCzCyrpMMvbRTNAfYH/oMTQKuFgRtIjitCCvIlngnPX8iSYB6NfmSpxxO/GwumphKNCUXDYlD7q+Jj/ysPigcRnwMj5gLxfMtEZZg+aGFkLY3MfTUO5tSphIyANmzdVBIBpCIk7TL4997clxqxwQJnf4YtiUC3DWk4s5WPItrrJIxxvUoj8LV6pQcHgG/7JBDVRnk1qzKOJPAMmOHnICYFsRwR5i2acSuIVkZIdYnAL43dcb9COgYBvkhfyJvzuFcMhicq44Fq+lUFTh7kgO49exye39vfsuM/hCGQQkmp6Kvnzr03aeNkINV3hw4p4SNASxp7XAX7ew==
 subtype: python3
 system: true
 tags: []
