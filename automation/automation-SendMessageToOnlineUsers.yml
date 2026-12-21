@@ -1,3 +1,7 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - auto: PREDEFINED
   defaultValue: Email
@@ -8,11 +12,13 @@ args:
   - Mattermost
   - Email
   - All
+  supportedFeatures: []
   supportedModules: []
 - default: true
   description: Message to send
   name: message
   required: true
+  supportedFeatures: []
   supportedModules: []
 comment: Send message to Demisto online users over Email, Slack, Mattermost or all.
 commonfields:
@@ -23,13 +29,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 enabled: true
@@ -41,7 +48,7 @@ restrictioncenter: {}
 runas: DBotWeakRole
 runonce: false
 script: |
-  // pack version: 1.22.52
+  // pack version: 1.22.83
   var commandAvailable = function(command) {
       var ret = false;
       var allModules = getModulesForCommand(command);
@@ -114,7 +121,7 @@ script: |
 
   return entries;
 scripttarget: 0
-signature: D0gS18joBgI09iBwe46T4jXtTXkhNZ2yIMJskKsPs2GFG7HrLuVkKvJh0v04nt6veOreP5OL5O54cVdatvhb4RHEs4v8/JhjlD/Mogn6YBDkp+qIzueVudXxIsMih8Htbmq/nmYm7WWRhpjgOscgTkJo+nihcEbLBxysCrhOBf56gCoih/csCTKFqxVC5dR8RqP97yOMQqEyrC+pehsLAYIJFTzc2KuJB5NKNCQJ5MK9AXbmVVvPorc9F1H5412hds4JDyyP/dXY+O7Vw1A+Sg3z5lxplr4acdiYtHhmmbsx5ECTsgeztadDfT7VGcXebj2rf3i1K0pc5l7OX/Ifdg==
+signature: v2:4NXbLzoi6dFL2IdaJabJyd5iZEi4JOiPqjelxjD5eG33sczfHwu8JiUcV5Q7eHLIm2otiQWQ7EMpr0ntSA8NbUjhJL7uoksSvR4lEHCHZo2fakzutBPxmMazx3+hlPHRDO119Uaz8TZTm8gVIegR52juczk2Hzd0aj0+ce3cJT9M5xnjKklRwi9zvNQUaw6B2Blqu2KiFZ3fZVqZm2BgO/ZLIk2zMoMVL1wUbjPHIKO06R4XE6BTmw80tmLmrKCHEYjRQUsF/u9gwekARZud8lgcznYGIOAc3Qj4qubGa473PxP1/GcQG5Rjfl3X9bz0iUFNsxZqTf15Dc5DuKlStw==
 system: true
 tags: []
 type: javascript
