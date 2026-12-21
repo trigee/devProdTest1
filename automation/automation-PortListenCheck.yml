@@ -1,11 +1,17 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: Hostname to check.
   name: host
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: Port to check.
   name: port
   required: true
+  supportedFeatures: []
   supportedModules: []
 comment: Checks whether a port was open on given host.
 commonfields:
@@ -16,16 +22,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -43,8 +50,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('PortListenCheck', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
   import socket
 
 
@@ -96,7 +103,7 @@ script: |
 
   register_module_line('PortListenCheck', 'end', __line__())
 scripttarget: 0
-signature: EgTZNg7kCjWuvi7ZsPnrzsL4VjxO5GcIVPSXOu+oR+G2s46a0cyINQKgQOuAgc+mcmInyKVsneMND6yFlg/KdGiC+bTtJdXPRBnubVCVyV5kgPibeWlv7bzA0RgqSI5vifnXFkT2D/TW4AMLEPQ79VlnULSIi0spUSF08xHCn+ePT2b5qcWuXoexnfb2/e59v1hX/gRH30y5kv5duSPlLMzJgDf/jQvwE5nDQDtqYsRwoGJ4q8F6RlSMuy0TC8EXYRYkQ67khkZ4ZrO72D4n2xpYno2v/RHcR8fXnnhM6sOO9LtLFg3wQ7xVTYIuTcXWrODlgtcWQepDMvTyMH8j0g==
+signature: v2:bWFKT44RALwnRzXnX+zpxvbWa58BdMPlyPWPqEu9df68OLImtYv/iuA4c2Fi5YlnvVVX8m4BqetFYaxQXqN5d/Jap6Q+CKk7I+XntXq8t+pdSVvYG2vT2f4Su3Hecsi4caFjUeozrungow3oknzk/tWcDETauNgTQr87KUe3s6A7TGrh69AqxjzkrmGOAJYQmkL1ihzvS8ibJDYqIr1Vi53ctOGF80x6aMhHzAii2kcpdsMZ6QPpUdGEwfuVH5/kn67Ia5AKwsmze5/99mBcbcEQ2yluJonPFxUoxJOGJf5TDPhslD52cvFRRTFnvjhl95FbX5L+I4T8JmB4mZWOUA==
 subtype: python3
 system: true
 tags: []
