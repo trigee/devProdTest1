@@ -1,6 +1,11 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: The context to change (i.e., ${Context.Key}).
   name: input
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "True"
@@ -9,10 +14,12 @@ args:
   predefined:
   - "True"
   - "False"
+  supportedFeatures: []
   supportedModules: []
 - description: 'A list of key-values to replace key for value in the following format:
     {"old_key1":"new_key1", "old_key2":"new_key2"}.'
   name: replace_dict
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "False"
@@ -21,11 +28,13 @@ args:
   predefined:
   - "True"
   - "False"
+  supportedFeatures: []
   supportedModules: []
 - description: The context path in which to output the results. Should be in the format
     of Context.Key.
   name: output_key
   required: true
+  supportedFeatures: []
   supportedModules: []
 comment: 'Enables changing context in two ways. The first is to capitalize the first
   letter of each key in following level of the context key entered. The second is
@@ -38,16 +47,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -61,8 +71,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('ChangeContext', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
   import json
 
 
@@ -108,7 +118,7 @@ script: |
 
   register_module_line('ChangeContext', 'end', __line__())
 scripttarget: 0
-signature: GXtawW0YYRf8pX1H/+l+2omxqaYJX4y8OneFL4DvooBIX5YPjROv4/9oBj4CP0jGvF4tudYol2+36UDB4OTfg1Wh6iF7P8b0YZ8menPbsHqikARgSuFDZncJ5LIM/RLCRtJtdRRd4FIUGwht5MJIq0C3+u/Z308atDiiaOugq2oTR42ANXdXiKcaNmJschKV82cpKqwfBlRxOoD4hoVi2ctXWXOaMh7BHtsqPv/tUoxEZxvH+Gw1h9lSMyygWwDZAaTjBIMNbD7qyVSkBlu6hV8ESANhrU3jXfhluu8aXmdsU2qOLQRCiW2JPXUBgRpBfUEHWdO7V2tSm61OptTiIw==
+signature: v2:rhqYl3bt/+ICUf/iTL4pjbaaTt7Sr9DL6MmB6VUR95PoxYFbGKDk0SEVpuod17z/JKDLJUFEcc8395B755gCwEs+HrXRAAW40W7pF7AhipPeBKiyJ10fJSji1YQ+Qn4mWdVc/WIFRmzPR2nFxDvKTTI/Kc5mM1BmbSSGN30cAfnhSpyB/pXM9VywNh8M3O6wBLMblWV5VUbopa3tPv3HlZoL3j8BC/Fzib6cwYGg70ShvcGet+PfrQx3XsuLLBLedrPR2yB0TC0xBNfmruJfka9f1/Vpj3w9dRO58B3OKY68d8xR02bhSLojbHCKU4MX2ASAZirJLU8ZzSNnJg3QJA==
 subtype: python3
 system: true
 tags:
