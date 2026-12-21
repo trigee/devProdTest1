@@ -1,13 +1,19 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: A comma-separated list of domains.
   isArray: true
   name: domains
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: A comma-separated list of URLs.
   isArray: true
   name: urls
   required: true
+  supportedFeatures: []
   supportedModules: []
 comment: Checks if the supplied URLs are in the specified domains.
 commonfields:
@@ -18,16 +24,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 engineinfo: {}
 mainengineinfo: {}
 name: IsUrlPartOfDomain
@@ -50,8 +57,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('IsUrlPartOfDomain', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
 
@@ -94,7 +101,7 @@ script: |
 
   register_module_line('IsUrlPartOfDomain', 'end', __line__())
 scripttarget: 0
-signature: mLX+ntOc9Ha0Hxo5nrxyQEsznhtSXI57Ehve5rkz3lT8nY5A6rtCqU0tMVr/Lrg2rewyXVSBVwS0xSK6j1Hosk1Q470qBiifmCX/cic3EHIRYBv2f4n3QwdrMKcHOFXI9p9sbR8pmEBP1FmyEVvf6grN3nmyfYTdzgavgBTRNS2iHfuR/SwF9QZ3g7WGjfwhfbgCApSLblQQZn3DnRm566YNDWXqHYuRhiGoWOCTFbQo7/9qlxjJYm8xrAqYY8bue1zTWPwBPqcyRmO+WLDat6dk2PehW04rNR9xv+V7p1ftFJmS6NEegXAQG2+Pt5CHN8Fh9qXz+Gumc7nlAQ7y4Q==
+signature: v2:tSh/fTs2MXuWK/lu8eFQPYGKxfZ3aCoSHAs4kVnFK/Et2NcRDRmk7kIONGd3g5+Gfn9YulfX6E8Gj44tWteg15mNieGMJj/29YymS3s9aiw2nLCMVR1IecyOE0lMmuAxtH9BTzRBepxy/oDFNJBCo4QbcKq4+NlVCnJdgPbBDM/ivALM6buCum65HCvvzrbGYIZEO6fXBEojyEzlDsBDo7dKZ+yoPdFe1R9b6fQDKhptWcNftGKK5UkKKYMY8StZM1hexjcrSB/Sku7PMEfUxWx9H8bMunJNnMyZnxFgbydfyTIJcegCrjbr9stEXed+U0oli/Q1Dwr1rUmOGX1CSg==
 subtype: python3
 system: true
 tags: []
