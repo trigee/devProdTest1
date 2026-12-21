@@ -1,21 +1,29 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - defaultValue: name,details
   description: 'Text fields to compare. Can be label name, alert fields or custom
     fields. Comma separated value. '
   name: textFields
   required: true
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "0.95"
   description: TFIDF score threshold (to consider alert as similar).
   name: threshold
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "1000"
   description: Maximum number of alerts to check.
   name: maximumNumberOfIncidents
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "72"
   description: Check alerts in this time frame.
   name: timeFrameHours
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "no"
@@ -24,6 +32,7 @@ args:
   predefined:
   - "yes"
   - "no"
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: occurred
@@ -33,14 +42,17 @@ args:
   - occurred
   - created
   - modified
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "10"
   description: Maximum number of similar candidates.
   name: maxResults
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "50"
   description: Minimum required text length to compare.
   name: minTextLength
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "false"
@@ -49,6 +61,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 comment: "Deprecated. Use DBotFindSimilarAlerts instead.\nFind similar alerts by text
   comparison - the algorithm based on TF-IDF method.\nTo read more about this method:
@@ -65,17 +78,18 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.42.22
+    itemVersion: 1.43.8
     packID: Base
     packName: Base
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 deprecated: true
-dockerimage: demisto/sklearn:1.0.0.10866354
+dockerimage: demisto/sklearn:1.0.0.12545527
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -99,8 +113,8 @@ runas: DBotWeakRole
 runonce: true
 script: |
   register_module_line('FindSimilarAlertsByText', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.42.22'
-  demisto.debug('pack id = Base, pack version = 1.42.22')
+  CONSTANT_PACK_VERSION = '1.43.8'
+  demisto.debug('pack id = Base, pack version = 1.43.8')
   import dateutil.parser
   from sklearn.feature_extraction.text import TfidfVectorizer
   from sklearn.metrics.pairwise import linear_kernel
@@ -283,7 +297,7 @@ script: |
 
   register_module_line('FindSimilarAlertsByText', 'end', __line__())
 scripttarget: 0
-signature: RQW3a6dtOODpoM0mAc1/S6gOfLIkKmRaqUJSqXAGCDcy7KaoUkWdQKRnpXVpdOBP17pui7EE3c8vdi7aV344YswKOWEIuPuy8yuwOEjzc//WREZAbp8fyT/BCxHjeKjfZYJquT6rZX59EwoXW6AOPKEUhTVBrC5lWZuKzMXb0bvHkayJ45e1Opha5i0RA8CzJZnklhmULqu0YR43blWZ338vT9PpMPCGx8pBq2frDzv+itkswNMggeNJSTxH8qVn/W83TMMiScnikOIZ+JCo3f+pXvbOY/pgtT1MBVatE+rvjdvwOjiGap9UB3ID9pyeAwaAlgVZtRdGj45C1w7LmA==
+signature: v2:TdTdiYo8SjUoDZ16+VOT3gad5LbRcTkZzOciX4SLz7Avg8/87XQfC1WCWP8oGVJ8DPeGzA/cmYZW12wLxQgbzx6SAtj+LPdwmcxDYi4cR5073FDgaz5mXHITxWSXTgTYB2gcQ5AVq9hZi01Ax7Hi612nrFRKgbnDVut8jCRLsKXghbWKHGn/6uAv+SNnIW2NkHCRgBhZSnt/uYtsA6jGNoxlnRVmxfel4EMw+xtc8cxR8YkUTCxNd/c4+XEG0/v7ygL9K8jE4W12fmb8k333jY+nvBUVeHfTQtLsHU/47U3xufzyX3FBtS+HMUWqKlfdyhq59poNrPivUQAcxIiGzw==
 subtype: python3
 system: true
 tags:
