@@ -1,12 +1,18 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: Context path to list of items with similar properties or key-value
     pairs.
   name: context_path
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: Grid ID to modify.
   name: grid_id
   required: true
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "true"
@@ -15,11 +21,13 @@ args:
   predefined:
   - "false"
   - "true"
+  supportedFeatures: []
   supportedModules: []
 - description: 'Comma-separated list of grid columns, for example: (col1,col2,..,coln).'
   isArray: true
   name: columns
   required: true
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: '*'
   description: 'Keys to retrieve from items. Keys will not be columns correlated.
@@ -29,10 +37,12 @@ args:
     be in the context data, such as "PLACE_HOLDER".'
   isArray: true
   name: keys
+  supportedFeatures: []
   supportedModules: []
 - description: Columns names by which to sort the rows.
   isArray: true
   name: sort_by
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "false"
@@ -41,6 +51,7 @@ args:
   predefined:
   - "false"
   - "true"
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: '*'
   description: Keys to retrieve from nested dictionaries. Can be used only when the
@@ -48,6 +59,7 @@ args:
     Default is all keys.
   isArray: true
   name: keys_from_nested
+  supportedFeatures: []
   supportedModules: []
 comment: Creates a Grid table from items or key-value pairs.
 commonfields:
@@ -58,16 +70,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/pandas:1.0.0.10120494
+dockerimage: demisto/pandas:1.0.0.14788468
 engineinfo: {}
 mainengineinfo: {}
 name: SetGridField
@@ -79,7 +92,7 @@ restrictioncenter: {}
 runas: DBotWeakRole
 runonce: false
 script: "register_module_line('SetGridField', 'start', __line__())\nCONSTANT_PACK_VERSION
-  = '1.22.52'\ndemisto.debug('pack id = CommonScripts, pack version = 1.22.52')\n#
+  = '1.22.83'\ndemisto.debug('pack id = CommonScripts, pack version = 1.22.83')\n#
   STD Libraries\nfrom typing import Any\n\n\n\n# 3-rd party libraries\nimport pandas
   as pd\nimport phrases_case\n\n\n# Local packages\n\n\n\ndef get_error_message(grid_id:
   str) -> str:\n    \"\"\"Gets error message.\n\n    Args:\n        grid_id: The grid
@@ -273,7 +286,7 @@ script: "register_module_line('SetGridField', 'start', __line__())\nCONSTANT_PAC
   \"__builtin__\", \"builtins\"):\n    main()\n\nregister_module_line('SetGridField',
   'end', __line__())\n"
 scripttarget: 0
-signature: NrFvuvqrozuug5ugKky2nWfLT74qSbgMpbw90WMN7CgkWD3yAYSBi4g0v1U4J0VfT+FspbvZNFINldenbH+O/jU1htUUKyqzioJkS/Sa+eiZ8LnhM0vVc1IUXhzMtOjqVNnkNc5rR4k5auurnjg6usf4ZAWina40YPSSLuEn0eRFQ/GRmCWUN94cmlNyw+37cptePuqr1e12Tf3WyaOGyEWQSqoPMcFmJpTOAPrhMJ69I9k+RfaiHgxZPZS/XoLd7I70tani7Q6zQgSuQbrYc3bAPW85MBVZ9rPYVKdFj52C/17c38rJR2zqwIs+E70yNHZaRSxpXRG/Ym8z96RnqA==
+signature: v2:OG1mJ/ozqki6IMKc+d7Wj2y7Ur+i9F1lb3LE8fwQDMtubXr0X+BKCwFjhedEwDyuXPtuOlnMc0LDoLSswcPJShYtIC3TVPnyUuma+uU0nwW6GQ9L/KvluvMAr3akxFBzIcfw74JzYdMX9S52kl2iYWXorCgF5PanjYP129osrHFhvOuYDmBd3hPg2yH7lW1nIbs2DIMDjbvcaeiPT8gYxGqT2BSCeEZA6DLI0SLMwxL7b1+/hewVlGNCTuwLTLN22M2OEDr48QRPoRcwgj86+IgryXTnalVuhp4HDopJQcOqqTpC7gW+52+yYSNYy1z6whr4ai/6ltKBA5m9U8AyTg==
 subtype: python3
 system: true
 tags: []
