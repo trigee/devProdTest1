@@ -1,36 +1,46 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: Incident ID to get the prediction of. If empty, predicts the the current
     incident ID.
   name: incidentId
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   description: 'Comma-separated list of incident text fields to take into account
     when computing similarity. For example: commandline, URL. Note: In order to calculate
     similarity, fields must consist of a minimum of 2 letters.'
   name: similarTextField
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   description: 'Comma-separated list of incident categorical fields to take into account
     whe computing similarity. For example: IP, URL. Note: In order to calculate similarity,
     fields must consist of a minimum of 2 letters.'
   name: similarCategoricalField
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   description: 'Comma-separated list of incident JSON fields to take into account
     whe computing similarity. For example: CustomFields. Note: In order to calculate
     similarity, fields must consist of a minimum of 2 letters.'
   name: similarJsonField
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   description: Comma-separated list of additional incident fields to display, but
     which will not be taken into account when computing similarity.
   name: fieldsToDisplay
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   description: Comma-separated list of incident fields that have to be equal to the
     current incident fields. This helps reduce the query size. These fields are not
     part of the similarity calculation.
   name: fieldExactMatch
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "False"
@@ -41,24 +51,29 @@ args:
   predefined:
   - "True"
   - "False"
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: 1 months ago
   description: The start date by which to filter incidents. Date format will be the
     same as in the incidents query page, for example, "3 days ago", ""2019-01-01T00:00:00
     +0200").
   name: fromDate
+  supportedFeatures: []
   supportedModules: []
 - description: The end date by which to filter incidents. Date format will be the
     same as in the incidents query page, for example, "3 days ago", ""2019-01-01T00:00:00
     +0200").
   name: toDate
+  supportedFeatures: []
   supportedModules: []
 - description: Argument for the query. This helps reduce the query size.
   name: query
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "1500"
   description: The maximum number of incidents to query.
   name: limit
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "False"
@@ -67,6 +82,7 @@ args:
   predefined:
   - "True"
   - "False"
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "False"
@@ -75,14 +91,17 @@ args:
   predefined:
   - "True"
   - "False"
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "0.2"
   description: Retain incidents with similarity score that's higher than the MinimunIncidentSimilarity.
   name: minimunIncidentSimilarity
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "100"
   description: The maximum number of incidents to display.
   name: maxIncidentsToDisplay
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "False"
@@ -91,6 +110,7 @@ args:
   predefined:
   - "True"
   - "False"
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "False"
@@ -100,19 +120,23 @@ args:
   predefined:
   - "True"
   - "False"
+  supportedFeatures: []
   supportedModules: []
 - description: The minimum number of indicators required related to the incident before
     running the model. Relevant if includeIndicatorsSimilarity is "True".
   name: minNumberOfIndicators
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   description: Comma-separated list of indicator types to take into account. If empty,
     uses all indicators types. Relevant if includeIndicatorsSimilarity is "True".
   name: indicatorsTypes
+  supportedFeatures: []
   supportedModules: []
 - description: Help to filter out indicators that appear in many incidents. Relevant
     if includeIndicatorsSimilarity is "True".
   name: maxIncidentsInIndicatorsForWhiteList
+  supportedFeatures: []
   supportedModules: []
 comment: |-
   Finds past similar incidents based on incident fields' similarity. Includes an option to also display indicators similarity.
@@ -125,17 +149,18 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.42.22
+    itemVersion: 1.43.8
     packID: Base
     packName: Base
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 deprecated: true
-dockerimage: demisto/sklearn:1.0.0.10866354
+dockerimage: demisto/sklearn:1.0.0.12545527
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -171,7 +196,7 @@ script: |-
 
   register_module_line('DBotFindSimilarIncidents', 'end', __line__())
 scripttarget: 0
-signature: Ju5bS7OTh7ykQVjEXY45GJsz8k1+jufEOoiZXZeYwbKuF3HE5q+tGBjh6CIi3n7SQ/FNzUPMGyQK1fn5uQrIhkwrzlz37U1Pxc8V/RCNmnxspw/7KliH5paOmCOVLWUK4XLqIDPJ8xH1Xopq/U7SbNr1Tzu2wcl2d8mzUEX4Uh5ByvHN7w9GMjWCON8h2gJJv+f6aOzRMwgfWh1EfuhA0mEbZOxwsbINX07t5pC6nM4+8D9atkHCIAnrU/ERnksBpfiPYIMV6NvND6m3y6eaLRv4RrhZjhrerlqRAM0UIPnMVLc+apE8DGdjGkYt8swkTtfp26Lzsuu+lpOaMgf0RQ==
+signature: v2:WvSw5D1YQu8n13zfJw5Zjf4VasrUE9kadFNzY7mGLqSs4ogxawSCFzuzqirh4steQ+BD6ue/GUYFctdUu1acGSmk0Nc86o9KuO3thXLj1KuMP3Fg9nIVrNVzIiA849/Kp/bR4DwpefSTp8wSTYVisYJyZoTk5rqeeP/vViPmMDSB9IM5idkCFZLAfRtu30cNcfM/CaQnfV/Cm8EtUGUdRjEAEEP/zDyBMe6NmTv+z+xLJ9ehMM1xpp6hWm/w37K1y7a9MndHULeTiK3GotWRb+rGLSIGRxPv32Omu9duoiAJABiq1knz+cnmg5yryAr+O3qceziUmY3bY7Yq2JTA5A==
 subtype: python3
 system: true
 tags: []
