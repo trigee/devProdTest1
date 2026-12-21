@@ -1,21 +1,29 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - defaultValue: name,details
   description: 'Text fields to compare. Can be label name, incident fields or custom
     fields. Comma separated value. '
   name: textFields
   required: true
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "0.95"
   description: TFIDF score threshold (to consider incident as similar).
   name: threshold
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "1000"
   description: Maximum number of incidents to check.
   name: maximumNumberOfIncidents
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "72"
   description: Check incidents in this time frame.
   name: timeFrameHours
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "no"
@@ -24,6 +32,7 @@ args:
   predefined:
   - "yes"
   - "no"
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: occurred
@@ -33,14 +42,17 @@ args:
   - occurred
   - created
   - modified
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "10"
   description: Maximum number of similar candidates.
   name: maxResults
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "50"
   description: Minimum required text length to compare.
   name: minTextLength
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "false"
@@ -49,6 +61,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 comment: "Deprecated. Use DBotFindSimilarIncidents instead.\nFind similar incidents
   by text comparison - the algorithm based on TF-IDF method.\nTo read more about this
@@ -66,17 +79,18 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.42.22
+    itemVersion: 1.43.8
     packID: Base
     packName: Base
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 deprecated: true
-dockerimage: demisto/sklearn:1.0.0.10866354
+dockerimage: demisto/sklearn:1.0.0.12545527
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -105,7 +119,7 @@ script: |-
 
   register_module_line('FindSimilarIncidentsByText', 'end', __line__())
 scripttarget: 0
-signature: yxT1GuICcOO6u34mwWnGKs6L/pJNG8iIXtjwR+zF/lriPZMsIsj1D2+ilyMkrDH5XdvIn5rLsWv3Q3JRnxcgcqRA6gqaKpNddTPpugx0gO3/oTMDyvj2k25qIfadu1jcJbs0f6KnoRYPROhUYaGTeHw+052W4p6qPuKocXyHBXRI6GhOiXcxiPyoxXm+APJBeeBrHWQ0zL3MQysevXsw2hT2hdmy9g868FG+xqyEtmMdFn9wRdESF3Dh499ZI7PmQMObOAa7WnMEpCCgTeqeW7n0v9OwAF3oUxyJtRq9/fg38AY86hwf3YXV5DwtUWLatFrPL4mru0jbPHnm2mWyPQ==
+signature: v2:zyWF0849E8fNXy5kKivLe6ydFbw2iWALS7yJJFS8G5MGEdDlAqphS4zVt12GrYGNwroPXFdwcD/1HbPbsZ/2ANTNopyfwRg/3U7eXrFXDnM72l0V8uVuBKkKao4PFP6W04jd68g19t7p5xDJLqZ2GCy39eDo1ocmni79//qggbNC53F0A7jDfRkx57qlgmDJ9K632HysAp2x84r0VlEgdKE8pzn2X2CiubQsJOCehq1IXWwaxUtk/JN+mzca7WjAgJiyyOwEmrwhorBwD29kRS/FRTP6U2KIQVVq0J0IUfVobBtwWhDnbcqbCRPdCd1kBpaadNjr20HPxzh6H0vrlw==
 subtype: python3
 system: true
 tags:
