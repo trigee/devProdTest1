@@ -1,8 +1,13 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: A JSON object mapping RemoteAccess instances to filepaths.
   name: systems2files
   required: true
+  supportedFeatures: []
   supportedModules: []
 comment: Take a list of devices and pull a specific file (given by path) from each
   using SCP.
@@ -14,19 +19,20 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 dependson:
   must:
   - copy-from
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 engineinfo: {}
 mainengineinfo: {}
 name: SCPPullFiles
@@ -39,8 +45,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('SCPPullFiles', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
 
@@ -73,7 +79,7 @@ script: |
 
   register_module_line('SCPPullFiles', 'end', __line__())
 scripttarget: 0
-signature: b+uMj4gf8b/Ow2Xgphu1F2ULk1KLtjDuULAAQVXTEmuAzDrqaDQkudDjC9/i/gclcwJzfgxJUiva/xeMziuTTIU2Ppg0WwhvQaabpvhWurPjQW6ucVoG+Ub0d3oIws+rckM+cQYDD+ZBIVc6X/GBwWyMbbNRS14bBQLL/jWygKm0rWfqEkQusf49b7+6CCgRajTy+YAt0cLA8YZ97kPNMv7aR2yJgrdXL0tz6KwVl3znEn6+fSIFEPStdf3LWrWaMved17bAoRRttdBw0yAsyhDelYbewOBRyQpGSasgsqMtzsTkKz9XZBVzQuHcJEOSbY7tOo0L5l1qr3aopFXTPA==
+signature: v2:XQn534gCdvWSVnD/+mIdSXm7IehtrFikUlHE4u2et/W3UgoiobafPYupu52KA3OVUmeXse1H5FlMnEePFxhO+7CwU3rm/woiBAqAvfi+gdQCZ+aMdGGk3wEJuUqzK3mYNDB7NhltYBWCxfa/hjCQfB6mqDTcLZ/ZbhPCjyZ9pF1AVLPybDHjG8WtDt6Tr8w3GDDUw4HaRz1CrJsrwTwMKkfE5pmap+k8D+5LN7lYHJM4IuCnnqwNbYBbetdrQQWg/JI73juVI7htP0hValM9FpQ9pSFUrtgH+K9aWJwnJy5+9byu/oBbj6xTAwIi6wvh3NsaaBPZ2OzIfbr1urAS9g==
 subtype: python3
 system: true
 tags:
