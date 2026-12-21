@@ -1,8 +1,13 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: The URLs or emails to process.
   isArray: true
   name: input
+  supportedFeatures: []
   supportedModules: []
 comment: Extracts FQDNs from URLs and emails.
 commonfields:
@@ -13,16 +18,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/py3-tools:1.0.0.11597437
+dockerimage: demisto/py3-tools:1.0.0.14648826
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -36,8 +42,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('ExtractFQDNFromUrlAndEmail', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
   import re
   from urllib.parse import parse_qs, unquote, urlparse
 
@@ -158,7 +164,7 @@ script: |
 
   register_module_line('ExtractFQDNFromUrlAndEmail', 'end', __line__())
 scripttarget: 0
-signature: yXWTem/y+Aag/J4qjqpDd+Wxg+aMoVwvy2P1G+SpXbT/yaHF20S0vfkYBv1sNuTqb3/Qqd4E3P2r52k5PJnQp6I/jm8FuRhsnlhG52lkS+U2jBpZTnt8syOF1QLywZavxljDA9bklKRUzi9VGUXpYIlhy/7e6bhnW8nyv8qIxHed96NYimjJpzlz8tUMQZzGFlrsIxOahXtJ17WpWLFOApBWYlXM/eq03+cIwTFqyciVyit8zjyrlI6Mu4zrucSUjOutX57N7Nz4KMJlJ1BrLLTFb/8fkFYxJPV/9HxbdT3ym5RBHl4ioghJAXRgrfv6C47c1tiJGKEoG1zEr2NEAQ==
+signature: v2:Vx0QISZhM2jy+gUGTFpCSABcdctsLzrIsAjp9Ylm+6gIVJEyNADypVGx5DchPL+Tif0EK2Vr9P4eEZHHinG+mW2mC7MWmWq3l2r5+TE984rX716GbrS9a/MRv80EH4vD69wMbDzUu/gbr1GGXLGiJUfvV4IpNCSU9tAlJd2bfaWI6hzTFX5Zmu0QTqmBrkjlAzC2XAdh0WJ6rDcjpPJZxWwREG/qS2DGgqrv4QTQOP8yy3LAo5LiaTUIQE4g9hrH0xK2KWukx2qkA25+x6Oks9h85YqSUa9Sfp3lfb/4hsRCq6lckfJ066KB7e3KugyYfYbSpgx2b7EUjLE0CAsidQ==
 subtype: python3
 system: true
 tags:
