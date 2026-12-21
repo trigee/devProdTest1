@@ -1,13 +1,19 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: The SSDeep hash to check for similarity against.
   name: ssdeep_hash
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: A list of SSDeep hashes to check for similarity to the ssdeep_hash
     input.
   isArray: true
   name: ssdeep_hashes_to_compare
   required: true
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: SSDeepSimilarity
   description: |-
@@ -15,6 +21,7 @@ args:
     In case used, the default outputs will not contain the results.
     In order to get results, replace the SSDeepSimilarity in default outputs with the output_key provided.
   name: output_key
+  supportedFeatures: []
   supportedModules: []
 comment: This script finds similar files that can be related to each other by fuzzy
   hash (SSDeep).
@@ -26,16 +33,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.5.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/ssdeep:1.0.0.11009641
+dockerimage: demisto/ssdeep:1.0.0.14170433
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -54,8 +62,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('SSDeepSimilarity', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
   import tempfile
   import traceback
 
@@ -169,7 +177,7 @@ script: |
 
   register_module_line('SSDeepSimilarity', 'end', __line__())
 scripttarget: 0
-signature: xsOV4x8AN9Oa8UsucPuOKXAkQtgJ/phPMeLKgbgUFD94O/dZPBol7poeTzLQu0ZovDqFKgGBorQVKLXpsG6M+mgntr+lOHPhNSbXtHa8GbUZebqHwitlGqg849UksFW/dMssbuNplhjk2++k8GJ4g+089DskouzgSkoh3RqUmrc/D0w0HTwsnIQdTGK4dnS5Zllk4CWPiEEPtSWYNKMKNobp56Y584Uqy1UY+Qq/LWums5eL4gdz+qpLWiTvBY+zv00qa5LlhICPHed5oG9beUROQ0+p/jjcBVxpGtszlwnzbLCwU3u+ukesXMpQCCZ8syV+qd4qKFSnynwGYsQLvg==
+signature: v2:gj8fhPvIKjW79RXXGJVTFBwiZ/09m3hwhTEtipGF1i0Buw3hXdNtWxbj7rqR/cj4Bc7yqSKHg6YG3CSZ9/lJcJ/XAdsP9RhgFHAZbVhFaIA8rHwIE5EWpzVy0PcV453SsiV6rbNJVeR81hXNXfYuL6bjXw+6s4kt2pDYWZQl386Q/Jk1Di9uTFDN3M/y4O+TfMuyhPCvXl5yYL64IEmlYN4+zwOS4149IafE9xAgxgJu021PATWUi8PHosaQRApF/qChccCkmUKh1KGN6xRv9EbtUCafsHuNeblZhi0bwBg+Nx6cGmU+cdDv5KI5TJiHelMulx/MNq3e/IpKB06aTA==
 subtype: python3
 system: true
 tags: []
