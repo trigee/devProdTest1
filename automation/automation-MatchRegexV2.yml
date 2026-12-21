@@ -1,25 +1,34 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: The text data from which to extract from.
   name: data
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: The regex to match and extract. Take into account that data taken from
     context data contains special characters which are not visible, such as \n and
     \b.
   name: regex
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: The matching group to return. If no group is provided the full match
     will be returned. The group value should start at 1.
   name: group
+  supportedFeatures: []
   supportedModules: []
 - description: The context key to populate with the result.
   name: contextKey
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: gim
   description: The regex flags to match. Default is "gim".
   name: flags
+  supportedFeatures: []
   supportedModules: []
 comment: Extracts regex data from the provided text. The script support groups and
   looping.
@@ -31,16 +40,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 engineinfo: {}
 mainengineinfo: {}
 name: MatchRegexV2
@@ -57,8 +67,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('MatchRegexV2', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
   import re
 
 
@@ -144,7 +154,7 @@ script: |
 
   register_module_line('MatchRegexV2', 'end', __line__())
 scripttarget: 0
-signature: lDXPOhTPZRVS3WSoiBYpwI5lxRjIaEVY89PzyLBoHU5/iCCkv206fMKNoevYMJywipyp9PptSxJ0yGuuzTB3N1/Rc5CyjVUBNp/JgJv93LgnS7rfzi3PmAakOayhvuNesRUG8wuCtGc8EqSi7obzLaCrXD+Ud0d0GNPqKfJxCs0Au/UGc497Lx7zBTgUc6s1VBw4+jHDFm1KbGTnGIteiDcSl6JP+TGJaCiy1spsviIqyvoaBJLcD12T66OBb2yjokNlG9Sf51XNFUg9ZYdUDoz1Gr7ovJWlZftoxo2BZ4SOhfL9nrJ8NreA71aq8zzfhZH3+ZL8RYaCJgxMRf8ZOw==
+signature: v2:kCr5YW/AoAX9g5VyKGhqU7e+v0+XFq7adrPDJ/rVxFfwTB0paQMFFAarjYJvqjt3pBn3zaABDz7T+Jvm4s7yNwiGQlRj41pzGLMYFfQbW9MpX8x7+VcbfFmdbcoY/b0ZGJE5mfg7MqM1SKrZh/YbZoGL+IkmwC2EtepsNrxUxOPeBH1MoJej1BMWP9twODAb+j/J2AtRHYlKLvGUrqrYseM0lH54M6uvh0JIZLfdeTxESnk6kFdwA4PK7GAsGORA+Q2UWDMXNVEaPsIfX1YDSWOxNUoAcdM0esfO6TD8RZ5q6KBfiP0o3G31PsmoKOr3YRijIhc2TF7q3Swe6HChhA==
 subtype: python3
 system: true
 tags:
