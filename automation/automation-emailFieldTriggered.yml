@@ -1,3 +1,7 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 comment: Sends email to incident owner when selected field is triggered.
 commonfields:
   id: emailFieldTriggered
@@ -7,13 +11,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 dependson:
@@ -28,7 +33,7 @@ restrictioncenter: {}
 runas: DBotWeakRole
 runonce: false
 script: |
-  // pack version: 1.22.52
+  // pack version: 1.22.83
   var users = executeCommand('getUsers', {});
   var email;
   for (var i = 0; i < users[0].Contents.length; i++) {
@@ -43,7 +48,7 @@ script: |
       executeCommand('send-mail', {'to':email, 'subject':subject, 'body':body});
   }
 scripttarget: 0
-signature: Eij7lsVe5bLtPB2PED5kwYKzFP784e5iGJtRyYIaz2qKGLdDiClJvHu0JYdCB8RtPD08tODiNtUMikE70zSQ13uJeTyc7MidKGa8VoddqhyIKzi0GD03cisVF+QKkpdVzPR/5jm5ieS29+mFh3pIKwXrfuTLN+DI6uSzj0uI5UEYray49h9QueXJkinFQN6wEpdsntBpLj0O+LaRy3p6BPuJFq5GdmzgKtJ9UqWFP+0CIiybycw4Tn2+dyAQTED9Wxh534A1gAUXaAK/SJTKGZYaCcaBoQNp+69J0dSh4kc8pUbLj46By8TRkibWpmz7zh34nbKkaWc8kaNsifPSlg==
+signature: v2:MK6ZfDGFAg6687R/iRgnBF59cyti5YUPqz2YRLxJUrsmMnKvEG36J24J6UL9J9JsgoyZBZK8XzBmZdNUx5ruWICq+G2fX1YK1C3AP7pxLZZk/HbLshD+yyCSgFUJniFl+7chZVnhKw2bt4TbcZAXT/kP0ug7PgRSTYkjqtVd0keQtQh2ne2O1VpOyKrqgG3jEO6SrHWC4l0gxZc4V+aMHnZIfPnSYQpnRTlakdmJq2cL8d3Bojrxw9Sv/pEEeYRp7LE/AXnzvsIRaW6tDmAP0agvoV+zNqDcaICV4sUnXngJSlG/E5ohzn13NjW/xzxSPyW/UGvC77dU9cQjV1/lTA==
 system: true
 tags:
 - field-change-triggered
