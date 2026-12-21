@@ -1,3 +1,7 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: The indicator to get the reputation of. Only system indicator types
@@ -5,6 +9,7 @@ args:
   isArray: true
   name: indicator
   required: true
+  supportedFeatures: []
   supportedModules: []
 comment: Add into the incident's context the system internal DBot score for the input
   indicator.
@@ -16,16 +21,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10116658
+dockerimage: demisto/python3:3.12.16.14990175
 engineinfo: {}
 mainengineinfo: {}
 name: GetIndicatorDBotScore
@@ -51,8 +57,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('GetIndicatorDBotScore', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
 
@@ -138,7 +144,7 @@ script: |
 
   register_module_line('GetIndicatorDBotScore', 'end', __line__())
 scripttarget: 0
-signature: 23602zjPeqbm0tJ99/jEwvojBcCRkgnqDBdnrniq4oem31pqdVwTQhPpZMDO4dJwfEcMUGX97H5SYq1FbGmw/LUsw2vBtdx+b0o0HYH+gF54SeHxukyfTMB+wN5uwYWxJQFqi1lwBkEhxF7EgV1D5gCCqGeVUUQd7Q661GLHfDSbGJnffJi79N7OeObsNBzwlp+Rym6JPCGSbA4VDBv9SPIY8khHQ2B4eWXCd0/MKnfrxlYunY7prDBMYqK7MT61fzG+yQYoSzVLP57RnHF4MDYTdZH4hMFzNyRjQ10KmlSoDPIeSdpAIVZCNjXRLa7Oi47dJ4B5+U9WpNbngJ1aRA==
+signature: v2:Pbdpo2mx4y0ycWOx0ZCmNvJFLFuKIX1hnKzO1xzCPyXfu+MF0bu3EqUlY5UpF5KWzyxvjUMlcNlMJcTI/D78uOvWG5+VPgZUeW+6m8krnw5luWADrO54DkkwUMz/P1cc69eV4IKsu4BYehfPaBVRpeW2tHI17zLpMEDMbBP/IaWdN0dDE/M1oxD+m8Euk0CU8NSPTngO1Wfm5FSGdhghBhiZzwXdGtblYuZDwa1acwjIKlMUA+USObdaqDpdNHuufqrU8RUzgkoMs1UpJ4La+bq9pTN9+rUutzM0oUBf36iGXvopmjw9uegYHo0xKOGCwyIg5T6KXcG/aUP9CxhrTQ==
 subtype: python3
 system: true
 tags:
