@@ -1,16 +1,23 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: The full URL of the blog.
   name: url
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: The indicators to be excluded from the results.
   isArray: true
   name: exclude_indicators
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: zip
   description: Top-Level-Domain to be excluded from domain indicators.
   isArray: true
   name: exclude_TLD
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "False"
@@ -20,6 +27,7 @@ args:
   predefined:
   - "False"
   - "True"
+  supportedFeatures: []
   supportedModules: []
 comment: This script will extract indicators from given HTML and will handle bad top-level
   domains to avoid false positives caused by file extensions.
@@ -31,16 +39,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.5.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/bs4-tld:1.0.0.10133006
+dockerimage: demisto/bs4-tld:1.0.0.15055034
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -56,8 +65,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('ParseHTMLIndicators', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
   import re
 
 
@@ -144,7 +153,7 @@ script: |
 
   register_module_line('ParseHTMLIndicators', 'end', __line__())
 scripttarget: 0
-signature: vXI6KMNCvucWT8t9jgHG83dGtKBFpM2JvcmkXT/oGzqk+NWJwf+G5T4QhylKW5Wwqw/t2uU3GqU4JoMNytiDZFehfsg4YbQmRCM0fY7TshLqRQxO/a+aBF8eoiCGU642xZpsO50BWuu8qVYjDmBPE91LiKdToezDlY8363/zrG+QerKxGROIsnPrqsTgrlUCRF1lRvoFylj79IMMXQmx5ek/dt30IvfUQ0qA3RIPFqznFQXWcz0qTkvgZDdPkJjX+YLofA8wUMkv1Bxj+uXiVTu7Us2KuL52lk0DtHtVFMixWZj/Gdw14/UcTl+hqAbItA6w2S0Af8H8vCoy+mtnog==
+signature: v2:Z0YZzMUgMCc4QL2J5TytSJh8gT4UBoDFcMCit40llRNFkrGKpg5u7J4pWZj2BEPwqQ9Fs7402v/nix9AnrJX8j8YzxdQorCv5E86TQ1SXZUho4piMwQxmLOaJTfTDno465e1oYX4aK2paT4PPUBM8gj+kk7qxUcjNYYJnulz6A2JX5K+olFJrvXCzYRBvUIAF9gK3K9OWBsWI1YDQWMwMcxER0icGHtJbtNSb185w4aZ9bQQdNCHLlS9nuT7oyWjozKpioA8jBhyrfJoI8y4KMr8Rucbnfut5Tdj1N2HdZ4ofggScGN9y3lw5ONDvGtktPJJ+ryoZ510JcODhmHNhw==
 subtype: python3
 system: true
 tags: []
