@@ -1,15 +1,22 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: Entry ID to get the comments from
   name: entryId
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: Context key to store comments into
   name: contextKey
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: If value is list - provide list seperator
   name: listSeperator
+  supportedFeatures: []
   supportedModules: []
 comment: "Takes the comments of a given entry ID and stores them in the incident context,
   under a provided context key. \nFor accessing the last executed task's comments,
@@ -22,13 +29,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 enabled: true
@@ -40,7 +48,7 @@ restrictioncenter: {}
 runas: DBotWeakRole
 runonce: false
 script: |
-  // pack version: 1.22.52
+  // pack version: 1.22.83
   var entry = executeCommand("getEntry", {"id":args.entryId});
   var key=args.contextKey;
   var comments=entry[0].Contents;
@@ -59,7 +67,7 @@ script: |
 
   return {Type: entryTypes.note, Contents: entry, ContentsFormat: formats.json, HumanReadable: md, EntryContext: ec};
 scripttarget: 0
-signature: Cli1/5WZaNSQnEBCV88lMrh0qhWbMzTRUQSg2rs6Hnir4UPgRu+Gto386L1R94BNiyGWJ2LHWzMSYafl7SzaKKeFKJXDlLrU6aCGyEIB2M7bQkz4PChr+UGKmr7q26JEjm4p59ZwPN/DiP/+NlqYPO7lTIoLim55gMvihCb9nhx4NzJPfakOyRP1PTGuaL5UURdcehVaqyRFYRp5gHbYWoWPYXQP6ATwF+6NNlyCsmcrne5Xs3d+h7lbNpiH8myKr66rUJlKhT3mP30sX7wTMswjWH25xkqiPqfE5y9weDMBEfRiqDrU57i5N8knRI3lTmtMvhTtApVsTv3kKJBxQA==
+signature: v2:nVEM/43whxhSA6V3GgA97N/x9SOLOlj75EmDBUwV+mPRfUlxtYlURAI0YgOSrYnz3HCdt/8rf63uN7el0lRhzPp+JegPVDXpzmSUSVSyyhPhqMk6TjkevJwBS/R5p/YXpMR12j+qOMAEbc9XX+mSymQDUlJcxy26j+FzLuj/NSO+x25mMQYhsBjdbMZ68BNbBmcuraUzHs+vddxSYmX8j2T5+oAZyEvQb+wv2eFJJmQ+hcn6GPqb5y6vUBlV1fVJV+EizUCblX2zmKxloGwohBwsHmdwXk1bBXi3g6dROOc8N+1/LM9W4Ma0gVlh5nhHYSg//QXZ0ZpM55JeI1Nk9g==
 system: true
 tags:
 - Utility
