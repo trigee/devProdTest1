@@ -1,14 +1,21 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: 'This is the array data to create array from, should be in the format
     of comma separator by default: val1,val2,val3'
   name: arrayData
+  supportedFeatures: []
   supportedModules: []
 - description: Separator to use to split arrayData, by default will be comma ',' .
   name: separator
+  supportedFeatures: []
   supportedModules: []
 - description: The key to place result array in context, by default will be "array".
   name: contextKey
+  supportedFeatures: []
   supportedModules: []
 comment: 'Will create an array object in context from given string input '
 commonfields:
@@ -19,13 +26,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 enabled: true
@@ -37,7 +45,7 @@ restrictioncenter: {}
 runas: DBotWeakRole
 runonce: false
 script: |
-  // pack version: 1.22.52
+  // pack version: 1.22.83
   var data = args.arrayData;
   var seperator = ',';
   if (args.separator){
@@ -59,7 +67,7 @@ script: |
         EntryContext: context
   };
 scripttarget: 0
-signature: L6Io3ODQVXkbAMFL297XJEYhR5sTLa6zwb69YiivDGTMgzaIQGwHNEAh8xaMu7RytUifts8EPShKyT2witB1Jq4ehTDBJoLIWRBvpdE+EbFd8kTFG1uq1eoJjPXDrU+soHubgnIPBg6ZNvryQXKeD5behBUvgfTkeJ55R97PLDc318pZEuFIHTPoO5Q/KUyQe8MXAWZVmAagkstx854NqaQbo8ok1cTYcIp19uGc9EFSnKyAIyWyRUQVIVDhB8sxgb1wdAGEzStz39+ZR2lleCLE3WUNvF5C/lh5OE8bgoTTaV+WzXd7XjCXRvX/Vi4nZWOMvn31byijtw+kSqIYDg==
+signature: v2:Vdvcg7S7dKeprdmNT9+TG1ksyZulNZt389zsoQrcBS6z5WWcQit/mf3aj315vmt8qUl061SjUhRp3ecSaAaEbiA6pKAN0cCKwga4NHOqoiEfN8Sfan7YeK31dLUfdOztjZk9c2tPqqI/lA9lRfOjPRxAGWtfs9+otmOR1RnWxExoZn6H5Hy3z8XLX9AiD3gjw1vJ8YoMavoNthmaKHNVIqgRpwEQ3gW8GyVaRLZr+Zep6lCPrp8VuZYRXuBQM//tEdZM+UNZBNsdn7VLuwMzjs6f56hcaLK/5hWxBMmD3+feMjDFaVLzjhuwn++aWyvJppLozMShaVSusRwWxAyE8A==
 system: true
 tags:
 - Utility
