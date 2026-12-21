@@ -1,12 +1,18 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: The IP address or hostname of the name server to query. The default
     value will be taken from /etc/resolv.conf e.g. 8.8.8.8.
   name: server
+  supportedFeatures: []
   supportedModules: []
 - description: Name of the resource record to look up e.g. paloaltonetworks.com. For
     reverser lookup, provide IP address.
   name: name
   required: true
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   default: true
@@ -16,6 +22,7 @@ args:
   predefined:
   - "False"
   - "True"
+  supportedFeatures: []
   supportedModules: []
 comment: DNS lookup utility to provide 'A' and 'PTR' record.
 commonfields:
@@ -26,16 +33,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 6.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/netutils:1.0.0.11867191
+dockerimage: demisto/netutils:1.0.0.14788468
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -49,8 +57,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('Dig', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
   import re
   import subprocess
   import traceback
@@ -224,7 +232,7 @@ script: |
 
   register_module_line('Dig', 'end', __line__())
 scripttarget: 0
-signature: LjEJOsLk4otlLAch95sbD7cH+YnhOi4tCOCJ+zJ1KvanP7HAwg0TwiVbL0nkQlQZC4LN+vhXuL25Bsuo4r455BVrbRcVPqrFqwQ1tWeg7mR4ppnhn1tbVlFUFnbjLsWdTCo2ZVFq1eAEFXQFq/8gDvA8v+iFzjSsJTDkF+Ucg6XrlUTaWv1tFnFH91utdCgFV9mr21u+1l5yDWwFd6Xt4WFB8dTwj87b9CrfH6Yt9NfLjHSZ2L4heGc4UaTDMzQjDp0vNN9ME4himstOCdbmmGSsf425WOBLqGu8HetxLrC+Fcs0xTE9s4U5D6QP5BPAJzEb+xg1F+DeAF5H03K3jg==
+signature: v2:WeA8Jg0OdD1UxuxYz4rj5LY2jVUrnwVPGsF/gvxEkuTmALclqo7JmgdKM0eGSfyxOigMK5anQg2Wq+eI/H9Cu8H8EAhri1qsBMCrCtFZgO9gwrE99+Z+jkZOyBLA3Bf68dCMh9u+IfY8IHaJPAOvCzqE8Swz8CLqdIC+6dKPYOJUSs1t8lvIvQpjK5YqzormcSkIrutLFOI1PU2BZ4XhYLqyA9mo8dgLIUnRpcrHyzJVA8XOjaBHhY1MKZc4/UCtf5W+AphsuCXuZcUMOzu5iqBhCWuoOj1uDPTLAvmNTrBmSj+ZfmsqT5lBCk4p8sMd1FvL6bB3BVGmTDmuWVXCLg==
 subtype: python3
 system: true
 tags:
