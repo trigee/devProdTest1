@@ -1,8 +1,13 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: to encode in Base64 format
   name: input
   required: true
+  supportedFeatures: []
   supportedModules: []
 comment: Will encode an input using Base64 format.
 commonfields:
@@ -13,13 +18,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 enabled: true
@@ -34,7 +40,7 @@ restrictioncenter: {}
 runas: DBotWeakRole
 runonce: false
 script: |
-  // pack version: 1.22.52
+  // pack version: 1.22.83
   var result = Base64.encode(args.input);
   return {Type: entryTypes.note,
       Contents: result,
@@ -43,7 +49,7 @@ script: |
       EntryContext: {"Base64.encoded": result}
   };
 scripttarget: 0
-signature: WzNVi1OGuLJjMWoNmQlqdTDeDrN5j6h4s0KypV7QY+2D+UuuOPdPBaY4CtWV3Je174FlLR89NbfAP/UVpiQB9gB9rH4hN0ZPu42Nxo9KKol04ttK4S6IRi7HnH5jhu08dwoFHzUZvHW0w/qEzvMQCDhrf3C+o5nkK31IUPP60KgmZJX3N9J/15FL9pyJX5HrWRxbtmxGaLd1GxFRXOFLzm1r/av/zYDpUlX9tKYzFkAx5iPvzP+fBsMds+shj9bUg39tOkIo5aWmZ1QcOETDIbmXg0OVb9xsAVsrRim7cIAdxhDD2t+Qi3NOFMtjRAuygo7i09kAcgxHEnEzbe4B6g==
+signature: v2:BVFk9PdDyj9MiplqqdUktr9md0F5tD4zQIwFSMhP6V+vFi/MBb0I1xGYHzoNOvD1Nnz3531heHunejt2vcreFmGXuhCErA3A9bOMv3uZ3+X5skW1VD2nUhTH3B7f064uQ5OpwvSBVZ8p/kKCS63Ul3MT5tLRrBgykVYJB8rU7Zw5JhnkcWIyIAYDb+4UslCEdaO0v10g+B3QNILTI7peXNkaMoHbwEl3LsbQdmN3kvrU02VcmCyTgK8NgxPxIgp0DoD4zAd8kFytLEXtJ2iOEHDCrw9dPOOFdnLk5gEwSxeSc08H5X/B1F3M0woebwLaPQGbwnV6w4O0Lr9RcM9QYw==
 system: true
 tags:
 - Utility
