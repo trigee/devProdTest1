@@ -1,3 +1,7 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 comment: This dynamic automation parses the CVSS score of a CVE and presents it in
   the layout in color according to its score.
 commonfields:
@@ -8,16 +12,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 6.5.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.11879924
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -31,8 +36,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('cvss_color', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
   import math
 
 
@@ -97,7 +102,7 @@ script: |
 
   register_module_line('cvss_color', 'end', __line__())
 scripttarget: 0
-signature: BoWzTpswfyMa+87d7Q1acjFy+fR/BlvgnRIGKhXvox3iRW0VL6J2ZNKhjQBjFALTTO7EmV8sAaWhApi4P0qn6MK9FyniJPZuX9aW9fXn7q/N4qnlLgHl3zvzs0t9nSj1KyMC9QAA70pQPbmHs8htvODEa3wjyAZsNB9EPTwpDtENuag8ybut3IzZCxHCMXfXxcNOvy73p84ySNAmADVZFCROS1dCFDpCQsRVF7kONec8nzSC5VchfdQn3Ut2sG/cn21vxPKIhMOcDxeP32lzmMVxBMFH7WvqP5XMq7DGR8aD0W4LxB2aqdy7t8/0aaz2WXgwEwUKE+Q7twiQXjj4hw==
+signature: v2:Y6fE2hzyyG4bMiMcayOZDwI0xDp4JKJ1etuWODAk+K5RwLCMV8pLpB62qcjkdu0XO2b2Qx1Y2JwrOGzEgYsyKnouf0kJBpZqWAiKiOubdArrr+BOOs4SR6gZuCnNeR7CRFYILUcPRSq8I6vGygW8/LLaGONGJxNasV6cIIurr8KyePsVm31AAxalR1L5NMYIcVLWscOe59WfpXpt963CM/rQfSBJ3Ig4z/Buggprp3GZlHddFUWuJwpQ0O5rEAbb6QW/XeynpHc0qQW1lsTE44xSAIwVbXHks2lIT4BGRXTXxCw1EtXoSx9VpuxmPmNMVU1NvgOJj8P1lSQxCPnDCg==
 subtype: python3
 system: true
 tags:
