@@ -1,10 +1,16 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: Indicator value to set.
   name: value
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: Indicator type to set.
   name: type
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   description: Sets indicator reputation.
@@ -14,14 +20,17 @@ args:
   - Benign
   - Suspicious
   - Malicious
+  supportedFeatures: []
   supportedModules: []
 - description: A Comma-separated list of tags to set for the indicator.
   isArray: true
   name: tags
+  supportedFeatures: []
   supportedModules: []
 - description: A Comma-separated list of issues IDs to associate the indicator with.
   isArray: true
   name: related_issues
+  supportedFeatures: []
   supportedModules: []
 comment: Updates the properties of an existing indicator and associates the indicator
   with related issues if they exist.
@@ -33,13 +42,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 6.1.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules:
     - agentix
     - xsiam
@@ -51,7 +61,7 @@ dependson:
   - associateIndicatorsToAlert
   - core-get-issues
   - setIndicator
-dockerimage: demisto/python3:3.12.13.10116658
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 internal: true
@@ -74,8 +84,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('SetIndicatorAgentix', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
 
@@ -188,7 +198,7 @@ script: |
 
   register_module_line('SetIndicatorAgentix', 'end', __line__())
 scripttarget: 0
-signature: hXboqh0sz5fRJBSPFi5qSCle+J1aDHzCAxqWf8za6lJk4i7Mku8KSE/PnnfzAabHSNcflzM7dzhukzbKyswD/p8lcHs7fsAVbrj0e+5rY3NT5fO8qSUuy2+6Pvcf0sVqEc8BGU3kHl2Ikj3ruqM7c/9zzwKMyZtZN5pU0iyOScAkSUDUkpzvTNZwVh3P7rvglVK+AR6CkgymCKZVAunv6wMN8yygYoDNHFhN6F5WdFAszlvY3o+oi/ewXU6xJgKayoZIVNvL5ctDSWeXz8AnYoLiKL3ANXIQwvyCfauBVqOzShxlC03IGi4ly3HsMggnWRfkbMtWEnSOjnxJaXlhGA==
+signature: v2:JIHIej5Q2pzAjw6MR8RONbeWTBLqazqJstnnfnOvodglJhLWplgn8GJLAE+IJLodQFPOn58/M2/iRkFpJhC4Wn+b5dyq9rWMWQw2tLiHDGOdwGtVlxCLLSIUC8JLlNL8esZyPL3G1Ud5VGGt5uMyw74bBwzPyQjRcx3tDQQjZAUevhxc5ZGK1RYbffeZr/BCKR2hHaT2TbVmahOaSYISzSKaUoN1p2azXHhcr77IRJnW07OYGqpdzGOO0oP6PRPa0s0jK868RD/o7KxbfGSZT0lU/qlDOo5H3OYhyM0WCyBZ19MJQFLfICD/EXgylIPhDH0KNguQd0kKsj1EGjGBpQ==
 subtype: python3
 system: true
 tags: []
