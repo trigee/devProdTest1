@@ -1,11 +1,17 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: The time at which travel started.
   name: start_time
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: The time at which travel ended.
   name: end_time
   required: true
+  supportedFeatures: []
   supportedModules: []
 comment: Calculate the time difference, in minutes.
 commonfields:
@@ -16,13 +22,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 enabled: true
@@ -41,7 +48,7 @@ restrictioncenter: {}
 runas: DBotWeakRole
 runonce: false
 script: |-
-  // pack version: 1.22.52
+  // pack version: 1.22.83
    try {
         var start_time = args.start_time.replace(/"/g, "");
         var end_time = args.end_time.replace(/"/g, "");
@@ -82,7 +89,7 @@ script: |-
 
     }
 scripttarget: 0
-signature: kx2TCRg92pND0uoLM7Y6gudHOye8doCZ/QtJpGPwKhHX3TsfSiSvY3/9L/UWH/xs3SSeHI1g9x3ZxRKEuCIyo/+5lrbJ1QckBNdzfTqS4UAjeeJXaSVvIfM5fvLRJM/ZR8NRpktH3YdohJ1N6Gn/CyqcNv1CzgaUF3qX+JFN6tpjea3WyPxalgGq9hWJi1uMY2bJQQ4MznravH1ZCXH7x3r5ywCgBn7ynJNgFT68t8nsDIrm6Sq9wTKWIm6ekmyMdl/4ZcpUpWGb4o9ZiOCH0+PMo3i/9Jzq1o9zth0xzvX72++qU/Mfsj9NBASTAn52lv7RskLn9Z6oy8vfYATLsQ==
+signature: v2:0NsE/MGi7x5TAKf7LzZVs/LHu6tc633+AwKXvuNLZd03DeZNrK8tlVsHhS2ikuHBMPJcqlTT4a6gM9ALq3puyeWlKz3FwNf5Jt2hp4jv9jgY0dxrDKO/6x6tUyYGYbrzK3G5NRap11IO7cvSLiFN0WyXkFOSQwUJKe3YDyQYN3ZtNsE93XmV6hCB57wMg3xC1FobRAZ2z+thZbF3Sq1m+AO/ShhQHGQzLAG5nHRQK785VKRQiSq9Ubj87lDA4SxU5jV4WPC7VB6mJBIfyxZbPZJbLky2quNmidi2tdnS+JUHqlmh9QZt4Q6Ad8CUMoDH3oxk25nzU95sC8Icmqtveg==
 system: true
 tags:
 - Utilities
