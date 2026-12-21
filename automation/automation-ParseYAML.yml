@@ -1,7 +1,12 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: YAML formatted string.
   name: string
   required: true
+  supportedFeatures: []
   supportedModules: []
 comment: Parses a YAML string into context.
 commonfields:
@@ -12,16 +17,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 6.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.14.13053055
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -38,8 +44,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('ParseYAML', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
 
@@ -104,7 +110,7 @@ script: |
 
   register_module_line('ParseYAML', 'end', __line__())
 scripttarget: 0
-signature: 4GAcbGAhGwuGEhN6G+HTRPKfeG1ItcC9drwIdhQ3WAPa50GH1HyiD4rJ7Y72ObZwBavvjtiijUkANm7zS7Gb2Oo2DqXPgGYKPpN6mdA70V3xUSvXt+Whbc9gh//0u3iYwfQe5WuwstMskUwQQ3XvemJp5wq1136d09CqbnGoYBtIOZ7djkXq3To6Ao7W/M0cmttvn4wHVu1Vs0EPRJqniwBdkv2xOXsVKM70yd8ZhgGWgCDMx+GV5c8wJiLJKJtG8/uxUPFWCS+TXhGKWVgO21igLjcSUHurT596xpJFkubRmhv0hkfuUa8k+Fmj/W63i+0y0vobpbfDdMU6/oTxeQ==
+signature: v2:SCwRtLxuqiXCJDOyw/5CSnrAGPgTQHvC+4sd2sAyBB96r0AlcOhI+Qde0gK99rzpw28fWma3h6eLFGJbkIqJO2MsuDcPgdeQN3PNJSkEH6rSf6VDCJEf8HP7AiXgNcHRLqgnEt2DcKVbu/p8dv9FxwhRwBt7QhFlu9f5M1W/PNIYH1niUMOfh01rSftZ+QmWps096mo4aZ/4LNi3s44JpFZ6QFyg38h+hnhOX/agQRZuTEDWtiCdoab6b+18baCTU/md4cDgd+fxYHPYHEkPmY+f/UlI8/D23DrIXrqD7wrRqlQ96vtybzd3DVP6n3c+3g7C2Dj+s1Mqr0Ls0uNP5g==
 subtype: python3
 system: true
 tags:
