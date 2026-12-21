@@ -1,7 +1,12 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: The message content to send.
   name: message
   required: true
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   description: |
@@ -13,17 +18,21 @@ args:
   - Mattermost
   - Zoom
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: The user to send the message to. Can be a username, id or email.
   name: to
+  supportedFeatures: []
   supportedModules: []
 - description: The channel to send the message to.
   name: channel
+  supportedFeatures: []
   supportedModules: []
 - description: |
     (Supported only for Slack and Zoom)
     The ID of the channel to send the message to.
   name: channel_id
+  supportedFeatures: []
   supportedModules: []
   type: string
 - description: |
@@ -31,11 +40,13 @@ args:
     The team in which the specified channel exists.
     Leave blank to use the default team configured in the integration parameters.
   name: team
+  supportedFeatures: []
   supportedModules: []
   type: string
 - description: The ID of the message to which to reply. Supported only for Microsoft
     Teams and Slack.
   name: thread_id
+  supportedFeatures: []
   supportedModules: []
   type: string
 comment: |
@@ -48,13 +59,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 dependson:
@@ -82,8 +94,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('SendNotificationAgentix', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
 
@@ -147,7 +159,7 @@ script: |
 
   register_module_line('SendNotificationAgentix', 'end', __line__())
 scripttarget: 0
-signature: OQlzAattP9zqxKDw6ixd755kuJPSb0hHIvfkNE+NMxFHP5xrFVIuqpCY8ML2BE4wwzkK29DVGGqrliT+GJJQOxoZrZoX798RRRkkkE6jUgtcO92DCMeZe+sefN+c/E1c01SX1lHJRAQc/OxD7NlDZcx+t6Bppxtf/0VXj7px1HtRdJfSGSy+INiT68M5voyJxwwdxlOiPOMjck4zxQMkQ/YBAa41jVj9EnD7/Jt7iP/R0KG1lAyjFICK1wCiyGqaZCc5MQ3hL+eEpHfVeeZl2XdWFpedzi0zNHj4/a1kYfZFKVYepg9XscGRmiZNk9RmiQOC/lgQFvB2dUp4S5k8Yw==
+signature: v2:1SUQA6Lw/I2vOT4X8lws8JOqSJmRDWnhXSdItv83h14qX99tnNg0yGGZwsboSBo7jHEk1dZiYvsPQ1qAy9FKsja5LmB5jG5ehXjTanSKgJst7In1gHs3cj5CH42soi1B+xtozNBxHKkYVD4rb9tix4yb2Jhchjyt8tvtl6SL3oemKv2JTOfsohOT9PSz92dk20JjJ8sg38kQkPECZBmZCrz4upAV1H2uImgyOhbfgYXCd5HHEu7jX4q5ylxJsgt4gc9hvqfnd9Tx6xJHW1CwuIIY4FElObK7ywlXRdFyB3tY3/fObTz0MUKXx2p1ra/3W3HAz7rv+nHmG3yFcOPWaw==
 subtype: python3
 system: true
 tags:
