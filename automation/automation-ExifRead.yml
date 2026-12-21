@@ -1,8 +1,13 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: Entry ID of image file.
   name: EntryID
   required: true
+  supportedFeatures: []
   supportedModules: []
 comment: Read image files metadata and provide Exif tags.
 commonfields:
@@ -13,16 +18,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 6.5.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/py3-tools:1.0.0.11597437
+dockerimage: demisto/py3-tools:1.0.0.14648826
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -43,8 +49,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('ExifRead', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
   import exifread
 
@@ -83,7 +89,7 @@ script: |
 
   register_module_line('ExifRead', 'end', __line__())
 scripttarget: 0
-signature: PMXW1qHAw+Z6PGheVe2S4VvYROEIvO75sOXFGH2Jf8ep/f47ZXPwNO9sYPThQ528CTEzwaTkIvsbqpcibtbfs0HT982fjRxuZ+leemtdXfwG6j3b/ARrvzW9iASQkrq33JvdH/L1H+PIAsufUN0usssJHPGCgC/muiOU5WtOgMGWDqKtgg5cqcu/lYWvxbbDFxJGmFP+efskZANrX/mk0DjGuVIC2Y7r7EShU+C9e4t2T1d+iuPBGZarq1o1+rDdU/NOxZOpn9BA4PfBWdPy01q/Oam/DUFnoEga9CCNrti6QFdoA91MGudx+GwubU4pHO7YrY2jizRms79XU8+hwg==
+signature: v2:1FpTWygSb5uKLUlhyqMCh3eS+IIOA6Qb07DxKbZxJEE/uOUEmRUZThcd8Obrt3emBWMG2Wc/lqvm98ujOw9wZBsSzX3q9gTZzK1FovY5/HhNOn7v2LOhVW7FUWqA9BuN37b3KEnE5aAoN32aX46uNyJakyuxCy8cjVnxueUZS2E+RA97XdLlJ0dNre4yKhd0cBvUH7qT6nYpCum3UpZ8hhbjF52mAaWAKfJ1edK5VbKF5SVGbdOAw/cMJYtntx4yOFfbhqBI72SBG4I+T9Zkkqk4t3yl/GxeCmYvRYDCzZLE5/0k/y1WL9/qgiMGQNlU3Umcu5WTvCYSjxT+ET58gg==
 subtype: python3
 system: true
 tags:
