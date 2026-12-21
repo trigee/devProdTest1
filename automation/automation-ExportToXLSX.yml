@@ -1,7 +1,12 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: The output file name (for example "Report.xlsx").
   name: file_name
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: 'The data to export. Accepts a context key of a dictionary or a list
     of dictionaries for a single sheet file (${data}). Separate multiple sheet files
@@ -10,18 +15,21 @@ args:
   isArray: true
   name: data
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: The sheet name. Separate multiple sheet names using a comma ",", for
     example, sheet1,sheet2.
   isArray: true
   name: sheet_name
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: 'A comma-separated list of headers. The order that you pass the headers
     determines how they display in the exported sheet(s). Separated multiple sheets
     using a semicolon. For example, if you are exporting two sheets that includes
     two headers each, the argument would be: "header1,header2;header3,header4".'
   name: headers
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "true"
@@ -31,6 +39,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "true"
@@ -40,6 +49,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 comment: Exports context data to a Microsoft Excel Open XML Spreadsheet (XLSX) file.
 commonfields:
@@ -50,16 +60,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 6.5.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/xslxwriter:1.0.0.10120494
+dockerimage: demisto/xslxwriter:1.0.0.14788468
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -70,12 +81,45 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('ExportToXLSX', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
+  import json
+  from typing import Any
+
 
 
   from xlsxwriter import Workbook
   from xlsxwriter.format import Format
+
+
+  def format_list_item(list_item: Any) -> str:
+      """Converts a single list element to a string suitable for a spreadsheet cell.
+
+      Args:
+          list_item: An element of a list value (may be of any JSON-compatible type).
+
+      Returns:
+          str: JSON for dicts/lists, an empty string for None, otherwise str() of the element.
+      """
+      if list_item is None:
+          return ""
+      if isinstance(list_item, (dict, list)):
+          return json.dumps(list_item)
+      return str(list_item)
+
+
+  def format_cell_value(item_value: Any) -> str:
+      """Converts a context value to a string suitable for a spreadsheet cell.
+
+      Args:
+          item_value: The value to write (may be of any JSON-compatible type).
+
+      Returns:
+          str: A comma-separated string for lists, otherwise str() of the value.
+      """
+      if isinstance(item_value, list):
+          return ", ".join(format_list_item(list_item) for list_item in item_value)
+      return str(item_value)
 
 
   def write_data(sheet: str, data_item: dict | list, data_headers: list | None, workbook: Workbook, bold: Format, border: Format):
@@ -99,11 +143,8 @@ script: |
               row += 1
               for header in data_headers:
                   item_value = item.get(header)
-                  if item_value:
-                      if isinstance(item_value, list):
-                          worksheet.write(row, col, ", ".join(item_value), border)
-                      else:
-                          worksheet.write(row, col, str(item_value), border)
+                  if item_value not in (None, "", []):
+                      worksheet.write(row, col, format_cell_value(item_value), border)
                   col += 1
 
 
@@ -177,7 +218,7 @@ script: |
 
   register_module_line('ExportToXLSX', 'end', __line__())
 scripttarget: 0
-signature: iJTO9Nao16e0pI65SOmiy5voEGaE30T8ijhBIAgspxof8LF2AmBB9TVb8yiMBgb53tPhj4ZNAPbKJibOnludGSzmwGfRVglFLFaIragB6UmSXB5dDH+95cjjo/4wQR9rPwJ5LuWWdVtYSPj2vIEANjsgEwT1xD7+eHfIovTcXo6L+fz1MKtBZb8aDlrZt4lQN0mnnyuwIt36ojXvmgR2VcWlr7G9Urzmg33eIIDhlBhreigJD3IwBRDpdLWAofV9W/wspo1sqXB4fEGRRNCFzWBd6m3J7YAeGLRE0hyIcG+BAFzdm1VKpWLc0uaSxqvF+xHQFG3xHXsypN+OmfgsjA==
+signature: v2:TnVHoNWHg1oAhQKqnHFHY/Oc4gJr/y1AGskn0v8jm0AKsUc74YSJHPmN8QH48p1+2EPo7K0L90zO16CvI4WeSRNo31l9VDl+8XhpUKRQmHF5UC7A4qOVGWxcT27vR+fQAholBaRPLU4tcPjVJMuuyoAYENmaa0ZowJS0vv45A+0HHRVh94z0W9JK5nDiPWPVTzwwsAYgwwDn49cxCas5y737xxgIV7l+FehPOzC30Y76YnltjJ4dbpBYWH3A6MubY8K3JzOamxs5JgE8xkRsGLv+qqFKDHRRhgCRM+I8HVFstqp2NtyugVoOFUrfuSWYSWPHcsBEinzjZAT9OOP4yw==
 subtype: python3
 system: true
 tags: []
