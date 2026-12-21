@@ -1,21 +1,30 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: The file name.
   name: fileName
+  supportedFeatures: []
   supportedModules: []
 - description: Password to protect the ZIP file.
   name: password
   secret: true
+  supportedFeatures: []
   supportedModules: []
 - description: Password to protect the ZIP file, inserted as a non sensative argument.
   name: nonsensitive_password
+  supportedFeatures: []
   supportedModules: []
 - description: The entry ID of the attached ZIPp file in the War Room.
   name: entryID
+  supportedFeatures: []
   supportedModules: []
 - description: Enter 'yes' (or any other value) if the ZIP file is last ZIP file in
     the War Room.
   name: lastZipFileInWarroom
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: 7z
@@ -24,6 +33,7 @@ args:
   predefined:
   - 7z
   - zipfile
+  supportedFeatures: []
   supportedModules: []
 comment: Unzip a file using fileName or entryID to specify a file. Unzipped files
   will be loaded to the War Room and names will be put into the context.
@@ -35,16 +45,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/unzip:1.0.0.11009641
+dockerimage: demisto/unzip:1.0.0.14170433
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -62,8 +73,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('UnzipFile', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
   import os
   import shutil
   import sys
@@ -380,7 +391,7 @@ script: |
 
   register_module_line('UnzipFile', 'end', __line__())
 scripttarget: 0
-signature: sEzwvUPMnv55fZiO9k+jouWjXroWDrQLllYu2+eO87/IE+qDn0hEElTFiBZB1C0bXTSHGTuE71UUPBQhQGQMXJ3sQ3NAPAFevOFnHtI2knK+erEDECERP9GAweosilQFCSlvubNTvS1TmFpnNnMg7B8zP9mswIQOWWy+N7n+NOSdOtMmhs5WNuEacDOZorQ/XQjO3/EldihzrYw0H0phTulw/3jCrM6W2oiRfpvj6BU3OKFb2sHRauRpvNv/WeuddrErbZAukuneb9TSduRbXOEGAEQW+0Ucdmd961D+cZjDaEoRjBYH6dDEEjZX2kLTHsAFuBYpQplOl5q1m7uPsQ==
+signature: v2:FQ5dyzUXCeZ5CXmnNRevgRTrm1XNtIBwcZouSpFrt+v9wjL5fL6Ig5+Y8gL0SMQepcVdbi9wiOzbsbjKzf0J8cHQIev4Uf1u52Cm9VfC/tSBlOl+uctv/iV/L9aKXJUVBBLYuFJceadFf6V9lWhOv0xPKn4FV3jzk0StOrtTVJJPZJeIalc9PIFXKSK9t9hz6ss1xQc4QSNfZd6YEEQZ1ozSSQya4Erjxs4qQnSJZiEP4oZCYCKzRUBIK03ZDELNW3D4QRH7RXy5SInAMLiyevjRkNXgRCYyh0+yMSTkvT+yKx99sztgfymUajK5xXzVtbiz85oxEhRSguRREfVfhQ==
 subtype: python3
 system: true
 tags:
