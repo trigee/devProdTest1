@@ -1,8 +1,13 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: Specify where the request should be sent. Include the URI scheme ('http'
     or 'https').
   name: url
   required: true
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   description: Specify the HTTP method to use.
@@ -15,16 +20,19 @@ args:
   - DELETE
   - HEAD
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: |-
     Specify a hash of headers to send with the request.
     Headers can be of string type but need to be formatted in the following ways:
     `{"key1": "value1", "key2": "value2"}` or `"key1": "value1", "key2": "value2"`.
   name: headers
+  supportedFeatures: []
   supportedModules: []
   type: keyValue
 - description: Specify the body of the request.
   name: body
+  supportedFeatures: []
   supportedModules: []
   type: textArea
 - description: |-
@@ -36,6 +44,7 @@ args:
     data (multipart/form-data)
     If you choose to define a different type, please include the full type name, e.g: application/pdf.
   name: request_content_type
+  supportedFeatures: []
   supportedModules: []
 - description: |-
     Specify the Accept header for the request - the response content type.
@@ -46,6 +55,7 @@ args:
     data (multipart/form-data)
     If you choose to define a different type, please include the full type name, e.g: application/pdf.
   name: response_content_type
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: raw_response
@@ -56,20 +66,24 @@ args:
   - json
   - xml
   - raw_response
+  supportedFeatures: []
   supportedModules: []
 - description: 'Basic authorization. Please set values in the format: username,password.
     For Bearer token please use the headers.'
   name: auth_credentials
   secret: true
+  supportedFeatures: []
   supportedModules: []
 - description: URL parameters to specify the query.
   name: params
+  supportedFeatures: []
   supportedModules: []
   type: keyValue
 - defaultValue: "10"
   description: Specify the timeout of the HTTP request in seconds. Defaults to 10
     seconds.
   name: timeout
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "True"
@@ -78,19 +92,23 @@ args:
   predefined:
   - "True"
   - "False"
+  supportedFeatures: []
   supportedModules: []
 - description: ' Specify the array of status codes that should cause a retry. For
     example: 301-303,400,402.'
   name: retry_on_status
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "3"
   description: Specify the number or retries to be made in case of a failure. Defaults
     to 3.
   name: retry_count
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "5"
   description: Specify the timeout between each retry in seconds. Defaults to 5.
   name: timeout_between_retries
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "no"
@@ -99,10 +117,12 @@ args:
   predefined:
   - "yes"
   - "no"
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: http-file
   description: filename.
   name: filename
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "False"
@@ -111,6 +131,7 @@ args:
   predefined:
   - "True"
   - "False"
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "False"
@@ -119,6 +140,7 @@ args:
   predefined:
   - "True"
   - "False"
+  supportedFeatures: []
   supportedModules: []
 comment: Sends a HTTP request with advanced capabilities.
 commonfields:
@@ -129,16 +151,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 6.5.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.14.13053055
 engineinfo: {}
 mainengineinfo: {}
 name: HttpV2
@@ -170,8 +193,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('HttpV2', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
   import json
 
 
@@ -415,7 +438,7 @@ script: |
 
   register_module_line('HttpV2', 'end', __line__())
 scripttarget: 0
-signature: XmXHzvDpfwru3oMVIgR8drtbFLeOE8tDr2Nz++5yhoZzZ2o0QwXaI78phpBcMal9ZXbS9tY3zOhm48CVUw0GYXuKQzIY6izYybTpg8rwtCdo2rHjVrmzvVYRVNXixblIx70Hx6dHKANF0N+mUmLlQX7kuB6yfKAbht6MvEokM3Xq352UeB44P3nFuZQnbmUNvUXQNSK4Vm7ZWTl4zo2LX2MTg1L4GzGs7mmBsrOsXEPEnIOJukaRibDFnk8zvOeZAhoD5olk0XMtdEtltaqtKLBxbK0KmhA+z/+DyluzOPyg5gJ+d36v+mH/eTJxU7fMtI84xoI2MfHfMQPMV4bwHg==
+signature: v2:cYsZ86T/V2x36cmgcwQzURkqlwX+VkPPtZ9AlJUtwLg11u5DF769Rp99Uez1RYfYQ+0WH4eAZ09YvJezOt/SNQpg1Dcni5V/AQXjW2q9bH7KPfTP5ny+29BGTBT0HVWEYoFvw5M91mU7VB5KoTCQ71CAFkC4pWmbE8o4P62Q5AFPoj5Bayx4/3GEs1WffuoSvhZEoQU1i2BWTzce0ulLI6YbzBR6FEtkkOaMlHM7p/T2xoCbkFbODyk25gZNNqirJA9exRFff83XbRqKsh6SBihFWv+5rRyYVvjvdmZNyrOx9qJpZeHqidPWb9tpwXsnjEElYSr8QDNvGhq65lCmTg==
 subtype: python3
 system: true
 tags:
