@@ -1,8 +1,13 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: Value of the indicator.
   name: input
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: Whether to set validation checks in the indicator. Possible values
     are "true" and "false".
@@ -10,6 +15,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 comment: Enrich and calculate the reputation of a certificate indicator.
 commonfields:
@@ -20,16 +26,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 6.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.14.13053055
 engineinfo: {}
 mainengineinfo: {}
 name: CertificateReputation
@@ -156,8 +163,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('CertificateReputation', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
   from datetime import timedelta
   from enum import Enum
   from typing import Any
@@ -502,7 +509,7 @@ script: |
 
   register_module_line('CertificateReputation', 'end', __line__())
 scripttarget: 0
-signature: fQMdfeA9ocyvMsxZRI7gbgbar8icAZFoo36LxW6NSyd/YSwCreBM4FPXJqPro4x4h4k18fyZi50Gcz2LVmGBhLUuxz7z9/xCIHZrh5Wm6vyHICuWukG1WiMFqSdcRsPRFLOP6fqlHooSvCZ21YIo26+MK6kSRZ+WyJ/MoYW2hUKCnoN8iUcPxQxf04tnOxOYsnWmZ0HbvLtLiObDBhA2KY2PaKTDACQWQlogupQpEkz0lA+p6fUq7VtwXyHilf81mWYsrf9nCkHXECx9XPtUnLpcAJVKrDAw1xHsoJGW1GxePBAAz4OPi4L+z6vkEP9w1P4MCu0lk7Hev2PDt/Xhwg==
+signature: v2:gNdZjpcFk4ekxt36rCczwEww9DfUEweWoVzyfdNYdMo3/EJhkcsltMFutrQYf+mzUOgxl16hLT1/6bs0zUdowdWjcfdiT8ZBiVjUATeDELLP7pcP34lZGzfST4qii+M3Z5/UqqoIaL7+a3uN2fkfuzhhoMY0FtmzUiGiPTR2mp9kbnqT2JJmUl2LObLU8w6kLkdXBUWU0IBEPQoImU8Pv5nYUUmaJWFWRMUhTDgjvJeN3XVTDjHPXdW2TZ5pDnPQ6zPeO2ochdl4pF10b1T72+uIc7rMMX50Q1CCm6Fvaw/CFzcitw2RZ3ywir4RAyc5B1pkvtikoRKQ/654/jXJ1w==
 subtype: python3
 system: true
 tags:
