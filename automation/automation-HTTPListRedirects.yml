@@ -1,8 +1,13 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: The URL to follow.
   name: url
   required: true
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "true"
@@ -12,6 +17,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "false"
@@ -20,6 +26,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "false"
@@ -28,6 +35,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 comment: List the redirects for a given URL.
 commonfields:
@@ -38,16 +46,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.14.13053055
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -64,8 +73,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('HTTPListRedirects', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
   import os
 
 
@@ -136,7 +145,7 @@ script: |
 
   register_module_line('HTTPListRedirects', 'end', __line__())
 scripttarget: 0
-signature: aSc5JpOem8bPa20M9QgatVpmHmc/LcU0w2N54xe+4RAAKeIcUIWUhNZhr6hhD/sTgl0hMqK4fQw4IVW890P1ic/+vX+xpF3OqVLr2gm6T5k73EUAqv/BdeRnWiDkhMFE2X5hqFbxMjO9ukIzh5ivf1BDdBHLjxxLKDi4xNWOsV91dGM2kEZAAcMri5L56RRb6xyeNW11BHfXxfoKzzuCrAvj+qreWXnYlmhiM5VybcjQi/Wiqur7o9iTXobALWz7YwLVMDgcKKtbN9W8g5u1/HhVTkrZ++fQK6swvy4Vbh7qNvrJLEjTjIJgZlBmX4F6/huO1iayQbaaaiu8Mij4Fw==
+signature: v2:rv7je0QNK15nx9lXjrTNT882Ruh+FnHArbZriKnWydOwLIZ+KheQ8dbQqPl4YZazqadH1933t/pxp6YPcv5AwvNgYMo30Uzpk/WTFEAGx0rDBD1LOKQvKAota4MpQkqbj6xSGmLc/OOthyPBqxOTYBOxT/J83UZu0kl9s6y+s5meHdUcvaZT8V0EYyL7Bdyp/89qHZdEa1ly2yxTmuEZpn7TDSLrZH3bKieSXGeSOIfwiGss25QOdx49DpaMeOtWDFPfdthhM0KIMKsaFhXpPmcOSXdNj7nvKGjJubkPDuKHj3kqGHQ2eAuPeZz1h5cO+wdQRM+w7HNMkh8hzV0ubg==
 subtype: python3
 system: true
 tags:
