@@ -1,8 +1,13 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: URL to look up.
   name: url
   required: true
+  supportedFeatures: []
   supportedModules: []
 comment: A context script for URL entities.
 commonfields:
@@ -13,16 +18,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -36,8 +42,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('URLReputation', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
 
@@ -71,7 +77,7 @@ script: |
 
   register_module_line('URLReputation', 'end', __line__())
 scripttarget: 0
-signature: Du0rw3G1hSdY3t/MnTB3ASrPhDKp1PbldeAb5eVUDk/50j0nmvHFiuZJy8cjIr5ghacWnRHPTkp3XQkEaE80Wmx+I2fya317/QGxslQuhqBTH/XWq2dwB8lT2/N9S+Q74xb16AkpAkQRdLeJvIVXexl37Yx0vFOSM1NF16BG9cgDbptQE3+FEDFF9LQX9kOgVArdGDMSev0GLGE64cs5Y2Q620HoYlyDgxcNjRaqpVgMwI4xM1UrzGOhHNo20bwgFN2tSmGlasAIIKc+b91R2XlBWk1OW3B6tFi2HHFUxGhY1x8GPuNactNsp4GHFBfOqMk0zoezoBb/DZ3+/LO8sg==
+signature: v2:h59QorstHSCyxOiUgBICXDmdglTuYqlNIOGnre3YIUYsbyiscCIb4EvriG1qvIpj/oyf3IKRMppszPTC6t+vFskptth9V2yaepePUUjtKVPf9u2P0LrUc4aOLf7iyfaqfDdKfxB3uv9s9aKnyEv0UArQFNQ+z1tocCOKDI0E1a31yq7NSwIEcw7R2g6tQLY3pxDn0YJNgmgkrvNbC+oQTmaNAc931Gg9gP0tN4jtGPnXqVmDp5MTLj5bWZRmyEFZG4EX3bEYxJupj58wZmqebelXbWhdAjGwYsZPRP8rjXb8t6tWfSgEVXWjxrpyJz9sOagnERlfSTvA2Im2HBLkGQ==
 subtype: python3
 system: true
 tags:
