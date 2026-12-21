@@ -1,23 +1,32 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - defaultValue: "100000"
   description: Max number of incidents to query.
   name: maxIncidents
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "100000"
   description: Max number of indicators to query.
   name: maxIndicators
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "3"
   description: Indicator appears in minimum number of incidents.
   name: appearsInMinNumberOfIncidents
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: incident.closeReason:Resolved
   description: The query to fetch the indicators from incident which are "bad".
   name: query
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "50"
   description: Maximum number of results (indicators) to display as output.
   name: maxDisplayResults
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "no"
@@ -26,10 +35,12 @@ args:
   predefined:
   - "yes"
   - "no"
+  supportedFeatures: []
   supportedModules: []
 - description: The start date by which to filter incidents. Date format will be the
     same as in the incidents query page, for example:"2021-01-01T00:00:00").
   name: fromDate
+  supportedFeatures: []
   supportedModules: []
 comment: "Return indicators appears in resolved incidents, and resolved incident ids.\n\nThis
   automation runs using the default Limited User role, unless you explicitly change
@@ -45,16 +56,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.14.13053055
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -68,8 +80,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('IndicatorMaliciousRatioCalculation', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
   import hashlib
   import json
   import traceback
@@ -229,7 +241,7 @@ script: |
 
   register_module_line('IndicatorMaliciousRatioCalculation', 'end', __line__())
 scripttarget: 0
-signature: anuSQ3rTTR2LHUHp1Iwq1YUX+sn6m9mTcLia21iDwrELm1H7DTVEKAljyn/5nuZD4QUtzostFS78TruF7+J+LpjmIRcSzjJHzbwszIJIs3YAmvrz2jjtGwNyWqHFtOAsmM50pTqGPAOsRzo3PG67kRPTPL0ZK2hpQBRgBm/+AGuVg/QY9vcGs0KeUaxMG4Bw02gErcj1xVBBZEcDur5eOmkzIKvk1BNnZn0J7x+6LQ1S/pcItmyKBnTuBX99QohUDNf8aAjPNzQ7H3jUnfUKNrhAjKH7vv/quByp6zPdXLYpNFjk4NrwqJkWOIryPQQhPYAnYrrgqYx4cq3U/Hh5Yg==
+signature: v2:FspEdrp0x0aA5KBqHy0xWSotsKc5I5HixiYds23V7Pgwm+FunQ+QimrF0nu4zC2dMdg1NYqwG/rZSeitbLjarnPfxkXiTHis/wqJgb2ZcCklOl6+fCSJmFc+bkvWbvnsZInPwbbifk95CL2V3UPntW69COq7BvZU6A/5pWapi8M6ZSCnUAgMQrYCOWnVfDJemQTWh2foh6QC57bwm5NdtLkiWQsQgqymw1itgbquo/AVDfYiEsYWqP5LgvW5mCX3QVNou6D2mLRqRDbCnkeIVYetQhRxNq1rWYZWIRhKZg/2zeAF/HkkRSppKUdor8raC/gXKNkMM1o2EDfbhuHRRQ==
 subtype: python3
 system: true
 tags:
