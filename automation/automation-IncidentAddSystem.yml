@@ -1,42 +1,57 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: (default) a unique name that will be used in the investigation e.g.
     when installing an agent.
   name: name
+  supportedFeatures: []
   supportedModules: []
 - description: User name in the remote system.
   name: username
+  supportedFeatures: []
   supportedModules: []
 - description: (mandatory) Host IP address or network identifiable name.
   name: host
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: Workgroup or domain of the user.
   name: workgroup
+  supportedFeatures: []
   supportedModules: []
 - description: User password used to log in to the remote system (by default you will
     be prompted to enter the password once you hit enter, however you can type the
     password in the command line too. If you choose the latter password will be shown).
   name: password
   secret: true
+  supportedFeatures: []
   supportedModules: []
 - description: Choose credentials to apply to system (instead of username & password).
   name: credentialSet
+  supportedFeatures: []
   supportedModules: []
 - description: Choose non-standard SMB port (seldom used).
   name: dmbPort
+  supportedFeatures: []
   supportedModules: []
 - description: Choose non-standard SSH port (default is 22).
   name: sshPort
+  supportedFeatures: []
   supportedModules: []
 - description: OS of the remote system (windows/linux/OSX).
   name: os
+  supportedFeatures: []
   supportedModules: []
 - description: Choose amd64 for 64bit systems and i386 for 32bit systems.
   name: arch
+  supportedFeatures: []
   supportedModules: []
 - description: Engine to be used if required.
   name: engineName
+  supportedFeatures: []
   supportedModules: []
 comment: |
   Add a remote system (such as a desktop under investigation) to an investigation (this will allow you to install and agent on the system)
@@ -48,13 +63,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 deprecated: true
@@ -68,7 +84,7 @@ runonce: false
 script: |
   return executeCommand('AlertAddSystem', args)
 scripttarget: 0
-signature: VSpNaDC1RKEOth25MbY6mmI612ZrVPOPkLSksfUiU7Tfixa7oTqSIKJ8hPmpvBBQ7GW66Ba61/xNl1VZMOO5haPM/QXisGu5fC1AdidYcB1DGF2cO9affHXvq/+n16XOqAgRQjs5LcVr2KOQJdaE7KTyixOrsAcXoiWNPCFwqOAPlFNeoRar1qJXaOL0wMLxO5K+LXxYbWIMrcJFmfp+u3+fxwo3Pt74oRuB33j+3vDPChBz/SvJefhPgDqrhvWbe5wby364eUoCjm/UQIbg+E/0T/jr6zSiiJn7Rs6ZSQEjMtVt1P1P2N+4pOKisgQaIka2sLFqtfQioBxRJlHULg==
+signature: v2:CUDB4vGH+/wq/JO6ATZCXOz2/Etr/EJPuC556cU990soFqk9wVy2WQixDje2fbavzn6dS2WOJpzUzfDTonwuBi5wUAJ7aml7rwrdXkgKz3O0QsKn2GSf0xfOqpRUC99eqLespmPCC5ZsoP4ceuWiYXZMq6x68pRuRzTfax1UeTBL43yGbZaOqURVUwdSBYzyVyFGcgNihWCqopnot1eWA+poqkBimV/bwsfMdYGuOR6PJOGJswwrm4kXai4Z8FxRboeSqeRriHxPkobLSLr933+4RVkvtHc4hPq+Y4zChTctczF5KOIhHfC1y31Hc0JKozODtWsQnporNF8vYYkSbg==
 system: true
 tags:
 - management
