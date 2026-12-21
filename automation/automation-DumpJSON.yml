@@ -1,8 +1,13 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: The context path to the json object.
   name: key
   required: true
+  supportedFeatures: []
   supportedModules: []
 comment: Dumps a json from context key input, and returns a json object string result.
 commonfields:
@@ -13,16 +18,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -39,8 +45,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('DumpJSON', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
   import json
 
 
@@ -59,7 +65,7 @@ script: |
 
   register_module_line('DumpJSON', 'end', __line__())
 scripttarget: 0
-signature: lXG8QbQzUJv/elifo3IcK3v6Qyr8hdbtkYiHkC3FIt2rkG98JKSdEX7oryW+feUPPYt/Nf1k64QPExFDIyB6yQZV/D3hP17U6NYbjgKiuesYdJchh9dFqiNXGXbtMQpHoJJGXIw2UYH9WdI9iW7uMwgu6LuGtPY2pOUpfjNyv7vKT0blU/UPw/cMazuNLuBJvpj3MCaxz//S5e6OjR+By6Y/UgDl0JpAN6p24nvs4MC16KWrJk14jAaHMNDkgU74GktYaGZy5om14IYCsrjHN71rBWv4jGFF12F34oSWkiJNJTFHPUKwuDupWjI/uIuy6sW5SXrZsQLNcH9PCDzBbQ==
+signature: v2:q0D6n/ApqWqbBU/lbW/lhbuvQt+cE7XT40boGQZqhQQZBEzwQC90XBRSe22+uznqMNcwfX5JJZbuwSAL6qGP86Wy6gLqDbqkrzz9ydLW8wyOnRNmyF55gvVCNklDP1yqRLdqqMQfgt87zMTuyAXKOmFQzd/LxT0HCmWjlWkoZ/rImqGOnFV8zyu55PmRebM2opCBB2q3b+XNksd1US7Z5TZ/HYk0CZRCFVqTZu0EN93el2sHixB4k8Ww3OuvKBtXsMOS70HnoRpIGDce4oriLRz2b6lkd6mE4L8XlhTrg6THXyJ6sPaF+0DyAjTc6oXHUhUHw0MYmu48gbfkZT8BvQ==
 subtype: python3
 system: true
 tags:
