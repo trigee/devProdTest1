@@ -1,8 +1,13 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: A comma-separated list of CVEs to enrich.
   isArray: true
   name: cve_list
   required: true
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "false"
@@ -15,6 +20,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "false"
@@ -24,6 +30,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 - description: |
     A list of integration brands to run enrichment against.
@@ -34,6 +41,7 @@ args:
     To see the available brands for the `cve` command, run: `!ProvidesCommand command=cve`.
   isArray: true
   name: brands
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "false"
@@ -48,6 +56,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 comment: Script that dynamically calls the EnrichCVE managed script to avoid dependency
   conflicts between Base pack and managed content packs.
@@ -59,13 +68,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 8.14.0
     isoverridable: false
-    itemVersion: 1.42.22
+    itemVersion: 1.43.8
     packID: Base
     packName: Base
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 dockerimage: demisto/python3:3.12.13.7444307
@@ -146,8 +156,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('EnrichCVEV2', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.42.22'
-  demisto.debug('pack id = Base, pack version = 1.42.22')
+  CONSTANT_PACK_VERSION = '1.43.8'
+  demisto.debug('pack id = Base, pack version = 1.43.8')
 
 
 
@@ -165,7 +175,7 @@ script: |
 
   register_module_line('EnrichCVEV2', 'end', __line__())
 scripttarget: 0
-signature: LTGH5kktkDbQ37haOIzExQZHt4kIhLFz6/qKOx8QCZC0paZP7/HsB9ybeis8Ii+bK497cwK88Dk0eGLMf6bqhn0UIEYVGt9hu2CooYjEZFnRKQ4lZKNHDBdh167BoHUPEy+g3Bf0yCFJiZho8PktLMk9bdjg/3mmoa+7Ep0dAh3Et4TtP8KPFhgaJYKvUtRoNd9UYhVI1ge9nlwT1a3MAzaUrEJnkN/s9eH8x4mUzCDPBTF3y6Y/G8oSfWjMNSoitB8fUhwPjgDkrXrpSODYGajeEkFmNHqOsYSkUhnQgaZCUUn3coMFtVI15cRLf089Kx/SmMUHQXDzTRDh8MKlug==
+signature: v2:1hREtv891baeornUG3H+olw9d5dxul7yaCUUBIztGCZXg6/Q+QWfpTsNvr6JH6CoWxZV7897eVAzCoykCJGc0DcwLowsfXTfKXuxo3cabdFzR5DErnrKwoqKZEQmPJ81JoQaE/4Dle+HQ46NRsrJnAbevINxNFVRmYYGusG9MQPofDUXkJYa6yeXtcObiiYHIT/d5fIXaMqzX+VhZgDO0E2NN1e2qrhtUGz4hx+FmLDYhAnDQROejwR2ymtTOzgWkU22Yb+9GJLYl72aN/NLwjNrkhnB5bgsnmF2HOtRyd5gtkbs3ryStviBtY2oSkWAgj1RH50nA66cWbdFW96vJg==
 source: agentix
 subtype: python3
 system: true
