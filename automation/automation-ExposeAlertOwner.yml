@@ -1,3 +1,7 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 comment: Expose the alert owner into AlertOwner context key
 commonfields:
   id: ExposeAlertOwner
@@ -7,13 +11,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 enabled: true
@@ -34,7 +39,7 @@ restrictioncenter: {}
 runas: DBotWeakRole
 runonce: false
 script: |
-  // pack version: 1.22.52
+  // pack version: 1.22.83
   var owner = incidents[0].owner;
   owner = owner.replace(/\\/g,'\\\\');
   var users = executeCommand('getUsers', {});
@@ -46,7 +51,7 @@ script: |
       return 'Incident has no owner';
   }
 scripttarget: 0
-signature: SE07n2ucHb1OfUrb8iQH83MDq+ZAnDRcgOuTu/gz0wNjKlR2FzGEQ5XUIi9XsiLOB+B034X9J996cBZygthmfHYSmsyPqEUE5B66GCYn3fGmikNHKXe7xQt3WU4kNAPfm6E2uffM4vm8PjFqBql5e6hBjqZWHz4Rq2gk4KMZMlHco1r+AfsA6x2atHiF6oBYQJ+QJp63qddI9MDkICju6ZI0bU538lnWDRxfoIIoeDoCfsWrS+ZZW2ye9vdsqLQn936u/nce+nVllOEcCOH1qYH6YzBGGzfcJdNtNLbw5l8p/x/6xzf0HMNg80byGuioyffCoZ/jxiQ13aXNe6xMdw==
+signature: v2:UuR8TGCXM8lf82QHd/JrL/vnMTJyhwx6NWlsYmTpwm12l6+Zo3YwTmaZYKNjgQadDakaHefuq69dvKADiP44g5qr2qWTR21kNM21/zocniXhQFQKgoVD+LfbP56/jKZhn3B4mAWfadITxwDEcopXkEf2PgLMXjQQzFjGhcf74GotjVZfeI6ex5JaEy2XoLzkfKPpFCJRWg1JTU3H27cstCMVpTB987ecKSjnlwoIJAkfQXn2BlNxtEdFKYJdgKDF5MxTtQ9GTsCQDVpUO+RSM8qmbYtudfqTjJX+Ccy0X4GXA7MJcTkNA+fG4iVrEX2Ng+WvRt39aHn7wS7xkZfr8w==
 system: true
 tags:
 - Utility
