@@ -1,12 +1,18 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: The array to count it's size
   isArray: true
   name: array
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: The Context key to place result in, default is ArraySize
   name: contextKey
+  supportedFeatures: []
   supportedModules: []
 comment: Count an array size
 commonfields:
@@ -17,13 +23,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 enabled: true
@@ -38,7 +45,7 @@ restrictioncenter: {}
 runas: DBotWeakRole
 runonce: false
 script: |
-  // pack version: 1.22.52
+  // pack version: 1.22.83
   var arr = args.array;
   if (Array.isArray(arr)) {
       var key = 'ArraySize';
@@ -50,7 +57,7 @@ script: |
   }
   return 'Given input is not an array';
 scripttarget: 0
-signature: ol6M+MmngkK7nzphJez9VMvj6otwvld12OrgGYicsKY5XNgey3TAG9y8KSzQWI12j47a2lekUMPDdbYt6KFTMFFuzyUV9O4dm9CxcOzDEfL4fRlaGWH9NBaiiWi5c1sZ8idJqbA0gfECHalvO1JHyGrFnsZgOZf+U6KfYjUf/JlUGQ34tIce5mKW1SgDnXolGqwN/Tb0qg0humgCjuHv2CKVoAOqAIL8wXgnRjarjhbSOPX2KqXNx9Frk4SoIIaI36tLK5ZM6EmOzybtJJtgSe0SCJz4p1UMTMe9yK3jqNpDUbBlYeZRdimv1vT56eFbA0nYnEo8BlpcsVPMsZGQeg==
+signature: v2:4H0kV8BNMel9MkJ+YPIOmR4SViI/9pgGCkO2lvf56wXHT6yP9HmHiy13tC666XHmBQkF+UPjBLuJV0O8lPTNlf5IQ02Mh2Tpo9KIkyg6zw1HhjkHf9j1qyLJDPrVXOK3g+oapKjhdPvpCqA8dIIQIkMCHNZXyeCz7rQoU+MazGYs6twGv+7IHouZC8O5VAm8VPuvFc/gTeeeI72NOCnTZB3YDBhZAg1hWZAD+puft3dGbot161osn6f2PNDHXuzXSv4PbBMUS7kn/nj9GDpDguJloaiaFiSBJJns4/akAb+vVLH/oSpWn3H9c9N2+2guGOZR64Sb1hal1TsYT2BkLQ==
 system: true
 tags:
 - Utility
