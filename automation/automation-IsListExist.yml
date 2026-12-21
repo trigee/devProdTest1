@@ -1,6 +1,11 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: List name to check.
   name: listName
+  supportedFeatures: []
   supportedModules: []
 comment: Check if list exist in demisto lists.
 commonfields:
@@ -11,16 +16,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -34,8 +40,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('IsListExist', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
 
@@ -55,7 +61,7 @@ script: |
 
   register_module_line('IsListExist', 'end', __line__())
 scripttarget: 0
-signature: zuWD6n3+0vvsUvzn+NUqkyNfJKASB2HvnHU2s7mHqBWBiGT60urfaHQ1sSqoUqvb8WG2lB7kHEwxQ4ncWgaunYfey1t9AV7CSzB8w+qBzATiFBKgJ1tdAYT3WyewEhMvRvIwxI/0hOhedFYUqYILI9LtbMt1J7Zi3h+7w+iXliFUFOJR8BtTZXAaGOm2rLgCf12WsEFgwFbCyP3Cm+OvnAZOipEiOITyDc6E4uVORUt42X/ZY0DjzjQpW09hJMvbsQaA4pU1AGCjfb3ofRvdEIhf/APOI/6mRGmTe5JwEZf9BG/Gchfh9Qc0WIsTRG9ZmrNUi6pIi6FCmLXlYxhSQA==
+signature: v2:DSr0nzr3cFOEv8l2cyLbh1y2Q1oxH5ZPEFopP6uWW0Qy5z5fmwtNAqZqDG2YMJvbddG0fCg03Y0VswyCwBF9Bj4C+RU+0NfPOFEJb/8DWFBn0smtqujvj533tM3zqSQ4WtROSrQa1kpe1EjMxXwc2xqOQu19tyVfGvfvnkRsk0iHCBd7ijSdl1V5Tp3K173M6YTr4f+b5kdapETrn/N9Rxeb0wK32GXQqE0cx7VBkzq5XX2wJW+KZ33HtDZz+IG9eQ4f+z20BUYEimBF0ruRv6TDIOWSQ+vGMQ8oB6bRu1R/O3hdzbO+/Qkqx+2cvZoVGqemt/G4MI87e80jFXDl+Q==
 subtype: python3
 system: true
 tags:
