@@ -1,18 +1,25 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: output filename.
   name: fileName
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: Array to export.
   isArray: true
   name: csvArray
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: Array to hold the file headers in order.  Also excepts a comma separated
     list.
   isArray: true
   name: headers
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: UTF-8
@@ -21,6 +28,7 @@ args:
   predefined:
   - UTF-8
   - UTF-16-BOM
+  supportedFeatures: []
   supportedModules: []
 comment: Export given array to csv file.
 commonfields:
@@ -31,13 +39,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 enabled: true
@@ -49,7 +58,7 @@ restrictioncenter: {}
 runas: DBotWeakRole
 runonce: false
 script: |
-  // pack version: 1.22.52
+  // pack version: 1.22.83
   function valueToValidString(value) {
       if (typeof value === 'number' || typeof value === 'boolean' ) {
           value = value.toString();
@@ -164,7 +173,7 @@ script: |
       Contents: args.fileName
   };
 scripttarget: 0
-signature: nPaTGeSm44b2wif8UevRO5bH12Xb9QCMOX/Rk6KgAu2EzLlMKvRxuJK28Ghuy2yb3VG6TtVX8kVKm2/vWl9FM9UAzxO3cR+PyjnOLtLct0+vxOyerDGcSjgcsUgMBQunf0YZFGJlczrZv6RrgfjEJoAFQfnrbNIMrF/F7uTEGNUnYXsj1Im2gARt7xpJ9RlVeTpWOR0/gozJRB72XHInDdKuHmdajSNLSt9OozU4AJWCncD8mQYg+ouTaUbLkp+GDJlZcU8Ysc3HMC270YJvJLGTn2i1zAmgu4U1aFpG3FSgXAy7HJdh9N1cNsUC6sDDGatLljBYM0K00yFIyLeo5Q==
+signature: v2:NgL1lj2Ohq7KO50sn0PtFQEBldXtLbf5/3c0C7XpBkgw91i/4W+TAoIUOy9sA+JxFUX2u/5emioKqr5XWCrGtH2bKwn2/Sbv+THmD17HJH26u6nzpstKcBgOFuR7qNpH5IdJ+9WgvulU+IRwqwep4udS0iUjsCatMVx5LEcO6t7UwpYBM2nO/m3JoWBjcsNkds99WwpUh1sgHTAzYXolyrm+HQm/4fpjurz9efYTh1ihXdKq8XgT8lbjb8D6ZQtTDsSuX1YletjiyLOGgw5yLBkAkBCXzqWCTcGEfj2H0ZVUTnWV1qtUmag2szrbncozKoOsa3RwnLSDpk0VYPzY4g==
 system: true
 tags:
 - Utility
