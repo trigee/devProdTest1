@@ -1,7 +1,12 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: The incident type for which to return incident field names.
   name: incident_type
   required: true
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "false"
@@ -11,6 +16,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "false"
@@ -20,6 +26,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "false"
@@ -31,6 +38,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "true"
@@ -39,6 +47,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 comment: Returns the incident field names associated to the specified incident type.
 commonfields:
@@ -49,13 +58,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules:
     - agentix
     - cloud
@@ -68,7 +78,7 @@ dependson:
   must:
   - '|||core-api-get'
 deprecated: true
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -87,7 +97,7 @@ script: |-
 
   register_module_line('GetFieldsByIncidentType', 'end', __line__())
 scripttarget: 0
-signature: OGXPTrqjoYCm+q8fprnh7CzRI95fiPgAe2HASiS60rmOWZD7RSVora+I7DrXn59v3s6I9BcGQWnsSwDLwauMBRE5uGk8yDZ1SmNrV/TzBa8duHTzcyMBhoCe3Ul769dZsLWhPn0cDMGgdHvr0EXeeCxUCc8wv+bYaRzaYA/h3qNfJriOeVgdY6FP9srGLlum6uQZPypa5ttOLkne1yR3xh7pr5S6eHY9YJtySBRHwDf1kOWwuo6xureT/lLfMmCQFHmgWQg5oyAa+lute/0mXEtxMLpmuCh/VznK1RmQtgOa0bi1vTpUvBKMRE5Xcv3yhRm3xF3C+HU2JluJFoBeqw==
+signature: v2:vxIDJrFHpyAtjK5eflrfV6fbc849o5Wour17BspetCsfvjndm9otYadhrZwsX5buQndeMl6Bl6XUkQDftDZ9NuEKwM1wzgaI8OXudXNq6hayku5hLFzhxLYbbDmh+qYlHCNNlY8sFTRg7tQzJ7i9pfTMzogz0I75IkpD6Cx24MkB9A4Em3AXYVkWQsRKeYpNSq2bBfRKYGm9Y25P3hvI7+J4W46YOIjvi/c8OVP1WpT+FbbEBVEiGq4h0cXehdTmDrVdQCAfaCtpWOSWfM9hjDBdufMSYVEDkd6EA0uNXoUMrGMTK+p0PbVRRQWoISCqNzrhC8E9xcpXivFGIPN9kg==
 subtype: python3
 system: true
 tags: []
