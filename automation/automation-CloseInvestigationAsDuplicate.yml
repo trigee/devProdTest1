@@ -1,7 +1,12 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: Duplicate incident id.
   name: duplicateId
   required: true
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "false"
@@ -10,6 +15,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 comment: Close the current investigation as duplicate to other investigation.
 commonfields:
@@ -20,16 +26,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.14.13053055
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -43,8 +50,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('CloseInvestigationAsDuplicate', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
 
@@ -79,7 +86,7 @@ script: |
 
   register_module_line('CloseInvestigationAsDuplicate', 'end', __line__())
 scripttarget: 0
-signature: IFCbaSO/pJCtO2cDE+mYF5+JMV/Bn1L1PDmzGMpW+xB7241qpB3tHQ/o74KQxhKCnWsxl18y4A0DOMsynbCnWepGJaK8pjb6tATeTHCuuEQqX/JtGFu5wytlkb3vKT6pHhgDvj/7FT9jgyGvY0LhdIKg+RbtubP+mPsPMJv3q7YsweOL4+sTaiTo9JAtosKdWsdWjIvEHGpR3PyGfazTS1TrdBn8QIAyz3Bp7RbgTzcniCCa3bbQdl+FyExqytDfdPwW8ClTyd2AzWT5o0GUTxZs/Ej5qyvTEUzqdqsCyiwJhxHaoLq+PzIOVtlzIv9f8Eicu48iGKuKUdLiwl9U8w==
+signature: v2:OrPsVjbpbubdnUr0dkV4LrIkgSJQU7c1xNjsvPzUNS+456haNHLBT5MAyEDhU6C3g0wqm6bF3M+F3nXkeVC8awBr3CA0Apn6LgfZmJA/ggLEuKwnruRgFEoR77PDCXlbBly34E/Mtc5Qx6T00C3b3mAEhJGM2E/+4tbVD0EY+4XSmNhxE4XOMMD5HgAtYgHlADk68T08bK3vTR+LHWqqrLrZSncTZwzZnIaikIgfbJ0F9Fx0N61Vca8mctZ5l/COC1vnisH40htdjApoGmUm7NrGBXr1MDjhHH/6tVAKgWCU0FmkKPd0BkFwV3yhAKGZ6aJhhdti1korX39MfEjGmw==
 subtype: python3
 system: true
 tags:
