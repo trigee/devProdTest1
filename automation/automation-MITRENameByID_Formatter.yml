@@ -1,7 +1,12 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: The MITRE ATT&CK object ID.
   name: input
   required: true
+  supportedFeatures: []
   supportedModules: []
 comment: Get a MITRE ATT&CK object name by its ID. The script is using TIMs IOCs to
   find the correct name. (MITRE ATT&CK IOCs must exist in the Threat Intel data).
@@ -13,16 +18,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 6.10.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -36,8 +42,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('MITRENameByID_Formatter', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
 
@@ -119,7 +125,7 @@ script: |
 
   register_module_line('MITRENameByID_Formatter', 'end', __line__())
 scripttarget: 0
-signature: Z9/QrXt2ROx8QdYEsc816+EYrbsjct0PKynP6z1ILMNukiwzT8BeHeF5HeKKn9jLtTJwhqIoikQOolK0cS/hfqB5Gwd7CUF5miQgyHgvopQhCWemYEZ8/m6fSakTZRyzV2nSLs2p7ob17TuChYgIO6zEZswStMzAnAxed4a6D6BXDJaEPoIg2BvL9NIvHXHhjh9sR3sEWsJ7eenjmCR+Wv71JxGncZ5ls8WKqArS3i9AjA5gdYUhSy0Wkp+h9JEY09TUKPOWdSDVieov/hTP5Gu4FvVjzBnrIqRU/EkK52JZOHWYRPVccqFzWOUJgz4bak0k0Mt/ap/uNqCyLurNPg==
+signature: v2:sGgCBqjGkNzVTEVWKC5Aq/rk0qPuRGgYKQuU9OaPUTaXhRCGotf1MaLQAgVMN5V9x5Qj1KWG5SJdf5DAQMRqpU+lu6Vx1jd8tts+hLNe+sGZHRklNkaxjxWeh+U1SJ3wWsnlSS4igsDdbK1faygIPUM/5EW9MITIGqlAbObsWgSeP03M6wiYtcgAfRe7HSwBX6pRfbZ/M0Z7kxa7gWR4gj9/Vkabuh4yURny9+e35yr8zxW39W75L1CpsmWBJDWqsNCX6+jyIw9ana3iq4rdJvanC3+9aDnlz2UAAA1pZ3B+Vu3S6wqxP0AQJB+yJepHBr1iqFZLU6peMgty3rQPuA==
 subtype: python3
 system: true
 tags:
