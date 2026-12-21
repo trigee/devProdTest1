@@ -1,11 +1,17 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: The valid xml to convert to json format.
   name: xml
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: The context Key to push json result to.
   name: contextKey
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "True"
@@ -14,6 +20,7 @@ args:
   predefined:
   - "True"
   - "False"
+  supportedFeatures: []
   supportedModules: []
 comment: Converts XML string to JSON format
 commonfields:
@@ -24,13 +31,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 enabled: true
@@ -42,7 +50,7 @@ restrictioncenter: {}
 runas: DBotWeakRole
 runonce: false
 script: |
-  // pack version: 1.22.52
+  // pack version: 1.22.83
   var xmlJson = x2j(args.xml);
   try {
     xmlJson = JSON.parse(xmlJson);
@@ -55,7 +63,7 @@ script: |
       return xmlJson;
   }
 scripttarget: 0
-signature: XUxRN18qUmeENeMCmQ/0QF3Lm7SHQRGNGX3dNYv+BAEuslxbbwsJistDQqn5hHCedwHHVL3ZBXpDXMIsAjF2xHcF7fCS4KZIoimy8mgx6LMkaZ92Xa0lLG4AGPyLp0qT/yJwkhQlmL1TjotFX8qzDJyg9x/+L2bLw1neZP3V/OH1uGIyqp32l/IJIsFWsoXsvuwl4L7Dh/mes5bMrXYGXeHfksH2FTa+wsQBWIkfxF9YdPyS5uxNAXjghE4uWJD+x6+5kaAeXZ71RNC0gpIerQ3UzKhJlSm4WuUo2zoQkfrYco+RY1+ffrJmJctCy4VEdZ6Qok4COihuCRPAj6WCZw==
+signature: v2:ksZGQnJGgxQoDhvFk8gXxVHYuKIyaVZCkm12npRItEyoCswG+h+EWHOdnGQjVa7trGCgbH7Z88Za83eBl2QkvOmHSDf5izY+RVF3Oq1WKUMA0/CSrBYeMRiLpxoF3sIgYl+GlcFZO/0su1KDInpdQ/ZdIZsI6UAev1OSjZlxse2gpQxWm9SHxOqBRX01c60ppePN6CcMtwegibXfb86rbGnyDsp7AvxHAgtFHPHBVAcHsVVdxrB9lnriVyzgiqy1uugDh9oJDqYNOUP+0CLQwB0EqwTCzyR4/WwJ4lNoL0nD0DolPAjVDU6oouDATh8PQYIysHuALZJKlNugyfo7Xg==
 system: true
 tags:
 - Utility
