@@ -1,26 +1,36 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: get file entry from file name.
   name: pcapFileName
+  supportedFeatures: []
   supportedModules: []
 - default: true
   description: File entry from the WarRoom.
   name: entryID
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "50"
   description: Limit the output of the capture file output's flows (starts from 0).
   name: limit
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "0"
   description: Index of where to output flows (starts from 0).
   name: start
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "512"
   description: Limit the HttpFileData field (in bytes).
   name: limitData
+  supportedFeatures: []
   supportedModules: []
 - description: The allowed content types to display, separated with comma, uses startswith
     to find a match (ie text,image will display text\html, and image\png).
   name: allowedContentTypes
+  supportedFeatures: []
   supportedModules: []
 comment: Allows to parse and extract http flows (requests & responses) from a pcap/pcapng
   file.
@@ -32,16 +42,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/pcap-http-extractor:1.0.0.11195141
+dockerimage: demisto/pcap-http-extractor:1.0.0.14169403
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -92,8 +103,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('PcapHTTPExtractor', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
   import re
   import sys
   import traceback
@@ -516,7 +527,7 @@ script: |
 
   register_module_line('PcapHTTPExtractor', 'end', __line__())
 scripttarget: 0
-signature: XKORm4atDZ2Xpc6EMh6aK9Elc2M19luel+Yx7k6ZtyAG/imdBTglHKF+qBxusHP7dZIq4J0B3BvNeS3yfH93l/Z1ooFUWtRmpKeGeZP7thTO/yo2BuYTlwsUuTIB5QsQdrs2AxrLMqaYh3KPYXvj3bNiBW5Z3bb/3JfaoeCt4fo7omEGa9vz1pv/+Ux0L2sBmgDiLm5M94mWhkXuPEdtTQBQ9eOoVzNc6UGX0kfwgVwaAvyn68daYvPNbSaWHNrevToitnEOJUiJGj1s7fDP69XDEgAX9dymRTmodEHXl4NuDmi5gu5jTlm4hMEGBJDtY6U8qFWw08Eqzo0uP/KVNg==
+signature: v2:G3aq6DsPSsUMCfOO67tl0VComR7HNQ5X5Lbpje02HVXUZ6QY9nDrv7RBNUOno4N71Xw4XAu11PGM34S9lp3NR9VSTgzSyHsMtyYHMVMeyefmIuc2SrwotLMkwmwhn7xPnJ2hS16dKDqxs/P9BFDRBov+4R6D7ls54lhFWmpHFI8l3g5bJxtH/1i0chY7yCjt0hoMAH5FC8dcCxtyXHMqXx2gQ6rqUmO23VXrZ/WbVpd2FZgwc6QhSjHKAE7em6tTUSlAu1mpV3iqOdoWPIHjSfXViMse9Nvz57CRn4WoFPmB7JK9IVnEKJTYfYrM4Gkqv3azn16mmA7JoQJqLFNAaQ==
 subtype: python3
 system: true
 tags:
