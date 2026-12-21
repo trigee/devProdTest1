@@ -1,8 +1,13 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: Email address to look up.
   name: email
   required: true
+  supportedFeatures: []
   supportedModules: []
 comment: A context script for Email entities.
 commonfields:
@@ -13,16 +18,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -36,8 +42,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('EmailReputation', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
 
@@ -61,7 +67,7 @@ script: |
 
   register_module_line('EmailReputation', 'end', __line__())
 scripttarget: 0
-signature: 03LwlRMmcvukm+DVl/ZsuR7m5ZSc9GURPlp8mkW1QmHi2nYOTX37LwvBqIcXV4DLqC3U9KvrwcNQqEL+PbKz59NDm6OF6oATKnXEwKAOIVPyYkKNsFGw1E5zJRW5pXf7wuJhU0Ne54ZbB0ZicUmcw3NLfkpZtvUH/JyfxakvK2PuULVywGCDcxqZ4ieMD/JAmXRCyTDzAgMLZ/nVrEM83mOADq0ZVprTXjdD9HeB8g9jHJm8Gc6tFhTqZH/kr9YOcjyTi7jUyMq7EipcWJVJYe1PTPeYq4UPU+QZQGcPk+/nm90Nk9AJJd8xzdsrGmJHy8suBWizO7bqEtv5tmDExw==
+signature: v2:LNdLXWDwlFAoQyC4PJD9qEPJdEzdl271v33pkh1HrVKEwZg+Yo0wIEgxCzti2GxIhof3EGDhS5mtR9gP2QUJ+fy5TkclrZwlWuaCWd3gFutdUkQKMdmixy5bX6+bRUAI1dbABOs/sns2v4NlcOpPnxtGq7zsR3H9fQEXwILRL3el0R+lkzwbORn1t/mMF6eJGwTF73LVEpeZTMLHzvXyuSPPULRE6WsSIZSYs1PATAlf05Eh7WgqYVqQ9r8zTZCLtEgEULLwIuTqh/uiv14pPa0uFqIzyTXPQy/TnCZbbyMtobLsk2IYf/HVWaoOy8/PxLXeiz2UGSYma6wmMlCDtg==
 subtype: python3
 system: true
 tags:
