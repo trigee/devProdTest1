@@ -1,90 +1,116 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: A comma-separated list of incident IDs by which to filter the results.
   isArray: true
   name: id
+  supportedFeatures: []
   supportedModules: []
 - description: A comma-separated list of incident names by which to filter the results.
   isArray: true
   name: name
+  supportedFeatures: []
   supportedModules: []
 - description: 'A comma-separated list of incident statuses by which to filter the
     results. For example: assigned.'
   isArray: true
   name: status
+  supportedFeatures: []
   supportedModules: []
 - description: 'A comma-separated list of incident statuses to exclude from the results.  For
     example: assigned.'
   isArray: true
   name: notstatus
+  supportedFeatures: []
   supportedModules: []
 - description: A comma-separated list of incident close reasons by which to filter
     the results.
   isArray: true
   name: reason
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: 30 days ago
   description: Filter by from date (e.g. "3 days ago" or 2006-01-02T15:04:05+07:00
     or 2006-01-02T15:04:05Z), default is "30 days ago".
   name: fromdate
+  supportedFeatures: []
   supportedModules: []
 - description: Filter by to date (e.g. "3 days ago" or 2006-01-02T15:04:05+07:00 or
     2006-01-02T15:04:05Z).
   name: todate
+  supportedFeatures: []
   supportedModules: []
 - description: Filter by from close date (e.g. 2006-01-02T15:04:05+07:00 or 2006-01-02T15:04:05Z).
   name: fromclosedate
+  supportedFeatures: []
   supportedModules: []
 - description: Filter by to close date (e.g. 2006-01-02T15:04:05+07:00 or 2006-01-02T15:04:05Z).
   name: toclosedate
+  supportedFeatures: []
   supportedModules: []
 - description: Filter by from due date (e.g. 2006-01-02T15:04:05+07:00 or 2006-01-02T15:04:05Z).
   name: fromduedate
+  supportedFeatures: []
   supportedModules: []
 - description: Filter by to due date (e.g. 2006-01-02T15:04:05+07:00 or 2006-01-02T15:04:05Z).
   name: toduedate
+  supportedFeatures: []
   supportedModules: []
 - description: Filter by Severity.
   isArray: true
   name: level
+  supportedFeatures: []
   supportedModules: []
 - description: Filter by incident owners.
   isArray: true
   name: owner
+  supportedFeatures: []
   supportedModules: []
 - description: Filter by incident details.
   name: details
+  supportedFeatures: []
   supportedModules: []
 - description: Filter by incident type.
   isArray: true
   name: type
+  supportedFeatures: []
   supportedModules: []
 - description: Use free form query (use Lucene syntax) as filter. All other filters
     will be ignored when this filter is used.
   name: query
+  supportedFeatures: []
   supportedModules: []
 - description: Filter by the page number.
   name: page
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "0"
   description: |-
     The number of events to return from the alert JSON. The default is 0, which returns all events.
     Note that the count is from the head of the list, regardless of event time or other properties.
   name: trimevents
+  supportedFeatures: []
   supportedModules: []
 - description: Number of incidents per page (per fetch).
   name: size
+  supportedFeatures: []
   supportedModules: []
 - description: Sort in format of field.asc,field.desc,...
   name: sort
+  supportedFeatures: []
   supportedModules: []
 - description: If provided, the value of this argument will be set under the searchResultsLabel
     context key for each incident found.
   name: searchresultslabel
+  supportedFeatures: []
   supportedModules: []
 - description: 'A comma seperated list of fields to return to the context, (default:
     id,name,type,severity,status,owner,created,closed).'
   name: add_fields_to_context
+  supportedFeatures: []
   supportedModules: []
 comment: "Searches Cortex Incidents and returnrs the most relevant fields. Default
   search range is the last 30 days, if you want to change this, use the fromDate argument.
@@ -101,13 +127,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 6.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 deprecated: true
@@ -158,7 +185,7 @@ script: |-
 
   register_module_line('SearchIncidentsSummary', 'end', __line__())
 scripttarget: 0
-signature: 0C7JB3Of2EzR1N6+A2nReluzy2cP1KCZZB7JlgZkXTvKMDiwOSH009qLLbXHpW6ZR8ViG1FjYcrQI+7dbPXlUT+LsTVpyqUqQ5tEx5FeBuI5iAhJT0IfDf5NKrMae0kfp2hxfEHyKdeZSA5wP9sDJWAUVFhMsNxLmv+XKMTMgTzIp71XOkANxyt201K5LsjYguvp/8kbtQQz8Do5538szbsA4UDA9GHkjuxoIggAaDuVnC2b69t6tqw3lh5o6hhB5TyVFkcz4eRvA3Bafu365/wTNGZ69XFSqUzE9DbD+NAEXw+nsZiikr1PV7TF/bKH8Bg8er/NtFXr67bqztcT7w==
+signature: v2:uXon5oYb3kohxT52IPwnOvwDbvYT1VeZeDJ/HsXaouUB+AiSTf0iGFkUFrXybBv9/Td/TZvyubBWshpTCnzuZrq4nsKj2EsO6mgYwbko4am44L9AHMqcQ6QOZwtvwL/iEaOGgbqrYbFFsa4+TEd+4bRw0LKWfPH2uYO6RXmO2G5zRFL0AyMhyur9fFe2VnrJz7VWMQIHRq1YgC1uR8PKCzBIqBcXdDTJjZPyOi042/bdMJB4VxERjJ+2z4XQeloS+IFg+/5KrzEBNC+2vGfzQPJ/ZNNPG/TKEfUSWE2/sIx5kv/nTHS6cLPrp1MBSh75nwsUzC3/jwHGTWS8NLw0vA==
 subtype: python3
 system: true
 tags:
