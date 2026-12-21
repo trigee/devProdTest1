@@ -1,12 +1,18 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: Entries with the given tag will be marked as evidence.
   name: tag
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: Description for the Evidence item.
   name: description
   required: true
+  supportedFeatures: []
   supportedModules: []
 comment: Mark entries as evidence if they are tagged with given tag.
 commonfields:
@@ -17,16 +23,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 6.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.14.13053055
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -40,8 +47,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('MarkAsEvidenceByTag', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
 
@@ -70,7 +77,7 @@ script: |
 
   register_module_line('MarkAsEvidenceByTag', 'end', __line__())
 scripttarget: 0
-signature: oGH7qHS3hTDdumpKMmYdz7Rd5TpQ6C7sUa1htB0V0UsJqU+UuCuhwa1w2HQjOES79hhZUQ6v6PW52ivVI+IyQAdW4IjLzcvNDXR2ua4s9yKC2/rdmc1Fjtc4uiRmVeHesMCvvDjFk9StRAzBIplh5o9UxUAo3G6sPnL/evnAOWnbM/bpqERhb33HBfse2U2lLAX3VEfzR3lJFa9395O+L9nYw3CIBa6yB+/mb0AYri++3yNqNsLcuieIAfs9DQu0EsaLTafOJflNdltUzenpvvdVOFtav8JciHuAPMDXeHoR15/l0nkAMp6IPLbkVBToaTlk9J8EHzVUUFkP5ASD5g==
+signature: v2:RXUKRs35XqirKgwMETBYnp7snS+KrR1F7oawME9tvoibngleIAr/3+ZcQci+81aphTnCEuffYQWiO2Aje7cDbxoKsmWRz/96/63Sav4IGkBpUMKk/stK0u/94TkaGBqchCPE3Gxwv6uT8C4++dJWgNGg8BCUBGRP+cBHvr6biHddLOeTpbcyxSWZtXLM7e5lCcQw95bGLf+kvC6nDl/ZBYNpq+/UeJwpQ4M2PqPPmkVDdIHAvPh5iUDhn6sm+Hb0M01GrshChhUlZObQIODTspGnJ/h5QSpWukGDVOjFnOy3fsztStNIq8kj3hfZtnx9gjEolH5mdAUZEP7F5PYVlA==
 subtype: python3
 system: true
 tags:
