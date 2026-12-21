@@ -1,3 +1,7 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - auto: PREDEFINED
   defaultValue: original
@@ -7,16 +11,20 @@ args:
   - grayscale
   - sharpened
   - original
+  supportedFeatures: []
   supportedModules: []
 - description: 'The desired width for resizing the image to. For example: image_resize_width=500.'
   name: image_resize_width
+  supportedFeatures: []
   supportedModules: []
 - description: 'The desired height for resizing the image to. For example: image_resize_height=1000.'
   name: image_resize_height
+  supportedFeatures: []
   supportedModules: []
 - description: The entryID of the file to process.
   name: file_entry_id
   required: true
+  supportedFeatures: []
   supportedModules: []
 comment: This script pre-processes (resizes, sharpens, and grayscales) an image file
   from context, given an entry_id.
@@ -28,16 +36,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 6.9.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/processing-image-file:1.0.0.11193239
+dockerimage: demisto/processing-image-file:1.0.0.14169403
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -55,8 +64,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('PreProcessImage', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
   import io
 
   import cv2  # noqa: F401
@@ -163,7 +172,7 @@ script: |
 
   register_module_line('PreProcessImage', 'end', __line__())
 scripttarget: 0
-signature: WqIV4MH9gkC4niSGXUJw8OQmdAQrlvVODs0LU78iDb7cY6vJsfeZ15L8QJpmL8uPvpjdn/TDc/whgZLmZuc5t6g8YgcGutKHcIRiEkFwezpyKDtO8d3y5Ddcv0WHT+Q5XtDYBq7UzJAVYKqMjmfQ9laASo53B7zeEfgWh+/aQVFVBCBabNbp+3j5AxP9IiHFSjtmgehT1vrUHBZrLdwK5cpybbi0FJ6EjqL2+aFaffGEf5GXCvI7FT2Z8sdVTt9Pz3k4zBrPz+3cPnVjAg8JGSfvs/h0GJbZ+rMAxHYVoglFTuZarBoMnUjZ2+oqp7b8DKgNmcJoN3pgVCgf2OWeNA==
+signature: v2:TZtqw10WI0smTT1srzfp8OouhdiX+ftB2lFIVM2aXf+JGJRN7oj2+0palp0OPhzzcXMBJS7M00hyddCiDrqxsh5E+w3La+CSwqXmG+oEF6wm4ODz1PVvzfjQe3tbOEU5BHvtl5oElPF0D9wmvjLMKxEHrEv8e3ezlPHhvzuMVTIRrxFFiC+0TiG1m1RC3C231i0sbAaDnO8WVEiLWocCPsieYdU82CH9p7aBs5fz9XvpN3cJBu50hhsSSRDCavqx6G+NPEUPh0iJzmUYWkcxO/N/CyEJdVcFJY/YLVS1nlW8LBG9yKVNyBgWnZCoHjCB3RmERud3nr5kU6405rNMtA==
 subtype: python3
 system: true
 tags: []
