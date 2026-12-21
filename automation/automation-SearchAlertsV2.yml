@@ -1,93 +1,119 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: A comma-separated list of alert IDs by which to filter the results.
   isArray: true
   name: id
+  supportedFeatures: []
   supportedModules: []
 - description: A comma-separated list of alert names by which to filter the results.
   isArray: true
   name: name
+  supportedFeatures: []
   supportedModules: []
 - description: 'A comma-separated list of alert statuses by which to filter the results.
     For example: assigned.'
   isArray: true
   name: status
+  supportedFeatures: []
   supportedModules: []
 - description: 'A comma-separated list of alert statuses to exclude from the results.  For
     example: assigned.'
   isArray: true
   name: notstatus
+  supportedFeatures: []
   supportedModules: []
 - description: A comma-separated list of alert close reasons by which to filter the
     results.
   isArray: true
   name: reason
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: 35 days ago
   description: Filter by from date (e.g. "3 days ago" or 2006-01-02T15:04:05+07:00
     or 2006-01-02T15:04:05Z). (Low severity issues will only be returned if fromdate
     is set to less than 30 days ago on platform).
   name: fromdate
+  supportedFeatures: []
   supportedModules: []
 - description: Filter by to date (e.g. "3 days ago" or 2006-01-02T15:04:05+07:00 or
     2006-01-02T15:04:05Z).
   name: todate
+  supportedFeatures: []
   supportedModules: []
 - description: Filter by from close date (e.g. 2006-01-02T15:04:05+07:00 or 2006-01-02T15:04:05Z).
   name: fromclosedate
+  supportedFeatures: []
   supportedModules: []
 - description: Filter by to close date (e.g. 2006-01-02T15:04:05+07:00 or 2006-01-02T15:04:05Z).
   name: toclosedate
+  supportedFeatures: []
   supportedModules: []
 - description: Filter by from due date (e.g. 2006-01-02T15:04:05+07:00 or 2006-01-02T15:04:05Z).
   name: fromduedate
+  supportedFeatures: []
   supportedModules: []
 - description: Filter by to due date (e.g. 2006-01-02T15:04:05+07:00 or 2006-01-02T15:04:05Z).
   name: toduedate
+  supportedFeatures: []
   supportedModules: []
 - description: Filter by Severity.
   isArray: true
   name: level
+  supportedFeatures: []
   supportedModules: []
 - description: Filter by alert owners.
   isArray: true
   name: owner
+  supportedFeatures: []
   supportedModules: []
 - description: Filter by alert details.
   name: details
+  supportedFeatures: []
   supportedModules: []
 - description: Filter by alert type.
   isArray: true
   name: type
+  supportedFeatures: []
   supportedModules: []
 - description: Use free form query (use Lucene syntax) as filter. All other filters
     will be ignored when this filter is used.
   name: query
+  supportedFeatures: []
   supportedModules: []
 - deprecated: true
   description: Filter by the page number.
   name: page
+  supportedFeatures: []
   supportedModules: []
 - description: |-
     The number of events to return from the alert JSON. The default is 0, which returns all events.
     Note that the count is from the head of the list, regardless of event time or other properties.
   hidden: true
   name: trimevents
+  supportedFeatures: []
   supportedModules: []
 - deprecated: true
   description: Number of alerts per page (per fetch).
   name: size
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "100"
   description: The maximum number of alerts to be returned.
   name: limit
+  supportedFeatures: []
   supportedModules: []
 - description: Sort in format of field.asc,field.desc,...
   name: sort
+  supportedFeatures: []
   supportedModules: []
 - description: If provided, the value of this argument will be set under the searchResultsLabel
     context key for each alert found.
   name: searchresultslabel
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   description: If enabled runs a summarized version of this script. Disables auto-extract,
@@ -98,6 +124,7 @@ args:
   predefined:
   - "false"
   - "true"
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "false"
@@ -113,10 +140,12 @@ args:
   predefined:
   - "false"
   - "true"
+  supportedFeatures: []
   supportedModules: []
 - description: A comma seperated list of fields to add to context when using summarized
     version, (default- id,name,type,severity,status,owner,created,closed).
   name: add_fields_to_summarize_context
+  supportedFeatures: []
   supportedModules: []
 comment: "Searches Demisto alerts. A summarized version of this scrips is available
   with the summarizedversion argument.\n\nThis automation runs using the default Limited
@@ -132,16 +161,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -195,8 +225,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('SearchAlertsV2', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
   from enum import Enum
 
 
@@ -487,7 +517,7 @@ script: |
 
   register_module_line('SearchAlertsV2', 'end', __line__())
 scripttarget: 0
-signature: oWuBzthIOYwSM3J3Wt77QLYvNU/qVPVDa9IjSjeDUGKQe69VLeT+hJyCEX7oJOAsUOzdiN9AjKjGqOyh4+hCjWQB3NYsh+JXr7ZW6v9LfD5xIgWVLi2VvbZIbUTjjfWwTZqdNS/8bQooIYt6qm0dmUCwKybzxtflNdSqNFkmlGVLCGMplMX+vVuZ4OuX3b1fRoAujy8PefNgqbAehPXaXl3MhaoUrc/Tub2wj2QGBgGvhGUdyfv1EwaxuAI5bB9RFsIkpZ+WfxvAnkygrsaxRbp4WZBvd+A77dRZDk4tRos6QgakOwktP28TbwfB4yQXPySBolcAgdAOMcfTXsc9+Q==
+signature: v2:hn5jpPfmebOUlicBNVDa1SwVifmYMxX7uN9rHTDmqIQs/uW/4DIJ/hnevgfBuDvoC1VjCOK5pqE024//D9CUCLKqQKOytvQYYHtgAWgomLYNsGplivfumOhdTZFvGltiRRQbuonzVGTOKIivWn3B5cVgKeu/H7evA3iSKXCGaOJCczJQU4Sy6MlhdJFITddwD0U8sHXUIqTEEgqEY0m+2w2CliX3yICkasCsdMA/Edmf6chEul861tb5cwRexPMEbmaYj8OGbYkJRYJrH3AwSF2mbXem+VjN+u1lWu9W3OEs7TltIG2J4o8MRPV6z44bsgRPDOL8jThXT/No1xab7w==
 subtype: python3
 system: true
 tags:
