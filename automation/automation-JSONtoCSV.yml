@@ -1,16 +1,23 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: Entry id of json.
   isArray: true
   name: entryid
   required: true
+  supportedFeatures: []
   supportedModules: []
 - default: true
   defaultValue: '|'
   description: CSV Delimiter.
   name: delimiter
+  supportedFeatures: []
   supportedModules: []
 - description: If provided will output CSV to file. Default output is to War Room.
   name: filename
+  supportedFeatures: []
   supportedModules: []
 comment: Convert a JSON War Room output via EntryID to a CSV file.
 commonfields:
@@ -21,16 +28,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -57,8 +65,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('JSONtoCSV', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
   import csv
   import io
   import sys
@@ -135,7 +143,7 @@ script: |
 
   register_module_line('JSONtoCSV', 'end', __line__())
 scripttarget: 0
-signature: EcortxUo3HHJYb8pJL2mU4Fwa0WL/8JN5PdjZlYMd5xsvmmuJm3NpiGBZMkWsAcS4jbzQRJQrqPD9cIxNUr5ZDchOgi8kWbNvBzUhtbEvbSW/0k8nZ3IUnuObfNjx/pUn8qlokjzGa+y1aBecu80TrV2uEpJMyLTgzsTfneLc8kmb5Tkg0TbNfjCR/GFLifqexxO+ahXmriOQ6aocq1GB9QMBjLtNN6u3XfwonSrol6DAs7VSFcGvhC3XW7FOuw1xRcxFjlCSNJNlB9hGudlFzyy8sKs7lfIDX6RGzm3FKVVhFWjjHEmfibKMh/A4NxMSJXp+RCCUI+/6itE5mCXRQ==
+signature: v2:Fk+mF0Mf8PXGWAXvKfmwtt91cM5BtmPT/8amcDVdNGefUxa1X7rRuwHoHzgvqOkq+1faKiGRrTejw2DroQ19d0Bd1DrK4e/zceNhu/rEwOhljmm77LlHL55TBGEKS8tOS957cNT3vDVDYpOdFLpBIbqqLEERd0UL74OqbgZpMmtFVsWF5m45itLbAjO4Zg0mbXPF45or/bWixU8x2Gqqrm8Ro/ipEMMf+YvvStO25ds7J1p6bmZdmjieWDy7UtiFriGBB/QEYM3F4OYqgySCh96RtdFIfZwZFQV+bytq4f+A/JiVMMfoH2TzkXeYouMsdShkkQZYpsH8q255CGj/Rw==
 subtype: python3
 system: true
 tags: []
