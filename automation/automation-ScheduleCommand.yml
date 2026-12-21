@@ -1,22 +1,31 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: The command to schedule
   name: command
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: The scheduled time to run
   name: cron
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: When should we end the schedule. Will be only relevant if times is
     not provided. Optional. Format is 'Mon, 02 Jan 2006 15:04:05 MST'
   name: endDate
+  supportedFeatures: []
   supportedModules: []
 - description: The number of times to run. Optional.
   name: times
+  supportedFeatures: []
   supportedModules: []
 - description: The GUID of the scheduled entry that runs the polling command.
   name: scheduledEntryGuid
+  supportedFeatures: []
   supportedModules: []
 comment: Schedule a command to run inside the war room at a future time (once or reoccurring)
 commonfields:
@@ -27,13 +36,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 engineinfo: {}
@@ -44,10 +54,10 @@ restrictioncenter: {}
 runas: DBotWeakRole
 runonce: false
 script: |
-  // pack version: 1.22.52
+  // pack version: 1.22.83
   return executeCommand("scheduleEntry", args);
 scripttarget: 0
-signature: YwaKCHj/TjkZ/PQqv7P1SFb9kGtmE/Ph7qZ0+UJyHs8kojdwKgCDGctIbTr47IKaaBRa9Ij/NecK8CnkTgMVnTaJ9W4g8HScIJZCQclKXXZgBbdYUtcho0GT/jgakxUW3ptseSZD1HJgJicva6t7OW5alHp4FXbxqYogFnCzrkTY3dW8U8rFIuXUSCxEIutLrEb4Io+nFUCBNFfOmmYlXrIVuAuWsdeT0PFGuwqIOunVDd1XrF/sbizmnawN4k03S8ABF/G/51YURrle3nLhhQxKdijo3byqmnLJpsYgfbYlCnUU0/sJTCi68l85pMQmeVDzJUf92VqrilHKsXWs9g==
+signature: v2:rseBzPPxipab9Red2ZGoxPsP17WGAEK0gfs6eMtljjhFtSWeQrmfaBWICJllQwzytDZCFSZ1yz/176uBXn7k3NRTlBtlzj5KtjN5KMqCnQE2akznMwRBoSL9Hso+7Mykkp75YHC6pI0Yz8+XRfjOF36+hQ3latvVZ2uFodbdHPoglg0HjhZMrznvTqARZYriUVS24/YoUArOYI4XX5T+u72m+ZUWef2nxehHYnuZhtvvlPMhNFuKZfmADWUEhoTuNr92MYGrrnALwy/XT77N/8KUSyE5LtCfxpDLLuD2j+VTGk+zVd0f4/6vlDbKxq3NK6Y/u8joxbgvrSc1+eHAOA==
 system: true
 tags:
 - Utility
