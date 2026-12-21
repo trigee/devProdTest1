@@ -1,8 +1,13 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: The value to check if exists - can handle arrays as well
   isArray: true
   name: value
+  supportedFeatures: []
   supportedModules: []
 comment: Check if a given value exists in the context. Will return 'no' for empty
   empty arrays. To be used mostly with DQ and selectors.
@@ -14,13 +19,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 enabled: true
@@ -37,7 +43,7 @@ restrictioncenter: {}
 runas: DBotWeakRole
 runonce: false
 script: |
-  // pack version: 1.22.52
+  // pack version: 1.22.83
   if (args.value) {
       if (Array.isArray(args.value)) {
           return args.value.length > 0 ? 'yes' : 'no';
@@ -46,7 +52,7 @@ script: |
   }
   return 'no';
 scripttarget: 0
-signature: nctlNNeyi1Yt3NYwl+AozLv4/dFSmIeiMzgTowBlCIiiqlN3j2fQWyrYHCG866tUnZHkaulInv0H4bHsORkGO7gG6gd5GoXoA4jmN0PfeSvMhWLP8wtoXZhfrcpjBQRPrmjpwpE9pzRVK+3bXmPqUshcvHBU5tslMx22DiS8KXSJIkGch2LKzHUujfalCM8WCNzes5Zq2xWoIqV7+saYj35Aba6A7TxjYoAC2j4Lfy6gzSGR/yDNMYAr664Gh0l2mWuMfbA++aVdGhvlX4BZbXvCsONTUQKg4S3kRKspyyG6Vpe7KoSLf1awfPvo5t2vCSkt4Nd+EocTiw4NuDQa9w==
+signature: v2:AUUvcBhClmAbJ3XfEuH/PXZPFsBm8YpE8hdWM8qacwPqDXVxrUUKT0LImbskpRuHX5lMJbmy+OrVGIKdgS9gTpcWWXxMOWWPS+epO19lYFtn3BY/EJDaCveYyF3EgWyXAzKRLjIgTCXYG15yPZfDteqr8b8VkA/45OmYTE/4FMmF8PUxw8IRaXVymBt5DipXrkVjMFEbR5eJ03qbKoqhhYE/JuLMUDgulnGHtWME4eg3a09O/p3O6Mqxb9rDb338YzSnhY7XYD1/GbN17941Xdi7tSjfWcmsTfkLAB1XWxVlPGE1OoEbglnooRiZ9LqKW2fx2UdLSvRx/lNvOsetUg==
 system: true
 tags:
 - Utility
