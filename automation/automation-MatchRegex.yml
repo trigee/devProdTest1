@@ -1,22 +1,31 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: The text date from which to extract thee regex.
   name: data
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: The regex to match and extract.
   name: regex
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: The matching group to return (if not provided the full match will be
     returned), group value should start at 1
   name: group
+  supportedFeatures: []
   supportedModules: []
 - description: The context key to populate with the result.
   name: contextKey
+  supportedFeatures: []
   supportedModules: []
 - description: The regex flags to match. Default is -gim.
   name: flags
+  supportedFeatures: []
   supportedModules: []
 comment: Deprecated. Use the **MatchRegexV2** script instead.
 commonfields:
@@ -27,13 +36,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 deprecated: true
@@ -50,7 +60,7 @@ restrictioncenter: {}
 runas: DBotWeakRole
 runonce: false
 script: |
-  // pack version: 1.22.52
+  // pack version: 1.22.83
   var data = (typeof args.data) === 'string' ? args.data : JSON.stringify(args.data);
   var flags = args.flags ? args.flags : 'gim';
   var r = new RegExp(args.regex, flags);
@@ -85,7 +95,7 @@ script: |
     return {Type: entryTypes.note, Contents: 'Regex does not match', ContentsFormat: formats.text};
   }
 scripttarget: 0
-signature: OzM6z0DENRvMe040oP0vCUR8lhRnFZOI1dx8J5Yki13imyUlceVinTuZmtdUILUxgASqTe9xfBIMux0h4dH5lmj5L4FE4CQDUMVG2aXxgV4TH9HzmTiQifDXepvwLpvbIcVxtX8UdsbUuqnbYS96LXUtetorraQMaEECQGDAiNhXuAtn1fcyxtVVTGMCw/MABMlJ+LRUJCYAah78nKs5TGyfb3tQk8dAckcqhqCEkyu64jjUD0c/sbMImglAdHI2W6SAuHYGiIGohMkWRpw+SFpKzZgJF/YfkwbJplyBaZEQLQY5dqwrO/ZUwjbKUn/Z5r3i6/2TZ/m84ccH5of7bw==
+signature: v2:ugNuILgBs+G3bcbfWFhCwyI4a/HA1sVlhEkuxfZkrNxOITSy7iComLgSxxmr0gU2ATf8F2OlYX3DbnJ35wgZa+zPSngaTHur+63QNep1DneVTI3p62Sg+7dGAETMk7xpOPn7rAswy6kv3vWREI/PYA2WV83OjzF0QR/kdr3Q3YNRsSpZOKnJ98EwVYcMEDNqs/3jiuZUtyFxPm21WWtyvJNwDtPcyMfbYh2e+78q7GVwWiSk3ChLEX+rXrJkYh0GG9xDHEXYWDYycnMXNVhoWY9mKEN+EKouYDUY/bhVHLvnp6a0NtdTLa/pfrpzuprb96XYCnJ6Bs0TXZqnBfUArA==
 system: true
 tags:
 - Utility
