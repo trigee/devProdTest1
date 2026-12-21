@@ -1,7 +1,12 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: The entry ID of the PDF file.
   name: EntryID
   required: true
+  supportedFeatures: []
   supportedModules: []
 comment: Checks whether the PDF file is encrypted.
 commonfields:
@@ -12,13 +17,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 6.5.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 deprecated: true
@@ -36,8 +42,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('IsPDFFileEncrypted', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
   import PyPDF2
 
@@ -70,7 +76,7 @@ script: |
 
   register_module_line('IsPDFFileEncrypted', 'end', __line__())
 scripttarget: 0
-signature: Cyl1pOJdfZ+i2d5e/TgYnAPGa4tKs/gzuP95HUUHKbEHTbGeGMmdtf/0g7dlJ5ko+TC0X3Lvv+vmlGeTXNSGPJoenw2o6IzdDGvMI7JOY6M5usCnBFz4nkOnKcBEtDIOY+FfIH9j57Z21WXM6Tnuji+mP4mitNEM7p9PQGuvoZ/oe4aVNcDJmVe9SfHnaRMDNPSPLXdF8Xu03DmmBEoiIgEMpAqOMVFOfd4hW8IJeOuk8xblQqUrrxRW6mnitglY+lZi2AObLMxhL9hboXfX/l1r/2S6NvBSQ1RMA1WEAcXq1TmClDeM4TXz7F5lcgAp2NOoocj33FAL+fDvM9obGQ==
+signature: v2:aMr0YiYNLHvKvWske+X4265TyUvlVKe1cYB2K1BDnYiDLOYTJJzTZkiFDywQutGx7ghP0m/bNAcwFrKP7CeP7yYgdEEUwzzkMMhPXd9YpmQ6Jk+itByB1FfoA6QjqRnVSWWFo09Zj7S1+xjleURe5PL1BSQDg1qInjYkMQcbNaHPD1bpnGRipnzJlL3CirgXDPK8FpT41AgdFH7dj2Gq6V1VImHTI8+TXJ8TyckUr/S6vOMvNcpt9t691tTzhhAMF0PNrtSiLtmPa0dVxmgYLLGgXr4T0ioDbC8FHnqFwqlVQp7khrTlfzZZeMJllcsn80xUkWIWifVEF2AdqX0mlg==
 subtype: python3
 system: true
 tags:
