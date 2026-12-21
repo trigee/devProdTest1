@@ -1,15 +1,21 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: A comma-separated list of indicators values. For example, for IP indicators,
     "1.1.1.1,2.2.2.2".
   isArray: true
   name: indicators_values
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: A comma-separated list of tags to add to the indicators. For example,
     "tag1,tag2,tag3".
   isArray: true
   name: tags
   required: true
+  supportedFeatures: []
   supportedModules: []
 comment: |-
   A wrapper script to the 'AppendindicatorField' script that enables adding tags to certain indicators.
@@ -22,16 +28,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 6.2.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 engineinfo: {}
 mainengineinfo: {}
 name: AppendindicatorFieldWrapper
@@ -44,8 +51,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('AppendindicatorFieldWrapper', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
 
@@ -108,7 +115,7 @@ script: |
 
   register_module_line('AppendindicatorFieldWrapper', 'end', __line__())
 scripttarget: 0
-signature: 1ztTx8UGa2k3YIOqwK569PZN7JCUSNZatWfRQs5pe/qRIaSHy0VrgANsY0hcpa12Vww4yupGhXFEix2254fZoSNcfKO2omHZ43WGTQ88jHbt07+J4YWb2PFDYkXTeEr3k37Kvt72GnX2BGqn7WtwjRKKynb/CuWCbSyEuHVCI3gAciaLl6jCrfiyvpprE927DLIxFyMmlNZi48wpljDERcQaAuQzCAuFicDuZEM1WbMwUz11LeXKMS8U6p8ffgLnjYEm9QmZDZi51aHRDCP+6NZbdM22h/NNSSFOMekGzHlalG7FLopz6QA+q1slr9//2RUcApi5h3tpH/+HarlfoQ==
+signature: v2:gAccxXVLuaciFbOnqy56F7TSABxU5R9a9Kr182KUdElHp+ftzyWIIZSxMBYByTa3pJjLdpi9bOgJN6f/VTe5TUD4x2JkglGEDHFk7Gj/wU+4RWgF6Hw8s+aIrwGm084zcVbNdCRuge+DtWdM9IFjoQlc83QQtRHSok+i6L6SOeTW2nOSyeFD3axtqvQKvYsH7WrrGPjH8iB/KLXmflP0/4YxYDnNMkBYogL7E/SwyS7uUQ+MnDvvMGEHeMfSVzL9xgIsz7x48Ci3oJiPBzPFc+sHLkdUR1IiJAfsiiPMX5CkeauM0it3D2FpGov8b9K562ylSTJdhnWcSfNjZynzlw==
 subtype: python3
 system: true
 tags:
