@@ -1,11 +1,17 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: List name.
   name: listName
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: Key.
   name: keyName
   required: true
+  supportedFeatures: []
   supportedModules: []
 comment: Removes a key in key/value store backed by an XSOAR list.
 commonfields:
@@ -16,16 +22,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.14.13053055
 engineinfo: {}
 mainengineinfo: {}
 name: RemoveKeyFromList
@@ -38,8 +45,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('RemoveKeyFromList', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
 
@@ -119,7 +126,7 @@ script: |
 
   register_module_line('RemoveKeyFromList', 'end', __line__())
 scripttarget: 0
-signature: HR8nGUS4+e3ZGVQAx4hnWkTF1cmYvqMqVGN1vQMZr3JJ84sxbiAZxH6qJbr1IHrMyL3g5BGIWPerQBfDGzEcUAFGkKQQYAvDYuAmApfame9wJQ/VudXh8PD34Wn9hBQ4ozOqenCStoPO+dSv9ox1/wucADX+5wAVL5HpmGj3J+a9QchaDrFAqzaXKu+fFUxw63PAbBUeCK+OhSJxXC55lJXoLemkwnzHftKxw7w9JFbl/mXt2//SxQG+yucBke1jWOd9QgUZdd0Dilk9QabkIBZXKVo0ndOkZo7SWIPt/Ym5RgIdso4btVcMfUXoLB4wR7VPHbFI6a8fw9N2FMmvbQ==
+signature: v2:ZQIUmzMUxaRs73vGh/1jUptXLfo9fIjwsH/9yb57Sg0gdRxcEeFkVq0rGsaC2wFhhbs54DMv4wlHUFVKiNnK5cRT+dCEAaksCmTbn4m9qlkGEuikRsc8c6qmqxMsBVtO6ayYnnQQGRHOaqgGUbGi2FRBywLe0iuwaOiPlY1q1cPGZqT65TO5QmwsWfkwOmVJhT9eZ/Gk3sUWU9dYvB5RApAjBacvf/mYTRlhH8B/U9CgEnlvtDrQ//s+D9bJzvMlw4xaK95Ee9SDSciazSnzYb4WFSTcQBoPGz2Q0Ng7UIpgVW9KQGa0zP1KUknp20KJxIPJO9tKn+wO8GIiVOaJFA==
 subtype: python3
 system: true
 tags: []
