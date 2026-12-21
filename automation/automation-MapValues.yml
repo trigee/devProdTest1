@@ -1,16 +1,23 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: The values we should translate.
   name: values
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: The translated values we will use to replace the values.
   name: translated
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: The value to compare and replace.
   name: input
   required: true
+  supportedFeatures: []
   supportedModules: []
 comment: 'Map the given values to the translated values. If given values: a,b,c, and
   translated: 1,2,3, then the input will return 1.'
@@ -22,13 +29,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 engineinfo: {}
@@ -39,7 +47,7 @@ restrictioncenter: {}
 runas: DBotWeakRole
 runonce: false
 script: |
-  // pack version: 1.22.52
+  // pack version: 1.22.83
   if (typeof args.input === 'object' && args.input !== null) {
       throw 'Input cannot be an object. Please provide a string or a number.';
   }
@@ -58,7 +66,7 @@ script: |
   }
   return args.input;
 scripttarget: 0
-signature: P6DxkmHP5Zg/qIREtFO8naKmGZtPR/4FMC+9N5+0wSuZ3D/4OaObQm28Fk+DV6voTM15NmrUvm7oVRVhZXg1QsOiQ3ISA13f//U/DpbZV2kPIt92YGSaXDWgkr1vNVTpa5gYY1Q8cJH1RnLEYVQZcwTdvwXFsVVjUEexmyMkBxJNLvUERE+idFHkqv8Ldo9DpuhP+dlvjKOqDyc+1DBJ8OOrr8dlv5wg62ySlfDmrP5jy1pw9b+uqv3CQf/nx655sfEEiFsgl3WewohuhvxdJsRBJ/E03C4t72iEwodbkxdDHmt+1oAIFGvEhGuI0vXSOnKc5uL9i5w4hTiYo/B1Dw==
+signature: v2:uyvpq8CUHMXchawt+mifnAEETfYaLbCDyUVV0CHpuAuXh6M8qsATQJlu7oLl6mXla3ZjWCOwfRNAlMZJkCB2PyuOoUCgkY27oNH0L7DMtYCvCcNrQncruVThFYzKXc9v5U8uRUcphzXBilj7CmwO9k2Jl4amY3RaqYDZ3h1P9GaJGoEs1m9cX71wnnnvCZfeGH5TtooVrw8SvmgiFbXegjD9adEe2OCcSZ9YAFj2eARb8V6bNVnKG8qBOOK4zgwzR18/n0e/QQtejwImlB0jbftUJyAbRKvF+YRQOhU8/pQ3XBlCoIgY195edQ0bd92docYUGpnM61Tnpx4WuAeNWg==
 system: true
 tags:
 - Utility
