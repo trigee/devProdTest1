@@ -1,11 +1,17 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: IOC XML or JSON in STIX format.
   name: iocXml
+  supportedFeatures: []
   supportedModules: []
 - default: true
   description: IOC file entry ID.
   name: entry_id
+  supportedFeatures: []
   supportedModules: []
 comment: Parse STIX files to Cortex indicators by clicking the **Upload STIX File**
   button.
@@ -17,16 +23,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.42.22
+    itemVersion: 1.43.8
     packID: Base
     packName: Base
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/taxii:1.0.0.10133006
+dockerimage: demisto/taxii:1.0.0.15055034
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -47,8 +54,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('StixParser', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.42.22'
-  demisto.debug('pack id = Base, pack version = 1.42.22')
+  CONSTANT_PACK_VERSION = '1.43.8'
+  demisto.debug('pack id = Base, pack version = 1.43.8')
   import collections
   import copy
   import tempfile
@@ -1731,7 +1738,7 @@ script: |
 
   register_module_line('StixParser', 'end', __line__())
 scripttarget: 0
-signature: YlwQjW6gvlMEKe4kZ5UGoar1u7Qi+7JYNIfTyMy+xaSBWNW2ppyjptQEcjcvyKDuO7nBsuKPRkJxBNL8W1Mu5j4rtJDrBC0PP+lcjCkyY9AEiMg/I5RtyOLNSeT6IpSkwPcht4UDXKU0muq3Y21Uyfp8sucnbAGGG1EN/LrhVi31qZF4uIS057z0yOxsmEuGJ3QX/XWqfxGfQz27naGY/hCHyjIf+Dnv1wByRSH7hln475hv1IKmXTAmvFX7iE9ZnKhZFd+cQ4WdhRMqO6skIIyPPRKRabR4k8AJM6AKoVX0fJcQbvrCbBO+vTm5AJeygPWAxIgg0KcfwL7k0ft5Ew==
+signature: v2:gy5gBBfZkYmsw64qnZ3gByXSa5AX+rNTmlr4FLjrFZ3uFA69HyQiyHC+C3XHhkdfggDt/YZhw76UF5l0hc71fyoqmxi502+HjV6mqvQigz4PLZT3eZ+PasVnuAfYxgFXNwA9swqAQ/Jd0DJCa7J0GjQLMqgutap2lKKvPXJOnRnSQtAwuVHGLhAvjhK1t4pFZGlXMn/POP94R1RDwtYNDuSzVxZg7XTTxPj5TO3Dejh599GnLcPhnvkUr9jj35mvztXgI+tnSpM8ljVhT1xDql97gj0KN15xDW43m+6MfXq2TiOXVY4ggaYFv2tSzRt+5/ELyBqaXGOZTVC8AfGvHA==
 subtype: python3
 system: true
 tags:
