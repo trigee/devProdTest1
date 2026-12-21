@@ -1,7 +1,12 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: Email addresses to exclude (separated by commas)
   isArray: true
   name: excludedEmails
+  supportedFeatures: []
   supportedModules: []
 comment: Gets all email addresses in context, excluding ones given.
 commonfields:
@@ -12,13 +17,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 enabled: true
@@ -30,7 +36,7 @@ restrictioncenter: {}
 runas: DBotWeakRole
 runonce: false
 script: |+
-  // pack version: 1.22.52
+  // pack version: 1.22.83
   var excludedEmails;
   if (args.excludedEmails) {
       excludedEmails = args.excludedEmails.split(',');
@@ -65,7 +71,7 @@ script: |+
           };
 
 scripttarget: 0
-signature: gxi/nfc0nc9sYmcKPOyXjb/PWfJfJn4LXHrQqPLWs4lQbETuo3bfx6Nj1Bj20LdE1krjv/ivIdFiOC00k7T844NOVLhCMYUqANx3ia5VYi3JPdRY59XDAmtpgIgNd5oDplpDzh7isY5Sj3DSY7vpAnYBG2EX5Ck83DQVNb8jO+3AXCRvzZwEyZDPi+CQ4yU8EfWbvOufagaxVdBQaONr6TxNpp98UEDePexK2zXRvTLZqKBzBfxM3Voh/7lnfVeOTN8K+JbQY5M9+CJZVw3eg0+YkpN5n/7qGTfA7kz5Zy0wOhWyLu3St56lGm2nISHW1RfYE7NQxlBe5CqkjtUujg==
+signature: v2:hwIV6l/zR+o4kijXaSOVmJqCRtZz/GVRH3nrtkiFUIAPxQ48q8kcBvcwOUtcnkIFtWbyGSMmHaLcwEqSQLzTumatwF/2V8vmJsBhAF3xq+wyEJZY0UD/+bhLzWLxZI+i1Fcx66vzedP0t9ojDqA9IoeetkP0obrFXgAWEYQXHz/Cvd6RjIV0vqGWvudwFL+cZzjWYpnizR36FsNB9A69MiWyKIvkwo0nOGKTRvM9TIOss9nuB/5Pg5OIP4du1ncmoV0D42BHdE5nwdhbLeDIhqpTqunhmlCD9ZwCjpLOrcG1rDqvKieD5qXYEKkMH4iAZ+h8zQVzGKYFJJpcDCtnXw==
 system: true
 tags: []
 type: javascript
