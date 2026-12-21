@@ -1,55 +1,72 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: List of IDs to poll.
   isArray: true
   name: ids
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: IDs with pending status.
   name: pendingIds
+  supportedFeatures: []
   supportedModules: []
 - description: Name of the polling command to run.
   name: pollingCommand
   required: true
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: ids
   description: Name of the argument of the polling command.
   name: pollingCommandArgName
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: Polling frequency - how often the polling command should run (minutes).
   name: interval
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: How much time to poll before declaring a timeout and resuming the playbook
     (minutes).
   name: timeout
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: The ID of the playbook that contains the manual task which will be
     completed once the polling is done.
   name: playbookId
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: polling
   description: The tag of the blocking manual task ("Wait For Polling Task To Finish").
   name: tag
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: Names of additional arguments for the polling command (e.g. arg1,arg2,...)
   isArray: true
   name: additionalPollingCommandArgNames
+  supportedFeatures: []
   supportedModules: []
 - description: Commas separated arguments values of the polling command.
   isArray: true
   name: additionalPollingCommandArgValues
+  supportedFeatures: []
   supportedModules: []
 - description: The GUID of the scheduled entry that runs the polling command.
   name: scheduledEntryGuid
+  supportedFeatures: []
   supportedModules: []
 - description: The time to end the polling.
   name: endTime
+  supportedFeatures: []
   supportedModules: []
 - description: Extraction mode for subsequent runs of the command.
   name: extractMode
+  supportedFeatures: []
   supportedModules: []
 comment: Runs the polling command repeatedly, completes a blocking manual task when
   polling is done.
@@ -61,13 +78,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 enabled: true
@@ -79,7 +97,7 @@ restrictioncenter: {}
 runas: DBotWeakRole
 runonce: false
 script: |-
-  // pack version: 1.22.52
+  // pack version: 1.22.83
   /**
    * GenericPollingScheduledTask
    *   This task is ment to be scheduled by the ScheduleGenericPolling automation
@@ -336,7 +354,7 @@ script: |-
   }
   return main();
 scripttarget: 0
-signature: 4BTyvsNVa4pHExns05mB7cGeYlpcmFWYVo5tOFqJE5fyIl//7JS+Ld//NrWoIBNJaJg0IPhbAApUAPzxaksqAm9wrWarGl3ER+j8ecaxb+nAawT2kOU5fR//5B/5IR1mAficysRi+uG14CeY+Hl+Y3OUPoJUHuMkEyCwkNlq7AZMPNq8QMkbwzUuryyoJ0WalnISgO1E9c/r+h4qHCpVmEiwMMoQH+ShvSsPjNfmcFyuTu/l5Uo7A6KYn5C+NO+nh5veRhHs93mOztTkhp70hI0nOZJeOibjx4QCjGyXebmc60OWAiFxZZUxpzVi824rtz/2unES3xyC136sECDeQg==
+signature: v2:WZTCs+WgDuJ6Nn1uug2amUxK7TOnB0ClGGxNx6vzAeI5Zn2grDj/Gl/+dKcOFH4DssXntQoM7mfI6/5Sn5RvAQ3pQoxMaqcL5mkECvY2xizzMBmvFYoY2Kejmc4dXYIMmNCCE1whHo48hpM4ZZoSLYEx6bqdKO/feqBn8O5JReEBJs1nydLE6rJW9QAR/0KQXgbIgYM/9Y/gGCDr6k9+xVFtGxVz9DMFKxJuEJSGbOh+sOu39OD8paxHH39ASiH5BsCkcOVKCd9uezbI5DMWW0YCl8/8lQhw/rsiZZf59huHfiFTWBPNh/IjLUcc7N9+YimXFTJT+Jx3y57WIGLgbA==
 system: true
 tags: []
 type: javascript
