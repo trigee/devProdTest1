@@ -1,13 +1,19 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: Left list.
   isArray: true
   name: left
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: Right list.
   isArray: true
   name: right
   required: true
+  supportedFeatures: []
   supportedModules: []
 comment: Compare  two lists and put the differences in context.
 commonfields:
@@ -18,16 +24,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.14.13053055
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -48,8 +55,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('CompareLists', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
 
@@ -86,7 +93,7 @@ script: |
 
   register_module_line('CompareLists', 'end', __line__())
 scripttarget: 0
-signature: 3NkaRXophjJiyPO/vtzoQsxSyiWk3ZpbFkITfARMaAPSOhjhwbQxFufx6+yHDV/pjKm8A9iLkzGmRoLVVrw3QVyKbub4uXTV4oadbAhUJsT+E0KPAZi8AORRPBO1q7652rtUXZER2NnndsI94vfKDJicui5+9IphS+AUwZyh6Lu97+Ec88OA2KoouRJJcVouxjCHcM/8XaHPfufUZLf8lcsc7xhxcRpbUszl2CcCK+H7DAXPop+ULbGv5HOMCOZQBrQw1C52hdOGDqllY7uKc708bjDkhM4qiv68DJsnuCckgbRqEibAZzgCdpGjq/CAhz/skl07i2um5MFxJBg5Bg==
+signature: v2:SDrQ3K+aTcOUUI1+rQZe+p4c83TK5/zmoUauZYhb77FeeQXQBaw8vQAqOsXlAFujqAourLMfpNa4Hmmo9qiAEiQn8GtK3IUSpaYvWQuH4ooR+hLzK6HKfY4pqJLeUrEc/qA61aTle6/Yigc9frgpCsLk3N58cxU33okG5o4finNq0wZDTnDB2O5YLYYXW9DiHW1UyQu7Lu0XWvoJA6BKSZgnBXrs+3zQJNnYq9NYAzh3WIbtL4gYUKNJW4f/sPaKGWlkLNSbHeABddmU8zkcciMFrnP2bMrST9vDHZv6J2RRk6wchTocNplFJb+EDXNGM/PzLxZRdiNUjCxKoPkgIw==
 subtype: python3
 system: true
 tags: []
