@@ -1,14 +1,21 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: The name of the file to be created.
   name: filename
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: Input data to write to the file.
   name: data
+  supportedFeatures: []
   supportedModules: []
 - description: Entry ID contents to write in the file.
   name: entryId
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: raw
@@ -17,6 +24,7 @@ args:
   predefined:
   - raw
   - base64
+  supportedFeatures: []
   supportedModules: []
 comment: |
   Creates a file (using the given data input or entry ID) and uploads it to the current investigation War Room.
@@ -28,16 +36,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 6.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -85,8 +94,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('FileCreateAndUploadV2', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
   import base64
   from pathlib import Path
   from typing import Any
@@ -154,7 +163,7 @@ script: |
 
   register_module_line('FileCreateAndUploadV2', 'end', __line__())
 scripttarget: 0
-signature: pDNoPzM+Hei1dStslvvGZx9Xq2xhMl3ex2+6wT6cdN/gzScWr7ftxei4OZMg7EhdEaMb3vYVnvfACZV3u6ok84XRV7DieYod+dYjd4g2CVmwY0hr5k/SXFHK/rY8aHVZGjV/auVxTkNA3vIlakxZhV9sZluZClxI4yT/pGtY31kDPe4xFHsWFk74wq+gNz83RPQuFwdzfop5m8OjIcICnTg4ePhC9ak4yuw7BmAMR4r5QOc8H2pTuIc3UdFR8NhXg6ZhCLGXxJd/vg0KsBWzwAVFNEK7aAn1mxuikhIi0xMg5pLRMqb8/sKGvCgsji4w8HoyX43k89GLpOJL2Arxww==
+signature: v2:qE+VT2MRC9cz6hlmeI2fUwntOUNsalccIFSRn62ZzeZOh6nTEVKaAfFfH/13p8iVhkig4jnYK921hUZF5KzLvSan1mXVTmFvdmj6W7EqZQbv1OL6H9R1Pd3bUBZr9PzNyHwhuAiDV3kClbKdYXTDO83j8oI72HV0KjUBKBUtqjwiJsFHiQ3WKpjf5mVkuUKZ4YV5D+hodvWMLlo1lpmeI6qZpm6FmX+OS14RUtpZWyxk3YQEwxkhOUnN1DAJ4tzbnoChp/IMHW8vJofh0AU8Hsibfyi66l6khtNhd++TvOxHb91HoI9dJEK7M5P5qw1fJtpX8kkaZkwX3Q5TQ2gXBQ==
 subtype: python3
 system: true
 tags:
