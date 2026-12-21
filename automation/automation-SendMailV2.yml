@@ -1,33 +1,44 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: Comma-separated list of email addresses to send the email to.
   isArray: true
   name: to
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: The subject of the email.
   name: subject
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: |-
     The email body supports HTML and Markdown input.
     HTML is the preferred format for reliable rendering across email clients.
   name: body
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: Comma-separated list of CC email addresses.
   isArray: true
   name: cc
+  supportedFeatures: []
   supportedModules: []
 - description: Comma-separated list of BCC email addresses.
   isArray: true
   name: bcc
+  supportedFeatures: []
   supportedModules: []
 - description: Email address for replies.
   name: replyTo
+  supportedFeatures: []
   supportedModules: []
 - description: Comma-separated list of War Room entry IDs to attach to the email.
   isArray: true
   name: attachIDs
+  supportedFeatures: []
   supportedModules: []
 comment: Script that dynamically calls the SendMail managed script to avoid dependency
   conflicts between Base pack and managed content packs.
@@ -39,13 +50,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 8.14.0
     isoverridable: false
-    itemVersion: 1.42.22
+    itemVersion: 1.43.8
     packID: Base
     packName: Base
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 dockerimage: demisto/python3:3.12.13.10404775
@@ -62,8 +74,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('SendMailV2', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.42.22'
-  demisto.debug('pack id = Base, pack version = 1.42.22')
+  CONSTANT_PACK_VERSION = '1.43.8'
+  demisto.debug('pack id = Base, pack version = 1.43.8')
 
 
 
@@ -81,7 +93,7 @@ script: |
 
   register_module_line('SendMailV2', 'end', __line__())
 scripttarget: 0
-signature: InSA5Llo+nlszSaFhD5xhH7/UoXVs48rN0N6BVyEAwOEzoui0wOZVpn8Umz05fJIByxXzZUVJOTx2USkVH9P4oPRuR1FVsoUUHKH29tp21/b1BceeYCDV2lWehTe7NI1rMQTKXdPsgTPAs4vbPj/pjTJbLIY2mLpC0eSJf4RBNEvKZ9WO4U1vT9EAriYHtcDRXk7o2gpF8UAnVTtgaVZFsmTa1w9C69QxGGWVCP9xWzdF34cllWAJ5s6tn7IbgYKyNS07DeSXWxBcI1LXd2F14Hu1A4X/bfxaR44fENGSzbh+n6v7jlWLss7C7O/eHE3O+nFJLKLr61ggO2YnTiHAg==
+signature: v2:aJUaOVoALJ5GEAE8ro3JD6MLn68i755QRdWA6UocUETrEj2DvRuWfwyfETjazU1+WER2884KkBSqOldg1y6KZJvcrV4Qs1DK65iX8WzpM3fyP32y9v/2Kb1hIV/gyLrTbIwn3mN58xSG2FYk4wL2a47hVg8q+NLN4IallagGThcaPB7TIRF+vWRWH9DeeZt82kK9GQjqtIfp/5wF/yd4X8RTsWSmZGEqj6qHwwGvU7QdbuXmWuj6iwJiBlQKVhjSTR1DPqSfsTfMgIXbnWKHvgRSK4Wck+WzeDHiV7QiWluygt3KvOeswdusGLN/zz2JHQCUvj82D0vaeR9WeCG2SQ==
 source: agentix
 subtype: python3
 system: true
