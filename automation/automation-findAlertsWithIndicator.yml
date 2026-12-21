@@ -1,8 +1,13 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: Indicator to search for.
   name: indicator
   required: true
+  supportedFeatures: []
   supportedModules: []
 comment: "Lookup alerts with specified indicator. Use currentAlertId to omit the existing
   alert from output.\n\nThis automation runs using the default Limited User role,
@@ -18,13 +23,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 enabled: true
@@ -41,7 +47,7 @@ restrictioncenter: {}
 runas: DBotWeakRole
 runonce: false
 script: |
-  // pack version: 1.22.52
+  // pack version: 1.22.83
   var res = executeCommand("getIncidents", {"query": 'indicator.value:"'+args.indicator+'"'});
   var incidentsIDs=[];
   var foundIncidents = [];
@@ -79,7 +85,7 @@ script: |
   }
   return {Type: entryTypes.note, Contents: foundIncidents, ContentsFormat: formats.json, HumanReadable: md, EntryContext: ec};
 scripttarget: 0
-signature: rvjbrw2xVKFik19mCwZj0RNJVknqDvFAl7yucgQp3zjQlONTLbmZqWMz/cLEgxeuL+VZ0KbEA1Bvqtk+d9DCsgdo5cW8EKoxnqiZYU9ldpXRhkEqhoO8oPMfDQG6ZbDo2zgXAgvcWXepc6Ein0SBPkbVrhWIjxD4dk2CzWacQVpTYYeeH945jcN7KNNl60LRg+ijls/m/wsPipMkpT+Y3aUgyaM7n5jFJAG6mF24ap/vs8vCHZw5FvTDcd5wVJro/suUFfGduYgU84M4gmyiVFiuAmlAhf83lCtqEttK7yBiTXzjAm0X+M5u6GXpUnTL6YVvJrXX4JMmWqQwLf731Q==
+signature: v2:b67e8kVv2H9hnxh7jUw3U0XNbrnz/dHNEKphsCiNIBzXTXQaJCkqi8b5ISdTbuncIZFrHDfZkLZA9CPw48A1++ns99JuNIA7ziDd1foEpCm350YnNSMkHHYaaL+8UEpIq1NV3dOZ93CPyK1HoFn1xjlrArV8TvbPjWrjplMcj8dO7kIe8ppoaAGADCARmewdUUEh1Ixo/Mxei7Pe/s/8Z7/PD0KcQT3meSJA9UBxB3Q2kpMIUMLMZrHdUC1UySULb4O/VCyuEFU0+bPQkJHjMxsXDfNt2G/l52f2gxy2mejkfV1q6+F+HtDtcw2up1Socg3M8frYkQGlNoI04Lyy3w==
 system: true
 tags:
 - Utility
