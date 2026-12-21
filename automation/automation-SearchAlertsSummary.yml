@@ -1,90 +1,116 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: A comma-separated list of alert IDs by which to filter the results.
   isArray: true
   name: id
+  supportedFeatures: []
   supportedModules: []
 - description: A comma-separated list of alert names by which to filter the results.
   isArray: true
   name: name
+  supportedFeatures: []
   supportedModules: []
 - description: 'A comma-separated list of alert statuses by which to filter the results.
     For example: assigned.'
   isArray: true
   name: status
+  supportedFeatures: []
   supportedModules: []
 - description: 'A comma-separated list of alert statuses to exclude from the results.  For
     example: assigned.'
   isArray: true
   name: notstatus
+  supportedFeatures: []
   supportedModules: []
 - description: A comma-separated list of alert close reasons by which to filter the
     results.
   isArray: true
   name: reason
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: 30 days ago
   description: Filter by from date (e.g. "3 days ago" or 2006-01-02T15:04:05+07:00
     or 2006-01-02T15:04:05Z), default is "30 days ago".
   name: fromdate
+  supportedFeatures: []
   supportedModules: []
 - description: Filter by to date (e.g. "3 days ago" or 2006-01-02T15:04:05+07:00 or
     2006-01-02T15:04:05Z).
   name: todate
+  supportedFeatures: []
   supportedModules: []
 - description: Filter by from close date (e.g. 2006-01-02T15:04:05+07:00 or 2006-01-02T15:04:05Z).
   name: fromclosedate
+  supportedFeatures: []
   supportedModules: []
 - description: Filter by to close date (e.g. 2006-01-02T15:04:05+07:00 or 2006-01-02T15:04:05Z).
   name: toclosedate
+  supportedFeatures: []
   supportedModules: []
 - description: Filter by from due date (e.g. 2006-01-02T15:04:05+07:00 or 2006-01-02T15:04:05Z).
   name: fromduedate
+  supportedFeatures: []
   supportedModules: []
 - description: Filter by to due date (e.g. 2006-01-02T15:04:05+07:00 or 2006-01-02T15:04:05Z).
   name: toduedate
+  supportedFeatures: []
   supportedModules: []
 - description: Filter by Severity.
   isArray: true
   name: level
+  supportedFeatures: []
   supportedModules: []
 - description: Filter by alert owners.
   isArray: true
   name: owner
+  supportedFeatures: []
   supportedModules: []
 - description: Filter by alert details.
   name: details
+  supportedFeatures: []
   supportedModules: []
 - description: Filter by alert type.
   isArray: true
   name: type
+  supportedFeatures: []
   supportedModules: []
 - description: Use free form query (use Lucene syntax) as filter. All other filters
     will be ignored when this filter is used.
   name: query
+  supportedFeatures: []
   supportedModules: []
 - description: Filter by the page number.
   name: page
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "0"
   description: |-
     The number of events to return from the alert JSON. The default is 0, which returns all events.
     Note that the count is from the head of the list, regardless of event time or other properties.
   name: trimevents
+  supportedFeatures: []
   supportedModules: []
 - description: Number of alerts per page (per fetch).
   name: size
+  supportedFeatures: []
   supportedModules: []
 - description: Sort in format of field.asc,field.desc,...
   name: sort
+  supportedFeatures: []
   supportedModules: []
 - description: If provided, the value of this argument will be set under the searchResultsLabel
     context key for each alert found.
   name: searchresultslabel
+  supportedFeatures: []
   supportedModules: []
 - description: 'A comma seperated list of fields to return to the context, (default:
     id,name,type,severity,status,owner,created,closed).'
   name: add_fields_to_context
+  supportedFeatures: []
   supportedModules: []
 comment: "Searches Cortex Alerts and returnrs the most relevant fields. Default search
   range is the last 30 days, if you want to change this, use the fromDate argument.
@@ -101,13 +127,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 6.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 dockerimage: demisto/python3:3.12.13.10404775
@@ -152,8 +179,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('SearchAlertsSummary', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
 
@@ -284,7 +311,7 @@ script: |
 
   register_module_line('SearchAlertsSummary', 'end', __line__())
 scripttarget: 0
-signature: GKZZdnE2ELhptyZ0h4RqS6+VPA/4viJYaqu/OMp0SE+Tja25T+/z89EvCDt6Ot0UhaIPt8vQbkzrOK37Zo7jic7aZ6VpJ7FQ6KY/PQhAgMkAkJIK5DbUeSD44c/lxQYBwkfkK8gOJI7Y3ykHXN1dVlq034kl3HdZHbPx3oSo9AL2TPSBpWduoctLGND20+PoqjcjYpSVqtn5fcZGQLGUWDW2C1illuz/rKeT7+4+jf9pNvKT0ddOoG7EjDcq0OASlf0b5sub9dKcR1bTPpp7FRkHByqi/VHiQ/410389t7VjQfD4ix+zVQXNdO9HH4G9OFqcqlKnx6dSqRa1IkJ7qw==
+signature: v2:xGOBtGWOY2O6hja6K0T/ZEqWnU/80w/KKLcO3usUjzy3DHRCHNfTekXyFpm5Srvj/xDjlxSqVxmmcmo0wIHTuDOKtUWmrG4aVK6CGtyJzl+jcREz2q89MNxy7nvI8apM3LDfTtJH8A+Z8Z4j0hjektVfoRsbYeoNi3ExDETfyMjDJZQwsTztSQTjRFZze9uKG376x+P/z1RA6kMdJaWoymRr0vXwPG6zCV7Dca9SsSFQmt4VsaCNTjpWUv2JXJQaO5gp3qIZ2cF6RST0Pi7YW5Iqwxg6vaFha1EfrzMrHSX+T5H448pzb2bZX43hVNftBku9YgN6LnQoLNOyRY9XIg==
 subtype: python3
 system: true
 tags:
