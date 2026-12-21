@@ -1,15 +1,22 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: An array of email addresses to be filtered by domain.
   name: value
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: A regex pattern who's groups to be replaced by the replaceWith argument.
   name: regex
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: The replacement string.
   name: replace_with
   required: true
+  supportedFeatures: []
   supportedModules: []
 comment: Returns a string with all matches of a regex pattern groups replaced by a
   replacement.
@@ -21,16 +28,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -44,8 +52,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('ReplaceMatchGroup', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
   import re
 
 
@@ -80,7 +88,7 @@ script: |
 
   register_module_line('ReplaceMatchGroup', 'end', __line__())
 scripttarget: 0
-signature: SoKGLDzbgsx1SidB0uEsAxeZduDsoFMa3AO+uoGL7eNRGp90ZNywY5P8F1dM7F2GOK7ZSfhi1L75Ed/bisNHH1+0fOqwm9Sp7DYniuz8ohdz5b6i3M+vqE1iedTTPTno1gR1TW23gsBlHFRgvL+vdKyXlOO4mJPowJx8TrWtjNV13y+p2SBfORAF/rM7hofbMhK7FOJrdZD6vxlNkDE1tKzHPnz0WZTyc/MSJ/fUQZvkoxUf9OG8yPrnjo75Rc5HUaALIAsNX2AimJHeVtu9skINPmiAJDW6npmduP6ief6/t8kFfup7wtzf05iAOMTuC9f55qGuvsCipawFyVp3wA==
+signature: v2:dJb2HnzxZCv753/Vg0Cg5xpp8xPOEvJBEsfHefSOey8So0+nsb4ygewX3PjWxZJLtyWtVex49LCkVAdkqng4agxI9Iic9RmgoU3A1aSaYcQX1XxN4N9wT5vHELyUwxC/dibmPskEXL4IAbevBpL9mf4sHjEjS6v3hwlxgCKnTjKZ19tk1HjjNYOS0XYFSyblqUHmILEq6FVXKyw+g3OVQ3PYxrl2nj7mDmKFYWiETyVxNWuaMk2R3cbecW2fUd1zzZfX98CpSVtmS63xmBnfDo44HBclfaXuFN0TtC6XGRXlZz/1XVAa/yLPoTE4zQB88DuuGGrGGQtvJOYcggm6CQ==
 subtype: python3
 system: true
 tags:
