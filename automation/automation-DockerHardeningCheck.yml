@@ -1,8 +1,13 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - defaultValue: 1GB
   description: The amount of memory to check. Can specify in bytes or append MB/GB
     for Mega/Giga bytes. Default is 1 GB.
   name: memory
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: cgroup
@@ -14,22 +19,27 @@ args:
   predefined:
   - cgroup
   - allocate
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "256"
   description: The maximum number of PIDs to check.
   name: pids
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "1024"
   description: The soft file descriptor limit to check.
   name: fds_soft
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "8192"
   description: The hard file descriptor limit to check.
   name: fds_hard
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "1"
   description: The number of CPUs limit to check.
   name: cpus
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: cgroup
@@ -41,6 +51,7 @@ args:
   - cloud_metadata
   - host_machine
   - all
+  supportedFeatures: []
   supportedModules: []
 comment: |-
   Checks if the Docker container running this script has been hardened according to the recommended settings at:
@@ -55,16 +66,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.14.13053055
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -77,8 +89,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('DockerHardeningCheck', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
   import re
   import resource
   import subprocess
@@ -359,7 +371,7 @@ script: |
 
   register_module_line('DockerHardeningCheck', 'end', __line__())
 scripttarget: 0
-signature: DzXnDxyVO3eXaYj5ogqqLoEqwxXnu9bwHi3bohc+KDVwRq07mwS3tWnYWiKS+975Wc5S9jvrHIIcw0Izy65SHrHHQqlBYoKKa+FkdiNYzyErOEFScIu+1jfDr1de0B4wysN/C0pBFfNcMYMFyrwaD/AS8ZpKlBkgi7D2TTCrVccPd+IWgHhhZNEi7+LvWFV2FpbSRcNychwrlsnCm7KTwNwZtmQ4tQhikoms+lvOrirgCQWT0aR6CFBqF2GLyT78LQOYTlXO0wwH2Nqd1Jr9b3sn8uVeH3cfgiwmr4sHYpqMjfQ52MSZp8X6bpHz3K3gChdrCGrir/QS5VdXbxLkvg==
+signature: v2:MD0JeH7TbiwRmB3pvvvdo8w0Gf7MeR5bqHGF1J5GOKhqUkeUt8tt2Wv4OQMNbdD5ndr17j62bFIZmF6bxa5ponlTyvdi4Bv5ResPWE1mDrNls9/s8M5FJQj4T+ILXvmZT+kk3T5B4zmjn+t44Hx0DWyyVBugv9OY+d7nYmGdZ6HDz7HlTjRnDhpYR3Zb/AywGWLGQnoR7kIVc0vY5to/8hqDTgY55KR+WoPWUijDjjqJdCblpGy3fn1rTSmXFzaDjXDyTPhuwPxJFy5XCZ1UtHQJkp2AvCtPfwQsbukKJRYiERDOmZVb2pJoGEXmhDIipuBpu/WBFbS/sE1mWCLDCg==
 subtype: python3
 system: true
 tags:
