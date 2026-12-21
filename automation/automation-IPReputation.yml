@@ -1,8 +1,13 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: IP address to look up.
   name: ip
   required: true
+  supportedFeatures: []
   supportedModules: []
 comment: A context script for IP entities.
 commonfields:
@@ -13,16 +18,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -36,8 +42,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('IPReputation', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
 
@@ -61,7 +67,7 @@ script: |
 
   register_module_line('IPReputation', 'end', __line__())
 scripttarget: 0
-signature: KNuvSht0fC/k76Z2aq2vXubU6Kg7sW5peV55xw3/l2PaadYeI4OldL6dxLyhFy53MtJAfLI9szJDAzBag1H3LsRfV8byqPN/UGhCPeXv3ew043E0Y53kfOFT5T1HVPAsOuO0DDCmGOLELhNnEum+4pB5xuN3rpRCTOMF5GnofUC50ZNpbmmSkW05aoapMiHPkTCqxFQLQRjJJImJBsOB3ZrWi9ExVylMqUmqVRWKp/RxMY7rJ1ZtF7h2dH9mgAgQ9G6tCLpJZc7Uo2TsmXnRZYqBZa1KlVi7Ibeq/BoVGEfpu/qXrVZ+5dcWF2IKFAOVVHHjS2iUEoe0ErsQY09YBA==
+signature: v2:WfODDIrCImPMVFcP9VgehK9lEWW18CsYYtoWWu8PMWMklzfFVaadJ6hdY0YSD0W5VmnyOfQnFJG93WvQhrp6SnfKaBV12k4RdIw1SW8dRvBLQiGCnF5AHfdJB1AHQBU2T3ISs7Iuw/KHEYRdNxdtaEZFBwo5KYnbXXGTRZOXo5zx1SxndZEFigbgF+eqKT2/hd55uaQD/0+gpkH275O9/oeJKbS9Rvv/O1sa3hXOC3GPoONwJ+AIPXP2HY46GnNN1oNFv0U1Zhtct9yF6oXw14WofTa24FfZT8ov7Jdp9jzMXo0yl8929rZjlwSggt3uWvkU02L2WJwpbWw66X4aFQ==
 subtype: python3
 system: true
 tags:
