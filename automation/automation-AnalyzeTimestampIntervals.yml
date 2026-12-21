@@ -1,21 +1,29 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: List of Unix timestamps (in milliseconds) representing time intervals.
   isArray: true
   name: timestamps
   required: true
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "60"
   description: The maximum number of intervals allowed within a specific time window.
   name: max_intervals_per_window
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "0.1"
   description: The threshold for determining how consistent the intervals are (in
     seconds).
   name: interval_consistency_threshold
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "false"
   description: If true, includes detailed interval information in the output.
   name: verbose
+  supportedFeatures: []
   supportedModules: []
 comment: Analyze a list of Unix timestamps in milliseconds, to detect simple patterns
   of consistency or high frequency. The script can aid in the investigation of multi-event
@@ -28,16 +36,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 6.10.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -78,8 +87,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('AnalyzeTimestampIntervals', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
   import statistics
 
 
@@ -217,7 +226,7 @@ script: |
 
   register_module_line('AnalyzeTimestampIntervals', 'end', __line__())
 scripttarget: 0
-signature: nwB47QrG/Z7ewBvblZIteW1AjiVc2+p0D/b0sQbh5OpEXgO3VW+ZhGApZkrQ1EAEEiKh/iHwUY+r68ODnHHMa6NlVK2p8Hf8kiBGsARVAWO/WxyuLWbmytQ9jBUTreW8VrxTUlfiOvpVQ0z8725v2IRXdj9Tf6EUhwFd5cEYDss2Fu/f5KCqLlYTw0zYQRCjbEZ4Yv+LCZ8muFCzlPwM+9SoXlj3RFx/OVfyZLZWrCNxv7OuMZYF/7SYci6kNldc2lhhnHIMTqF8vN+fsLopL/YFbRtSwezF6ziF9X0k1X0Iqa4T8mMeSZDbcMgZvqHF2sIJiDc2LbxhNmLbM2XNVw==
+signature: v2:JQjBlGq3MLcuq3LOzPHnGqN4i57ddmjrJMj6VOs2TT5NmtwfV8OYuF8nWzmT7yKrUJ/rXWHE2DWfasjxGBI3R/nlKTDfUZYapaJeccWdrE/KfTpR3tRm8LCknTJh2iKuY2nAJLTukEpQl9p5YM0pfCz0Md0+O91uGWbh+zUbe/Mh9zTTIdMOcdTdYLUjTJKzSv3YlH9agsM7/zjVh5fHiqntb1eqlSwzNQ9rWs+qYGoTTXFyaCegGAf3KjVDFP1EQvBuMe8HucYpWBNnO2T70YaI1MVxHD3Z9dvDJzjycHwjlZKO69ovJ5bFmcIYNqyn+xedCy/b8nR/bxYS64z5aA==
 subtype: python3
 system: true
 tags: []
