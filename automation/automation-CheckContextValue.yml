@@ -1,10 +1,16 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: 'The context key to check (can contain ".", e.g: My.Context.Path).'
   name: key
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: The regex pattern to check the field for (optional).
   name: regex
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "False"
@@ -13,6 +19,7 @@ args:
   predefined:
   - "True"
   - "False"
+  supportedFeatures: []
   supportedModules: []
 comment: This script checks that a context key exists (and contains data), and optionally
   checks the value of the context key for a match against an input value. If a regex
@@ -28,16 +35,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 6.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -58,8 +66,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('CheckContextValue', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
 
@@ -113,7 +121,7 @@ script: |
 
   register_module_line('CheckContextValue', 'end', __line__())
 scripttarget: 0
-signature: PwkLlfJRE3e9Uwm0SMnnY8+zQGHfxKqTeNzdCUkpgfQp1xBxrFWrVlHtPFFU8+5Hsih8ORKdaVAlRrDg+Vd4v3uhsB9E70hXccxECrtH77pjpU5m6uu99CjiPpOrmGf4gwbwd0gP38Q2A4/lYapW9tLUx/KlrM0XJ9d0pzKdRwhyT2tUpMxBfqudC1Zxu44NVU8EmTpuoBrSZH7N6rgZXJLiULma7eMBSCi6N2x27Xl8WxVBoYDCF4E8GsWajk5gTpZ2XV+IJi/pra0dnWeHOebVyZ8LauVb+UQ7nDatbONFvVx1468K1zOJ1OFEnDQrv9n6ClwUmWWNMVnczYK2iw==
+signature: v2:ccIbaYtCvOvXht3ehlwez2Y6ErJ1xVDUHzd05K7vJ8iyJZCwNoymI1XLGKLCh9RbxbKR0bH4NAvaj8MEmDsolQlHhgGX3eyNt4cWzTQnXEXMY2XK17ewFmBT0INgbOiYk7bdmVXcvjABsOHx+YHMWDdX01s4INaD3orLDj8VGZtXQGthIP/dxdJ46SjkngR+qiRDLd/BZxXSsT06XAeLGc1YKPWfy33WwV4dCM61JmeGIyy7kEsnxBsfU6q44aIlnetSK8BJMWES8jiDLqv8432eATinZN8Fq2qnsXw1WVx5afZe1czFxtJuqBmkp4aNIk3JpvYLUY7OUHZyEpv9Pw==
 subtype: python3
 system: true
 tags:
