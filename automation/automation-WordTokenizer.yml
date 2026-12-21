@@ -1,8 +1,13 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: The text value.
   isArray: true
   name: value
   required: true
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: word
@@ -11,6 +16,7 @@ args:
   predefined:
   - word
   - punkt
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "yes"
@@ -19,6 +25,7 @@ args:
   predefined:
   - "yes"
   - "no"
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "yes"
@@ -27,13 +34,16 @@ args:
   predefined:
   - "yes"
   - "no"
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: utf-8
   description: Text encoding.
   name: encoding
+  supportedFeatures: []
   supportedModules: []
 - description: If non-empty hash the words with this seed.
   name: hashWordWithSeed
+  supportedFeatures: []
   supportedModules: []
 comment: Deprecated. Use DBotPreProcessTextData instead.
 commonfields:
@@ -44,13 +54,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 deprecated: true
@@ -69,8 +80,8 @@ runas: DBotWeakRole
 runonce: true
 script: |
   register_module_line('WordTokenizer', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
   import nltk
@@ -151,7 +162,7 @@ script: |
 
   register_module_line('WordTokenizer', 'end', __line__())
 scripttarget: 0
-signature: imaTxggrenz0eenlewqGAxCWAgIsNMNl18KyHsJFlbrcryDyHGAQfs9kWXfrrFVs5lashc6xSUFKn3lRz3WgzUllRudGHSgVBGY4rwGm85fgXaPRx4ty0DZUE2IOR82I0zSwM/CTh6gkN4rIVda7N8j7zQo2SBQlQKJMijfANxzriy9yjb+vENr8fkRlZCvtJLt9/OINummzeob9LKNqFbx6oYAL9+r9Zlug4tN0FRZjVHvK2tjnTwKioS2hY8aRdTTK2skbNUsPh4u+bpsIPOf9NEJmJRNZEl47K+/4XXg0uU9Kbm1pUx79Oxy4xvecddb4NnisX5r/3TDoxDGqDw==
+signature: v2:LLWJeyvJp5cP8GQ2i7Yb0zlDkDNuMa3aLxkxE/m9rFYp9RuaFrAZmCtJbh/Z+vDKnhVLkx64bfbpRu1niNCRJsGQxv4QY7mzM76O8xxhfEidjwSHcEL0dZtvXOE5LVXVehGiOYF3mklANRmbjjMgaRadHkPrh+vpBcYx+igrQ117yWVTMgMLZF9DMLhtGWvOHdzhe/sen3faV65YDi/+gjKdoIsyFCiPOmE6CUOcVamq8i/+gd8uFCFQkVwUv2lmc7GHVH0ZM8q/yN53Frx2KRPaDjY0tUZ//nOvMDQ8ACZqI635reMyLir00IJbR26P5BaxFLsrZG+Nd89KiC+cxw==
 subtype: python3
 system: true
 tags:
