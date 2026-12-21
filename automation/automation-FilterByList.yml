@@ -1,13 +1,19 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: The item to look for in the list.
   isArray: true
   name: values
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: Indicators Whitelist
   description: Name of the list against which to check the value. The default is the
     Indicators Whitelist.
   name: listname
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "No"
@@ -17,6 +23,7 @@ args:
   predefined:
   - "yes"
   - "no"
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "No"
@@ -26,11 +33,13 @@ args:
   predefined:
   - "yes"
   - "no"
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: ','
   description: A one-character string used to delimit fields. For example, a comma
     "," should match the list separator configuration.
   name: delimiter
+  supportedFeatures: []
   supportedModules: []
 comment: Checks whether the specified item is in a list. The default list is the Demisto
   Indicators Whitelist.
@@ -42,16 +51,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.14.13053055
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -75,8 +85,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('FilterByList', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
 
@@ -163,7 +173,7 @@ script: |
 
   register_module_line('FilterByList', 'end', __line__())
 scripttarget: 0
-signature: qX172zfKAucOW/yvQ+0OKnqWt0vsq/EvrUq41/3LwJ1GEA6SoaQ5ICIkS10Vrk6FjCReKG71yTQT6pJ0ML73BSuqrh7lI3KlK19ngjbNCpXamdQFZMQ3f/Gyjqr73o5uz62jh3jbglC0evawxw0aldMQCcwwsy88HDW/SWrHUZaqMrYFLy+xYimwAHhtcquWcf0qjthoiIBHgkviMSYW6sPuR6urYvQX4hBZkdupMdFzBoJ7msBvHJbAvZYQ81LpOyWK4987+UfvifM72as9AHRB0ObtUlPRYUsFpHAuK8XkBbS/jGQF9Vi6KRUQMhQNEPoUuC9mVzZ8CoEL5XVobw==
+signature: v2:Uic1YUqjeBRDE1bbiLIEdwOuYkwmXhvldOLBAgEtTwoIQ5XrTAgIeCC+P0TXdxtaVxOWlulS8yHPEiebIP0wmYk0BiiTE5UuVIldLNsDBta1/nwRW4IYtzxPTPfimTk1Pb7nEnFsjekAc20hlLGjWJ1mm6HtbXjq9Gn83klLenMCSUG7UI6AMiQzmOU/xcAztuXKVmt5DOsY9QZbAnL1frHd7azmoBjbisW6XKvXv7SXz3OttUMMHWDBrBi1OqB1pF12WPQruF0XLrK6inbgYng6raUPCrL8C8C3QgQO3uqobq4G57QEICg5daNQO9hl0VjExiRUAlQwpz+Y1EQdbA==
 subtype: python3
 system: true
 tags:
