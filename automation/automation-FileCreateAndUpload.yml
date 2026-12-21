@@ -1,14 +1,21 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: The name of the file to be created.
   name: filename
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: Input data to write to file.
   name: data
+  supportedFeatures: []
   supportedModules: []
 - description: Entry ID contents to write into file.
   name: entryId
+  supportedFeatures: []
   supportedModules: []
 comment: |
   Deprecated. Use FileCreateAndUploadV2 instead. Will create a file (using the given data input or entry ID) and upload it to current investigation war room.
@@ -20,13 +27,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 deprecated: true
@@ -39,7 +47,7 @@ restrictioncenter: {}
 runas: DBotWeakRole
 runonce: false
 script: |
-  // pack version: 1.22.52
+  // pack version: 1.22.83
   if (!args.data && !args.entryId) {
       return { ContentsFormat: formats.text, Type: entryTypes.error, Contents: 'Either data or entryId arguments need to be provided.' };
   }
@@ -61,7 +69,7 @@ script: |
   var createdFileID = saveFile(data);
   return {Type: 3, FileID: createdFileID, File: args.filename, Contents: args.filename};
 scripttarget: 0
-signature: 28CXtQxO68N7nkGEOfthpqGkECcOtBhafvSLzl4UGKBiXe+u0m7348fam8eK8zdaDNfnTjRl4ke2qusiCDI7XKE4+K4FQTPqKQutsg7Yl5TqOQj66K07BWK768/Qtn6Jw8v83fDBn/iQoLiPV6j1ILE3Rx8T+J4qKE+IxerdATX+a0AsFejt7OSfT48r22YphHBFvcMoikxkn+5FzzKtEyZtMnaFlDCpLPM/wObkP96iLA+P3hZ424j49oIQJNjC7zfqry/7Ko7SdmfVfYEtDAL/OHSM9rDATkX/A6Jq1KQaGtWpADMgGgfycNT+d9I1umipb3vqA12roYi8RNpAhQ==
+signature: v2:0J4xKV4cEbOOZjZeHF4N4kKxVvV7FV64jCvdeVOwqlYBxZ06sAoD91gie/jmbC0mr8FBR7/U4jl7aVwuZX8LgKYDe/mk9s62C1YBiUciEjQfmyX1X7J21nkHY4AxUpWzF+eDy+xo7sliv8nh3Av/zuWalC0QnDu1V9L5ok2/zVLtkRON/O2Tj1B6ijF5DcEGhXejiItKJhgu5CkiVtsdkWXGYIro4k02pCbwf80HWbjYCf/M63zptn4Ff+grFslkg5sNa+456lp1GeYml+BEufOSjncMF1dzjEMlatyrg0Uxp8oGXDZO7S+DXXpctNgLgm4WiRI8SlzzIm2FIuK5Pg==
 system: true
 tags:
 - Utility
