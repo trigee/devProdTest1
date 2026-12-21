@@ -1,8 +1,13 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: domain to discover.
   name: domain
   required: true
+  supportedFeatures: []
   supportedModules: []
 comment: aquatone-discover will find the targets nameservers and shuffle DNS lookups
   between them. Should a lookup fail on the target domains nameservers, aquatone-discover
@@ -15,16 +20,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 6.5.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/aquatone:2.0.0.11200773
+dockerimage: demisto/aquatone:2.0.0.15090810
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -38,8 +44,8 @@ runas: DBotWeakRole
 runonce: true
 script: |
   register_module_line('AquatoneDiscoverV2', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
   from subprocess import PIPE, Popen
 
 
@@ -87,7 +93,7 @@ script: |
 
   register_module_line('AquatoneDiscoverV2', 'end', __line__())
 scripttarget: 0
-signature: yM8A72rN9Be7oFYtGg18BJvtmQRFab0/ci8XEB5V4B/rTHSEv/hX1GMbzjuEzABhuD/59LZYbDCjtZ0Jg+65vxOP2j0jF8t1XLjzqN7/l/zgrKzz5G48AQII4PSyusyk8/hzfeOyzsMVM1kcAjJA6uJwnzxVL9ZFQ4U2+F8MOJqBHlGkrL2x1JdJjXvN2DpeXy/DrhXUHlob1FFHI8xDEmxtKc6Xd3z2W5hSJ+gW28C0ONLqZ7FYoJQztoOKgl+Hcx5cygF3dC3NgDlfgosHuCIsSY1aB/6Di4b6Q0W+yZM6JWSFGU/gzLZ3E9mbakgIWkzjJI69299SpIcISkQqwg==
+signature: v2:V6eB+Twr+Ut2g9Z45vWEKQHH12AvrFCDXmu9PDizIjXUMlrGRbrIdpbuZunpLLl28OsZeGE4RCX8GxMnVwJuEwAimH7SS6fbZ74QmInngtgsJJv+PtAgcFbkV9ClBziE6iSXdWMcBCvD/Yj5bti22Ua1GODVa1mSRBHK/qJwI3fEWC7IWW1gWNaqsP/jEyOQVe6U8OUHfPYxkvDm8MNPX40cSBl9QSFWddLyXJJCz9bbcM4HU1EUIjtf2rTBRc7B63JWippEQPJd78joN5bzQUEmZJXO3Lfd2YQC+IaytzETPrsCSC+4M4L1LKK3zUwaVIQ/RDuezYHR+fwTf169mQ==
 subtype: python3
 system: true
 tags: []
