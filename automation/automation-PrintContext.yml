@@ -1,7 +1,12 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: Output format - table, json or markdown. If omitted, default is markdown.
   name: outputformat
+  supportedFeatures: []
   supportedModules: []
 comment: Pretty-print the contents of the playbook context.
 commonfields:
@@ -12,16 +17,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 engineinfo: {}
 mainengineinfo: {}
 name: PrintContext
@@ -34,8 +40,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('PrintContext', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
 
@@ -70,7 +76,7 @@ script: |
 
   register_module_line('PrintContext', 'end', __line__())
 scripttarget: 0
-signature: Lkt79YYoJvMi7tF1sfIFb0XMtyaGpq2LImI9utE4CswJ30zAkk6DzSYpz71wxlynlf9/3AEjCoYoVqKDXW91wV61adqXo3Itk8gRE9hallVmZtW6+3AvDw/qVP5V/s/fks+z1y0NBGPRXY0G5SgZDZrsxIyyMoXJH48NXiQtewNVjpQRpxRD7Uz8pjC0IH4EKYL/2NZtoyWrQ2FK6gjAzLZbnuZn8JUhk+uDl0xAKQ0tz65U4+lbNLTVCHn5aWp/22GG1ewcPj3X/g0QNmqV2rXFG98qXFG2ZaNApvhea+EoHUCOG7lX6Xb6HvgOK1oBzLBIUTXKv9BDnPImtDX+zw==
+signature: v2:qqCvGdrtXf8+qLJTtz/Y9G8cGK+2b7AGq0exslzy9lotuUiiBC5W6Eaoy8sAUPXZ3Pfjd0MV533nv/YZpLQPLyzv+nLZaSjGbsv2HCAYcFEJJ+gjboyTbertpjqRVHiwJqd5CU8iMlfcL2OX8DEWbsRJ5ilZK50OHFExtjUt/tqVwzpVn/2/C+Zf2j8kcRqrH1uspdzpbmbWNfTBeoCnpFuCKe/v2kUcDCQKos+LoX4bDUzxsLx29z50ax5J6MNvRFbX+zk7uGessiPGYjCebNay2fGgq8FwY5tsTH9iBWMhsUhFxbDB66FSzXp2QzAMktQtw+ySIkcqfZQfRfn6Pg==
 subtype: python3
 system: true
 tags:
