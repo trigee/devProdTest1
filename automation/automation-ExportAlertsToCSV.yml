@@ -1,17 +1,24 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: The query for the Alerts that you want to export. (e.g. status:closed
     -category:job). You can and should generate the query from the Alerts search screen.
   name: query
   required: true
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "7"
   description: Number of days you want to fetch back for (default is 7).  Needs to
     be a number.
   name: fetchdays
+  supportedFeatures: []
   supportedModules: []
 - description: 'Comma separated list of columns (fields) for the CSV.  (Default is:
     id,name,type,severity,status,owner,roles,playbookId,occurred,created,modified,closed).'
   name: columns
+  supportedFeatures: []
   supportedModules: []
 comment: This automation uses the Core REST API Integration to batch export Alerts
   to CSV and return the resulting CSV file to the war room.
@@ -23,13 +30,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 6.5.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules:
     - agentix
     - cloud
@@ -42,7 +50,7 @@ dependson:
   must:
   - core-api-post
   - core-api-get
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -56,8 +64,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('ExportAlertsToCSV', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
 
@@ -132,7 +140,7 @@ script: |
 
   register_module_line('ExportAlertsToCSV', 'end', __line__())
 scripttarget: 0
-signature: NsOvx+H/RyIWuTeS70Wm0lDyzxcg583pWks3I8RTd3r7OXgOyF4bgfGB8AdttEQ101QewzMbk0gwl2xJom4Y+2PLPwqdgfyzr1J/7jiIvDant1hTxX1hhRvhbYVYlSEDjR3z7ua1nXVk1Vc4odoHh4zb0bp9tpSf18Kon9Ygvc0QY5ST4nPU/xM4ov0sFOcnlLZ4q/WKgSKJ2SjJ1tkJYGlPxKti3nLS3qoQjA9PKXqcSdlxoOaHuiSH3neEl+pfXAbYEz3th0uciIfnWk/2J0LTI+TeQqXt6xdD4JwvTJcvkmSN7qXnNtI+/2NW+zETkEkSgw0NNIUPbzMJCbyLuw==
+signature: v2:mM3qWrnJYD1qWdyw6CvmvPLumiTM6uTox6ZnUXmjpVBIfD10J1AAUY7BsOCwKNGHpc88emkSfxAiQ50L3rAqgs0ZU/uhZMW9/1v7sf493WD/KtTBQc7LGDpyWhubChMn76u6pIFI0nDqXB5OEw4sn94DEBD3ly4tZkDADpPv5T3M3txzAPuEEE1bt7lu3Mqgr5aNUjv9M+77DmhCuTB+mRx61vk5rhSDxMECXg2/3+85csMLJOAz++vCLV7OnhdUgRlVAeNSHr7KqFTcEuD5B7ivectvbBZHSyff0IJy+o2zNoSybQOjkxC1EKMFIMGJpP0TPWg9tIAlz/LjtzZKfA==
 subtype: python3
 system: true
 tags:
