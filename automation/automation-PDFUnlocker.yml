@@ -1,13 +1,19 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: Entry ID with PDF file.
   name: entryID
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: Password of PDF file.
   name: password
   required: true
   secret: true
+  supportedFeatures: []
   supportedModules: []
 comment: Removing the password protection from a PDF file and adding a new file entry
   with the unlocked PDF.
@@ -19,16 +25,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/readpdf:1.0.0.9067966
+dockerimage: demisto/readpdf:1.0.0.14169403
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -42,8 +49,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('PDFUnlocker', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
   from pikepdf import PasswordError, Pdf
@@ -72,7 +79,7 @@ script: |
 
   register_module_line('PDFUnlocker', 'end', __line__())
 scripttarget: 0
-signature: w7ri+Zj4CcogN0cYjKErmN3/bbARotQ0kCb+GYHtTvHWFhUOyGB3g7igaW/bYVIwF9UfJ7PRYzB+e2FRG4+WDuOD7uHUY/UWp/Z7y4jyTplCzgkjOrWatqgkYAwNDPvfMufoYE36e96GI4WhoU5u94yE+BRK8rIm6Z3IgezsLGAmHrpeHMjNE3WP9Kw6YL0B+mCN1EE4kDlkKKqE8fddJHw/5ELDAql8TGuwJ9WkasXQhRmN1oSX0mV9WgNdpY9jr3ymC2tJYV+b9e1Bz/89+2NfC6DKlxjf+VlvcHknAGVNrUE5NM+K6iMI5v3ZKRENXL3XvkiSoscYF6K3OQ0FGA==
+signature: v2:Jx0b6dSvjOiOUzDIqcL35FhLNUiq8/nDzJ8dPznu/Z94EblyT4nSG4e3w73z4b6rQRbo7VgF21E4nR1tUgLTiTJt9cW2gi5OfhScpgEnMfEThO2IXW/fm8ywmy2TpbKpMkXIIAjvNIEytVjPff0aLkUGVkzc2A0F6eckUjWXrT4jmDH1HlCbsOIj6Go6x6E/rlaWyiIBCBMFeL/V4RXF8zzAW79xHT4+XNUk8vblIghh1QrSrMyCDmvr9Q+GwvnzIBFmh4Ib0kLm/HbMwq2XOrsrV3GwqqLcSLTQKh/SGpdk7K7ZYiKomPZfqqOUzbcmedB34+BhrfKncWn+1Ll3Cg==
 subtype: python3
 system: true
 tags: []
