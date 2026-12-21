@@ -1,17 +1,24 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: Information about the packs to install including pack ID and version.
   isArray: true
   name: packs_data
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: The key in which the pack ID is stored.
   name: pack_id_key
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: The key in which the pack version is stored. Enter "latest" to update
     all packs to the latest version.
   name: pack_version_key
   required: true
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "true"
@@ -20,6 +27,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 comment: Content packs installer from marketplace.
 commonfields:
@@ -30,13 +38,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 6.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules:
     - agentix
     - cloud
@@ -45,7 +54,7 @@ contentitemexportablefields:
     - xsiam
     - edr
     toServerVersion: ""
-dockerimage: demisto/xsoar-tools:1.0.0.11807991
+dockerimage: demisto/xsoar-tools:1.0.0.14665672
 engineinfo: {}
 mainengineinfo: {}
 name: ContentPackInstaller
@@ -65,8 +74,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('ContentPackInstaller', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
   from packaging.version import Version, parse
@@ -425,7 +434,7 @@ script: |
 
   register_module_line('ContentPackInstaller', 'end', __line__())
 scripttarget: 0
-signature: o2+40CDDSuN4mUsXG8d6xgjJdvd9VANcQGJ7w1RcWRu5xhWU5ZtHI+PJQzO1TDqhNGC2ae6SM6FqMMJIDQrtQXya+7mN6hqDV1OdKc1gfiHxKz0PkmNpYOdSZeYS7hg7kTNIElM5b+w5QoFZBvpQToBN5Q8ukpmEC7HMXA2A4NKSlxX5/TExj3/FBsb9Sg4Sn9mhxJKy4eQic/fhylxOMAuJaepzMOjGAe9yWnL4dDoJMvdupXxNvNpKBKmGoKKg5zH/0ulo3YVL7mJ2RyPWPY56o+drjUeLae5n8wXAC1YjY5kYfIBfexH8VJicsHU22UGcs6qHNcp0Ch76/JgKIg==
+signature: v2:ya6+WBEbiJwyTX4q+l7tXgQNG5rcCgWezRFnDIC1qCErga1CTS0y7xEJDRXT1GQ5GpW8WCpZ4/rZ6yzY9vAKHosuDzTq3NL2NWMBUYJhskhZF6PksvWHaYJAyiLPn+C3cmRJp46iw4gy4zSw3Y61yXk/JtGKwVrlg26dLrRfAdqvnhcH5z6Ef37y3GdKqaJljuJfuKev3R0WOIk7HAbNdMFCNGmbd55DcHdui0zV+S72+xXfdytbMmt4XMqd+SMQdbMi4k20OoUsMlmMEgVMQWEG7Y+yyJ3KZv8FweMBIzMT3MYWAFN2fNm9+qzLncmMmeTZyc1Di4Le8sKlXf7bnQ==
 subtype: python3
 system: true
 tags:
