@@ -1,31 +1,42 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: The indicators query.
   name: query
+  supportedFeatures: []
   supportedModules: []
 - description: A comma-separated list of fields in the object to ignore.
   name: dontPopulateFields
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "10000"
   description: The maximum number of indicators to fetch.
   name: limit
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "0"
   description: The results offset page. Only change when the number of the results
     exceed the limit.
   name: offset
+  supportedFeatures: []
   supportedModules: []
 - description: Salt for the hash function.
   name: addRandomSalt
   secret: true
+  supportedFeatures: []
   supportedModules: []
 - description: A comma-separated list of fields to hash. Supports wildcard "*".
   name: fieldsToHash
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: id,value,score,investigationsCount,indicator_type
   description: A comma-separated list of fields in the object to populate. Defaults
     are id,value,score,investigationsCount (RelatedIncCount),indicator_type. Set to
     "ALL" to receive all fields.
   name: populateFields
+  supportedFeatures: []
   supportedModules: []
 comment: Gets a list of indicator objects and the associated indicator outputs that
   match the specified query and filters. The results are returned in a structured
@@ -38,16 +49,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.5.0
     isoverridable: false
-    itemVersion: 1.42.22
+    itemVersion: 1.43.8
     packID: Base
     packName: Base
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10116658
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -61,8 +73,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('GetIndicatorsByQuery', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.42.22'
-  demisto.debug('pack id = Base, pack version = 1.42.22')
+  CONSTANT_PACK_VERSION = '1.43.8'
+  demisto.debug('pack id = Base, pack version = 1.43.8')
   import hashlib
 
 
@@ -216,7 +228,7 @@ script: |
 
   register_module_line('GetIndicatorsByQuery', 'end', __line__())
 scripttarget: 0
-signature: HE+4Lo1mhfk5Mb5n7R40sbeGOTTWzszHcTe1KBfuDZvazzNHE2Q9Y4O1BhBzhYCPsMpm2uwucbK2Q9X55kuulgaqv2rEfH1C6jb6VGAheggEkBTbro9d7K3/yxmYk1Y68EcnfNPJmEyNFUdib73hAl+djphoVA4KYD9W5J6Ji69KwZ1xIVcwJLU1Vokt9aJjIk6q2azJO7Hcvti0gU2zJl2QCJ7K9qdVkYffOBV3tLhSMwOtXPf88L23RuaBM2jyjEODzR8KV8Xr5aBDtmuRGLfG6Gt9adgk691a7SO1uJ05lNukBnkHz2Dwc519fpoWe48THm0tpkgVk7w/orJzmQ==
+signature: v2:qVVl769SPBZnnfluj8ccEwjFJvL5JeIO7GdXMGpvIXnnUmAiN8sa7WAHCloDJgVACKh+bu6w4Fryz4n1prsWdYAo0xTa0RhOmfWxCRG93s+L7szTu7BEiJRiuKYbaEYcd4flFXrQzOzfJJUzcXRabd/eQCluPx5zt2wj6BfUjIwXdapRh3zX0Nxi5TWIBzzl5M8/hc1NkBH2xuohw6gyJPXZwkfz8nNdfMfzUkEyCOiQFjr3T27DkhC4/syhf+CtrtrfmsMWjoZgWcIT7fgJZ+shGt0ZFYkX9z6jOsJA6sp7JrDtBaLayuvUErCuJZYtyNMynhRp15y1BI4QmuYfhw==
 subtype: python3
 system: true
 tags:
