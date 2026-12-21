@@ -1,24 +1,33 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: The context key from which to get the value.
   name: sourceContextKey
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: The incident field to set with the value.
   name: targetIncidentField
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: 'The incidents query on which to apply the copy process. For example,
     to apply this to all incidents of type "Phishing", use the query: "type:Phishing".'
   name: incidentsQuery
   required: true
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "1000"
   description: The maximum number of incidents to edit. Default is 1,000.
   name: limit
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: ' '
   description: Concatenates list values.
   name: listSeparator
+  supportedFeatures: []
   supportedModules: []
 comment: "Copy a context key to an incident field of multiple incidents, based on
   an incident query.\n\nThis automation runs using the default Limited User role,
@@ -34,16 +43,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.14.13053055
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -57,8 +67,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('CopyContextToField', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
 
@@ -105,7 +115,7 @@ script: |
 
   register_module_line('CopyContextToField', 'end', __line__())
 scripttarget: 0
-signature: L96hGqTNACUtCqDFC83hv1QBW/Whq2oXR/ilgAWtEvYN0OT2MxwmQHwFQ4YnfK55rgpiDs417wkfsbilfibccWdgHR8ee42rBwakwbSsVLJzQ2JU0LIce0/MbZDd30V4fZD6HiZmS5cqM+det1Mt5pP9O1pDbpd/s7Z/CXj636ZIHRTpotczWQdSJ6SsoeNYqRw5X6j+lR8OrnvEV7+voN4wYt8Jx0zaesEWrUmwCtUJGwxqv8N9fCCrdNR2r3SA9WL5cVUS/mOp+Kzw+mzk/T8Dgf9J0vGUTVa8ZXckbWh0zBpJHwyb4Di6wi1iJ+NxZLkAtcs3/2CXORI+W7Hnfw==
+signature: v2:aE4KK1PYpZEQz169ddRqrpu7Q3ocTqe6VEvAMNTDr8nxk1/GrCYkpV+DF8ROB2vsx9o2wuWtEEVLgIRgWIv/3EA2CPEcVB51x2D4QONhfjVaPdvQNN11vcuwUnx1WB8nI+6Hz1o3oJLETjq+E0EDEmkZer//g/njLZsyudKfVARVWD1UdaIm2siw7ZiHgMPhIn34M0wtXEBSU+9bK6LZJoz60/XLrNoCdm/HwmzRLVkKsGLi/Iu38JKHuRXUFdiKMkzidKrJcmfaDhi++VXjZkKzdVNNNye3ZMVJhTbscBxXEPQQ6yFj9yPv6kA1gpZJmXiDuf7CvWaFL5e61b9UHw==
 subtype: python3
 system: true
 tags:
