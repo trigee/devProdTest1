@@ -1,8 +1,13 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: Input string to transform to JSON object.
   name: input
   required: true
+  supportedFeatures: []
   supportedModules: []
 comment: Loads a json from string input, and returns a json object result.
 commonfields:
@@ -13,16 +18,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10116658
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -39,8 +45,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('LoadJSON', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
   import json
 
 
@@ -60,7 +66,7 @@ script: |
 
   register_module_line('LoadJSON', 'end', __line__())
 scripttarget: 0
-signature: fSCHJTgiO9U2lcZkvSuEE0pbw1RY9sOjTgNApMXvlXpxUpUfm8q18f96sFID4QlowzJvAaaBeNkx86POV+sIPCsQhUXtltOE8DDExBByfKjp2mb3oVL+UFI4xguRiJLq/XH7eL1JhKPItwMohe0x1hbBOveSOl7pWt5amxJHDLDFpgRS82Sa+hZupyG2LcNib7vEQ0sTyFfEkmW0hFy5R+TI8nTpkd5gLjBtzXBx+y7kTgmAM4MKaqD+ebFn/g5aRb09lKZAmn2nnidA1OAQi3IyYwJ37n6m2kj48zOA4afSr0o7cItxrhpxYRcx+A8fTGz47MprxOHL1qOmk6BAzw==
+signature: v2:VkBDfxT3pcAYlOWlpiXsIsi2fnlq82/ybh4XuDZug+rtoUHqu0rfBy1oojthV8x/eJukupFUnA7YSD8RPEm3wSkXUAr7rYVi1gVD5gB3i+EZJGiMHia8zXOjazZv82KIJ6RoccPng78pwTna+Lp+H+IKtzjrmp1f/9kFS1bX+DE4460EG7DHqfwc50bX1jwWe380FKKZ5xtUZEeMOlkHeUa4EuC3yyQvx4i0RZkYJ07IhpplQE+EcYItwsvqTw+r5yxm4Kth54+fFmaAFkCl9/AzkUtdi1kKenCY/PumhWtIB9MhIZhg2IKuUdEct831xDlGlplqETOEGiTWQ7tGvg==
 subtype: python3
 system: true
 tags:
