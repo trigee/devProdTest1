@@ -1,30 +1,40 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: The value of the indicator to be updated.
   name: indicator
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: The name of the grid field you want to update.
   name: grid_field
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: A comma-separated string listing the column headers for the grid.
   name: headers
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: Either a JSON or list of lists. This argument is mandatory.
   isArray: true
   name: input
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: A comma-separated string listing the keys to extract values from the
     provided dictionaries in the input. The extracted values will be mapped to the
     headers in the order provided.
   name: keys_from_context
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "False"
   description: When set to True, appends the new content to the existing grid content
     instead of overwriting it.
   name: append
+  supportedFeatures: []
   supportedModules: []
 comment: This script updates an indicator's grid field in Cortex with provided row
   data. You can input the rows directly or extract them from the context.
@@ -36,16 +46,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 6.10.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -59,8 +70,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('SetIndicatorGridField', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
 
@@ -218,7 +229,7 @@ script: |
 
   register_module_line('SetIndicatorGridField', 'end', __line__())
 scripttarget: 0
-signature: XEslq5RIBOtpMBC42NxspmcshFsaUH6Gc0t656iYi6su9z3CQeKqFAMftLmDob9mh4HH3+5pnZFdnydPtDR0AiT0FhSsLl/LSevTyXdvEBj/DEdmiDzXKSCYFCPOF+zozfSFoLKU7lo89XWuOcAcI+PPKAgM0dfttlTblM6us6gywTzcdCJefQ47Q6hcZbKEkclZB3m+Bg1k8KGIS08rfgHsyyg7Fjl8D+oM2qhiffS7gikh3RSfrkq8ELTARQtTJ/ZpI5ByZn0FoQgq3VqC+0MevA+z4ewijZ4KPzt1YOVo2oomBAfvZMZ13E0TMCaMGHOPa5AciWEkieUrgAWcAw==
+signature: v2:dtt4RIwdcduh+PSQaLmwtDxliloc5QiU6QMW0E6w7uQQIwPplNLTs6Nz3wqSa4/xOTJvIwwBSsb/hP5fWNAlLbM7fYIsbR2mtucoUQCdmzR1WBM0L3ER0Af3hZFtWr9AeByRxWirr6mR2ekdeGVf3eSSG7KT/Z+zmk6dEneW50dlbgd29yAkldFwlU6WVKqjOHz5jg1/bHph4paWZ9UAvMrqVfQBf7Xk7VIxAXjVY5KF2piE+UkM7SXgkqHcfpo0OB9G1Cqy0Cf7L2OYVOy8ru7kCtPXBQ910y9ReM3GuU00CyIwHf0UEjy7W8/Vfqyh69iu7zUINUFTPqZRs/YxUg==
 subtype: python3
 system: true
 tags: []
