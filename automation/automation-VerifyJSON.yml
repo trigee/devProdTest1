@@ -1,10 +1,16 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: JSON string to verify.
   name: json
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: Optional schema against which to validate the JSON input.
   name: schema
+  supportedFeatures: []
   supportedModules: []
 comment: Verifies if the supplied JSON string is valid and optionally verifies against
   a provided schema. The script utilizes Powershell's Test-JSON cmdlet.
@@ -16,16 +22,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.5.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/powershell:7.5.0.9017890
+dockerimage: demisto/powershell:7.5.0.13862703
 engineinfo: {}
 mainengineinfo: {}
 name: VerifyJSON
@@ -38,7 +45,7 @@ restrictioncenter: {}
 runas: DBotWeakRole
 runonce: false
 script: |
-  ### pack version: 1.22.52
+  ### pack version: 1.22.83
 
 
   function Main() {
@@ -72,7 +79,7 @@ script: |
       Main
   }
 scripttarget: 0
-signature: vrpzkA9ksg9ma0eFMdUJODmV/nKTrECwyH9BfVsH3Y37TUyV5jlnMt9prJOrg05LBfiAYhi2cjrk2DUVPpGkMaj4nSnHw2KSXjKrZPCmqGjmBiFcu5r6V+kysfxnqC9pPOJrkYpQoEPZmOZbin8lNJcnhQgZv0SUI71EAjK7r5d9iRjWuUfAJFkyTas2Rypb0pR0w2bIHnjcbCov+oi+bAjgWDb1b44dfY3tVAtoHtKa4q4mFebIILvuroZ2EkS7HBhj54Vtai+v2DqtzVIdx01gBxqFqtM55UZHhay19ZxoxtmjMtZlU94qiXdgEZTk/kU4owpgbFg68c28Kw2ndA==
+signature: v2:Qpkwix4Sq25pVwivGAo2LZvzT0zQJYTp+PzbFNEma+4fTGsFmaax8EmBIKnPJ6IchpmABiokg67aAqiBpYOtmYMepO06IGE2R2IRBedrNiknzhAc99QER6SewOLtbeZoEKgWa7IY5RC5tfTg9r1ay4pxLNHQAALlcINBLC/HF0gtBoOpqpwmExDwFMtQClrdYVwpbS91SUFVRgVHUJkJCoNrprx+qb0EqR4UPehkmcZeQAet9oPgtx+y//CwFsHd+wMjyzlmgkBr4apNWGAsQNsEQ06MX0Ymzi3blM2xYetImaS5aaWXVLCj6eMmqhOletxO1El7ud7vQvzzLqjC0A==
 system: true
 tags:
 - JSON
