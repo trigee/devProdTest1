@@ -1,18 +1,25 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: The query for the Incidents that you want to export. (e.g. status:closed
     -category:job). You can and should generate the query from the Incidents search
     screen.
   name: query
   required: true
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "7"
   description: Number of days you want to fetch back for (default is 7).  Needs to
     be a number.
   name: fetchdays
+  supportedFeatures: []
   supportedModules: []
 - description: 'Comma separated list of columns (fields) for the CSV.  (Default is:
     id,name,type,severity,status,owner,roles,playbookId,occurred,created,modified,closed).'
   name: columns
+  supportedFeatures: []
   supportedModules: []
 comment: This automation uses the Core REST API Integration to batch export Incidents
   to CSV and return the resulting CSV file to the war room.
@@ -24,13 +31,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 6.5.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules:
     - agentix
     - cloud
@@ -44,7 +52,7 @@ dependson:
   - core-api-post
   - core-api-get
 deprecated: true
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -63,7 +71,7 @@ script: |-
 
   register_module_line('ExportIncidentsToCSV', 'end', __line__())
 scripttarget: 0
-signature: rcF4/5Mybqc12ADt1CoLcs1Kr0b9xmXOZBMYMMKSS9/6Q5BeXM505zNyAyaYtx/hQa6MWb7+A3KgOW11qb00BCOUqDtvMNAMHmYAYE8+XcvaVzcgwoGXD4hasDF97UoQzerh3fdY+7pdesrcHc9ZwHIzhN8PMm7d7c6bAttbMH7/Gec9BhcPcALtx20f8s0E6+33X63jlyfaHJVZfWnOyID1nj+dIAxjMb9nreSLkRon5BQI4pctkTaPJibWWey4AO+c43EVQCvVUX62q+3TWqqeYZsZX6Jln2QaNOToCVuig/qlkQa6uF7YB2/O1hRWnDcRxIZGOvtMz9DQCiYWgg==
+signature: v2:VEU7MAO2f60AdNQlKV8gfO8XbZ4tU4AVALi3e/kn8QBGL+zrr5wvlXeITTvi3ynN6kR5kHMtIHGO8LhwdjfiulD3XwnkdlxUI27tq6Vwed+OKpZ11OFX+3cSoowMP+chc38x7fiAiguqYFYtnH9qFAfduIHCEs3plqo8xfFPYDg6nm8sup+mQgtAait+vhtN0T28+dnjqfpjuWRC1ovOIbaFRMf+jhuxJjWr9/msVNImhS8siFeN41RvfDpavUswAfWU98+XBe5IYTsx25DECYef+jBKlNhpf42W0OWziYxlh2h5ji/jeHdyEk12KNxV8wDjuODBTp4MBAVb4qZdOQ==
 subtype: python3
 system: true
 tags:
