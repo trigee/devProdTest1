@@ -1,11 +1,17 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: The old value of the JSON.
   name: old_json
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: The new value of the JSON.
   name: new_json
   required: true
+  supportedFeatures: []
   supportedModules: []
 comment: compares two JSON files and returns their differences, such as added, removed,
   or changed fields, in a structured format.
@@ -17,16 +23,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 6.10.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.14.13053055
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -43,8 +50,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('JSONDiff', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
   import json
@@ -118,7 +125,7 @@ script: |
 
   register_module_line('JSONDiff', 'end', __line__())
 scripttarget: 0
-signature: XiF8OwZOl8e9q6adgynI+Caweci5LsiIGwWYVyUO1G2X+TgcBGPjLitwUTtHoGmj1lug1gRSJKd4nfQwto2ht3OwSREwqJFMO0JVVkESIldw86gK48FLYuYjj1N1850h5tbSt3eCALCOHKjRyXxE9JUdg1xZUGeXdY0cQumchDo5TsCgbaY93vTMMcU/4buf9WyJKUuZXXsCNflpJcBmYhHqPFnfaL5QV8OnNIafqchkFzd+te0WyKOlOlizbdMlxyW3g1aSFB9XA7J7LwF5yzg6IKsBAaDJ6hT/vdyrl1Vzz0N7ExEg9HnWMPC3/3LH2jOY7upv136ixIXxrJsEaQ==
+signature: v2:AUwSOQUVoigRam+602NkZWj9Xm2njQbNlTo6RrhoOBQPpZbazd6f67lGgyvZdB/ubbEumh2CY1gpWYCiYgvHKtcbTyzryGkmIUJNDEbAbLRMilbg4jDSGAEf0JHphnWgXTnbRmqHnFkB/qNX+MIGp1F1hK6HGXfoZjLRVFocoooOnlDvavrx83ST677h4qeEfkEaQP3NvJ/ZjC9II6YcakNxozzyA2FEKaHTcRt9iEtSJqK9KrfYKamkst0HgAg3EgU8+oso4+MBZXXwZgy8AIpQEK/upkcI5bQGJ9jzcJBLOnMbHCz1ER7I/Zkd37yN0tpj3mZT7jJgdhbOJby/Tg==
 subtype: python3
 system: true
 tags:
