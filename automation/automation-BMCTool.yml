@@ -1,14 +1,21 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: The RDP cache file's entryID to process.
   name: EntryID
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "False"
   description: Should the command produce verbose output.
   name: verbose
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "64"
   description: Image width.
   name: width
+  supportedFeatures: []
   supportedModules: []
 comment: Parse RDP bitmap cache data into a single collage image file.
 commonfields:
@@ -19,16 +26,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 6.9.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.14.13053055
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -45,8 +53,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('BMCTool', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
   # This tool was developed by "https://github.com/ANSSI-FR/bmc-tools" - Thank you for your hardwork!
   from struct import pack, unpack
   from typing import AnyStr, Generic
@@ -1562,7 +1570,7 @@ script: |
 
   register_module_line('BMCTool', 'end', __line__())
 scripttarget: 0
-signature: F3PsUcZu8+MbAqWy12xenlmdJrt2EtGQLdyHm8dg7ghJH7ZG54kIk3W0F242IyDDG+5XGcYP6doa2KZ5rtC9hFvr4gDXKln0n0OvoBSNb+heMewVR/PxOzsKVoeiIXtTNNzaoilhBlvo/KDmGgowIHrgsH+hC+4IsOHQxw1YvcUb8kn9CIgxvvDBDmF7bL3YlitPPBRQnoF9O0g5jw95UYnfxO1GQaTDhgWfFoP1vMnEMGCsGJp5TQE5/evDc0rbzIvlaRLdgHW+f7OTeaTHspxPZw/MyjGdPZb1B9vtF35cqfPr/H4d6Dugc3OzRtXAbtPYA4aFdqrXJWTSfwTW3w==
+signature: v2:EVHAbhgsTCY+3QgKr9ZzWa3eK7f1lIB/o0nxBQoK5T9JfBwYTBSEI2DF7MytXOiL7HOQYg4QCBVcnAB76iE3BZf8WjypmTHB8ZYsIzNkW9jgwCfMDNbTnZu//MhBzz2DS9H8pTXpZjkwVals93UP+Pux1KdyYXUbjv62fuSFqinlchyDOq6cr4lWqWo7faJPRInrYjOfEygR1Xne+KIsSunD/6HEU8vkTAHEwCnt+prLTWx4PY27kkQTlMWXYRKE1aeigiHpIpReVoDZoMr7tT9sMVFBpcH2daF1crJ6bZlbetd4S7jyZHZSUwmvoa6ZicY7y+0gbwTcLbFDsciqHA==
 subtype: python3
 system: true
 tags: []
