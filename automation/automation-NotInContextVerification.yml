@@ -1,18 +1,25 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: Command or Automation script to execute each while loop iteration.
   name: cmdToRun
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: 'A comma separated list of command/automation arguments and values
     to run: key=val,key=val,key=val'
   name: cmdArguments
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: Watch this key, if it is equal to value argument (${key}==value) then
     exit while loop, otherwise continue to next loop iteration (will run command again).
   name: keyToWatch
   required: true
+  supportedFeatures: []
   supportedModules: []
 comment: "Not in context verification is a script that executes the given command
   and verifies that the specified field is not in the context after execution. \n"
@@ -24,13 +31,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 enabled: true
@@ -42,7 +50,7 @@ restrictioncenter: {}
 runas: DBotWeakRole
 runonce: false
 script: |+
-  // pack version: 1.22.52
+  // pack version: 1.22.83
   var val = invContext.keyToWatch;
   var argumentsVal = args.cmdArguments;
   var argsArr = argumentsVal.split(",");
@@ -65,7 +73,7 @@ script: |+
 
 
 scripttarget: 0
-signature: twD3W9AiGjZn0L04XUwcyJR9aQvGmFw6DjOfWLxFAoPIeWlYrECRq2uEQauUh+ZK1gCljpZIjLzmUQAH5SzZV2JEFx4fUKJXt5NDSn3R9pJubz9P97lAc1zrLAEE3lT3G+0SBthXpa62WvlO+MHrd0hFcO5pigij1CQIjD6oVruJZKTx3yfZtRgoJ0d+wuqRzY3xdkjIgjiyeq4UDYHT3sTj3INRcC0jAF8WzNSVeoqA9/QaeueMNb7/Tx0O/5cs5lmzqDIw5+tFfZBoEC9a2UhJTv6OFY2byzbN98sPzMIJCtmHFusZBaz1PDtbSb6Z7pgO3uyCewiTlVC/Bnjflg==
+signature: v2:2YDRPQ1tsljp87MwqSX4yLMhD0FHdDaP40p7FJJeVxtvvalC44AlSckKdSF69JY26Bpo7o8omWxiGd2069CJxpuQStRDqIEl7rDfBXuK9EJZ7aGdwGe58pcBBAD9U9+Jrad2j85QW0uA/Jd9DK7GXi+xNlrnN5wBTEemzXJN+NIcLTgr4O2i7e/1eHCV21DqXIWPhmOAGSxbEBG5p+SpROBsIvd5BNGRVx8kdJddfU4ehKUiHNdbR6OWfURuBtBUvkcE2XanWj5wKFWoMElv2pHfRXbxWfhHhBkEYsgLellHvTqRLgk2G71iAkN6/Q2Z2uTyG8B37+2gvni72OXVuQ==
 system: true
 tags:
 - Utility
