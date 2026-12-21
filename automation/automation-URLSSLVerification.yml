@@ -1,9 +1,14 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: Comma separated list of URLs to verify.
   isArray: true
   name: url
   required: true
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "false"
@@ -12,6 +17,7 @@ args:
   predefined:
   - "false"
   - "true"
+  supportedFeatures: []
   supportedModules: []
 comment: Verify URL SSL certificate.
 commonfields:
@@ -22,16 +28,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 engineinfo: {}
 mainengineinfo: {}
 name: URLSSLVerification
@@ -66,8 +73,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('URLSSLVerification', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
   import requests
 
@@ -228,7 +235,7 @@ script: |
 
   register_module_line('URLSSLVerification', 'end', __line__())
 scripttarget: 0
-signature: LEgg5xE3+8QK6lZNBou7/IJgBPTMIZs3SqszRMiZQdY6DBUFxUUfqrx/5pNX5GNRi7hzDWgH/SBVs2fNA8jUxdYinWTvTzLKmcLhaLspsgB21cHwJnt3zwK1jjVOgJCAJP+7GWdGmzjtVqGUeD0u0Cbzpt2nQsIpXuX5kDHbLXyHQ56A12mYbh3G1+6lyQnWYbswppOM6zFapMATmOH3mRgOeFhrHHKwQgdDroYWy1XSG2ROfnlziUzPLx2bIcg+KJUQ2VX7ysyN5srMSTA2mkLH0mKFfr6ygbvueFI2tgBMTNCsF1jPOvduyC0V6V06/6kol/bX5Q6Xj3cTjLemgg==
+signature: v2:a5UP61RI+KQTY3r2bErZ66sxYUJnVFjokJHohg0kOYXs3H4H4Mb+hbcYR9pFLbNDy8ppJ9q9ecHhyhTGG1TiatCfjQoPOnb5LK7J0b5WdbIj4eI4r/olTZ3PBxW+RSF9yRfeHUPtbF5pqIA/zaCjAeHqopnywsZm1QZ4vr5GNRsQzzN81vRwDFEGIuE3M62PDLZYdPGv2St/0t1dxzwocMeKVsjr9Ci+L+uSbgeNXbIPyToKx33AEzD3sgmanQXhLtKRMVTMavqtU1PEv64T1xQnSh69K1/hpvyCwFyigvYMCltJ7X3Owtcff33ICQHLxHyUGCdbiApiTMrCBypTlw==
 subtype: python3
 system: true
 tags:
