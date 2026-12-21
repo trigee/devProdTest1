@@ -1,13 +1,19 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: List of objects (dictionaries).
   isArray: true
   name: object_list
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: String representing key from which unique values should be retrieved.
     Use dot notation to access subkeys (e.g. 'key.subkey').
   name: key_of_interest
   required: true
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   default: true
@@ -18,6 +24,7 @@ args:
   predefined:
   - "True"
   - "False"
+  supportedFeatures: []
   supportedModules: []
 comment: 'Given a list of objects and a key found in each of those objects, return
   a unique list of values associated with that key. Returns error if the objects provided
@@ -30,16 +37,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 6.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -56,8 +64,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('DeduplicateValuesbyKey', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
 
@@ -113,7 +121,7 @@ script: |
 
   register_module_line('DeduplicateValuesbyKey', 'end', __line__())
 scripttarget: 0
-signature: BM/OKuFgKbOsWLPz6ymrLPiZhoDgF53fCIDAPjDUTQDDd2SRwRBuBoUS7DjZHVFjmoroEf9/uTarFf3SO95objrouFHMon/z9n2wSzMW0O01HUg68Qi/GAET4l/x7VeNB1QFB9p4Ad9DdVO0E6OC1HTFtCAG5AUA6v5DeLnwurYksTVNwI1f4NR8wfnI1Brh3bvFD1c/qRi1GPTQxpX6ERNEXUICNSHdVJM8KpsVnindtlEGslI7rrGhK98tctlcOJIyiNXOTmNmGvDAa9J48l8rib3fsOdmnJKweEIpsnAgBF3Kfrh+PxQZ43dyUAsx0aPdfD29AX/v6VSAyGkemA==
+signature: v2:n2g3FAgc3KKFoZ73P61u7/5LnFOFcXD9FmK+t7Y5rTi+3U28IuN40iTqkYVVcwpDcpGqQLW9cciuOhvTqQmGKzUdm5CRfOVb2BIuXaHSmR/glYS8gwK1ClbbatLfb6qeNR2WN1H5wAKpxlbFSTsjmX6dbcws3aB8UAAqUaDQ1UvvnqjTqus5wD621Q9ckcNEhDyCN+btaWvLmiceGVddt5djlBbdNK3Z8Qr9i3gVcOEKXX544Slv35hxb7QkLA9ZeNwQNZV6wu+eha9dPI73s71IbHytFlraCNAg3e+Sd/jWnI01PAiKgh1HoAyi6XgyzvuHBIitynrcr8uNZIxbuA==
 subtype: python3
 system: true
 tags: []
