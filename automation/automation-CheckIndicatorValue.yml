@@ -1,8 +1,13 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: The indicator value to check.
   isArray: true
   name: indicator
   required: true
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: none
@@ -12,6 +17,7 @@ args:
   - none
   - base64
   - url-encoding
+  supportedFeatures: []
   supportedModules: []
 comment: Check if indicators exist in the Threat Intel database.
 commonfields:
@@ -22,16 +28,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 6.5.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -55,8 +62,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('CheckIndicatorValue', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
   import base64
   import urllib.parse
   from typing import Any
@@ -127,7 +134,7 @@ script: |
 
   register_module_line('CheckIndicatorValue', 'end', __line__())
 scripttarget: 0
-signature: bQknu19IKBUfAWNeN4Ktjm702eb3C4iXlnsbwCIF/LdphXC2lpJ0UGcNsNGmkiDEqkVz5aA9pftpbiiF35EuGJTQlGjd5RzyD7gK9jA/uSerjDQzsTSlcPfMDw5wEG/U6KL4YN/Ou462xTK6MOSElmfUspG/8whGK/r0GrGJ2nwpesEqkdF322e6iTRSvnJgxBHcZW1zItmZerHc4Ax6a1d76gRyYOhh/7RFY26SiaeyBXQUJpGNSCLP/hNX4zWT843cNVmBH00vG9IaJGlWBZsfrNeXBqkMZ47JxIC/W37QdNnNSi4Zx8NhFnfLFTrgApoXcS3QKIUmE1dC6fK1eg==
+signature: v2:JegHJWnGf6zlM9KQ7vdNxeXZeTFDm2p3BMqqHZGhq2OsQeesbYJ7sxLY721ym0LMtGFRDXjwTUzSGIEdqlOTFDlbPhodCtHVHPKz9O+RH86E2WEpxdqHkrYGsSAe7GXBl0uN2PCfuCnaVYmsmExMWNsCzIY3+qFjQCqhk9JGzkk5TysI8An0ohQoVSBm9E8NEZlerXso1uUbjNrJd90hshk2BlujCogKVY5D9yON2u5JB3wU0bSQLLzGOsxE+ERlMrGydhoteOvfewLACasb9Tld3o1SunrgLmFNLAVIbLvc3hDyM8XC0VEugrI89DI7gKZDauqNAtZ87Jpx+PlLKA==
 subtype: python3
 system: true
 tags:
