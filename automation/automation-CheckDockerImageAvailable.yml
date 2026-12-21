@@ -1,7 +1,12 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: 'Docker image full name with version: For example: demisto/python:2.7.15.155.'
   name: input
   required: true
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "yes"
@@ -10,6 +15,7 @@ args:
   predefined:
   - "yes"
   - "no"
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "no"
@@ -18,6 +24,7 @@ args:
   predefined:
   - "yes"
   - "no"
+  supportedFeatures: []
   supportedModules: []
 comment: Check if a docker image is available for performing docker pull. Script simulates
   the docker pull flow but doesn't actually pull the image. Returns an entry with
@@ -30,16 +37,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.42.22
+    itemVersion: 1.43.8
     packID: Base
     packName: Base
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.15.14069087
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -53,8 +61,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('CheckDockerImageAvailable', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.42.22'
-  demisto.debug('pack id = Base, pack version = 1.42.22')
+  CONSTANT_PACK_VERSION = '1.43.8'
+  demisto.debug('pack id = Base, pack version = 1.43.8')
   import re
 
 
@@ -67,7 +75,8 @@ script: |
   ACCEPT_HEADER = {
       "Accept": "application/json, "
       "application/vnd.docker.distribution.manifest.v2+json, "
-      "application/vnd.docker.distribution.manifest.list.v2+json"
+      "application/vnd.docker.distribution.manifest.list.v2+json, "
+      "application/vnd.oci.image.manifest.v1+json"
   }
 
   # use 10 seconds timeout for requests
@@ -213,7 +222,7 @@ script: |
 
   register_module_line('CheckDockerImageAvailable', 'end', __line__())
 scripttarget: 0
-signature: PGSZ30BshDKTx1zUWhbeP795D2QYQF5kFfoIodq22uVJ3nMRWl4CWxTN9anfEJWvpmqJB6DvyFkkWRBhC09E3Ji1pvM4cEhPBOgGhoKV3RXwx4vMmVG3BD5dFQV6nlV+clj6XQyPvhFMVGweADp8kHk2Mtmze0f44kEb7+4qPXQePojkgxlMetBEN1hLu2ZPjdyApmUhQN9nKMQeh668RSeP6bnYCX+KrhG78gYEK/RNXJgPiPKo78COscRpDEF6MEywZzZdcsetZMQ+LR8ID9rzKmOYep4gd5ex3sHGKsc9M3nbU72zt6h/LzOR7cS+ig2xBZRr2xydqecfq35cpA==
+signature: v2:PQyHoD5/5CGZju/m9Jo6souF31GUe2TGfEa+KqwpEIejH5ZKL7z9lGPn+d+SwWi3bW3mzmEUOHFwoT6GjD6UasiWNRwQl3KC9/AvHr+45VRlxcd5tO2fC+ZIVSm6MeEZqZvFWXlDi30xrsr84ppR0TBMdltG8FhuQofwKqFfG4Is9hOMeusacY3y5fGOqNbKPDKE2UcRXCsDvPxsUP/fdGzxE81/uCMiaq1PYU96895lPx14BdXIjnQBSxT+T8L1Ar6zOEQUAnFw9IjjkW9PTrXgvOYgNLnZFjSjdXGpDjojtow0r3kqeQzzVSx6LxEpUKYP81jMijcgw91xS0CtFQ==
 subtype: python3
 system: true
 tags: []
