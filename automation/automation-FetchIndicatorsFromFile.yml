@@ -1,7 +1,12 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: The file entry_id from which to fetch the indicators.
   name: entry_id
   required: true
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "True"
@@ -11,6 +16,7 @@ args:
   - "True"
   - "False"
   required: true
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   description: Sets a default indicator type.
@@ -33,34 +39,41 @@ args:
   - ssdeep
   - URL
   - Account
+  supportedFeatures: []
   supportedModules: []
 - description: The maximum number of indicators to fetch. If this argument is not
     specified, will parse the entire file.
   name: limit
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "0"
   description: The index for the first indicator to fetch.
   name: offset
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "1"
   description: Only for spreadsheet files. The column number in the spreadsheet that
     contains the indicators. The first column number is 1. If this argument is not
     specified, will use at the first column.
   name: indicator_column_number
+  supportedFeatures: []
   supportedModules: []
 - description: Only for spreadsheet files. The name of the Excel sheet to fetch indicators
     from. If this argument is not specified, will fetch from the first sheet of the
     workbook.
   name: sheet_name
+  supportedFeatures: []
   supportedModules: []
 - description: Only for spreadsheet files. The column number in the spreadsheet that
     contains the indicator types. The first column number is 1.
   name: indicator_type_column_number
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "1"
   description: Only for spreadsheet files. The starting row of the spreadsheet to
     fetch from. The first row is 1.
   name: starting_row
+  supportedFeatures: []
   supportedModules: []
 comment: Fetches indicators from a file. Supports TXT, XLS, XLSX, CSV, DOC and DOCX
   file types.
@@ -72,16 +85,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 6.5.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/py3-tools:1.0.0.11597437
+dockerimage: demisto/py3-tools:1.0.0.14648826
 engineinfo: {}
 mainengineinfo: {}
 name: FetchIndicatorsFromFile
@@ -101,8 +115,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('FetchIndicatorsFromFile', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
   import csv
   import re
   import traceback
@@ -392,7 +406,7 @@ script: |
 
   register_module_line('FetchIndicatorsFromFile', 'end', __line__())
 scripttarget: 0
-signature: wQDkBDNu9OqGkt5/YA8glH4iPugQoNpT+s3m9oXQqnWa0y/ckyCG4ia/U44yAjSA7yEZh4chUJET2X1hX2VOpqu+/9dWcsTU4JQodxIp2Wmed46YZMUAO1i0KE9JrZ9oFoxKswcT5+d0+oNVHx/waNDXxS9MkIRPw9bxDP60WhiLbV65wn4wR5CUCtb6/wPsBmHIP/RHoyQxs/KLFSIoPJddjlDwV7UhiXnMX5Eldd6vsBqF+yYAd0X2SF6Kp1rjE3HGpFGg9guKXtmz7p6pRBO0BBWE1Tsb5KxiK9bt1ohjoR7K8BXiSai5zJvhcOR1Tl/DQq2XgJVeLjAh+fawtQ==
+signature: v2:00c/CmzjvtpY/cSNdnXftUDsrEScqoQdRWVJMAjhvaDi1NaVbJmagJlqgN8f5rTdG/0kV1U6kE9mdHQIPi3CFMnvPiI91B9hHQ10Krb7RaHbZfxNlCvV85WPnfvuoQInyn/AYkeFEWfbBivW4aInxD1tCIMbNVjF0JqWXro2jq5XL0vrQVo4qt0BXxhi18bahpy8p0xrDkAZT46NILH4FKDWyCbbOorX58wr2hFFggdLTvwrJV4WKkjxfSkclWUTa7OAAovSxvsw32lXHWgPGQh/3NMqVqpgp3e9CuuaEQuKm9oDIMot4o8GpG4hkN9M1E1fxNGmwpDKUffncztyLA==
 subtype: python3
 system: true
 tags:
