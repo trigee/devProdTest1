@@ -1,15 +1,22 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: Incident to set context values in (Default is current incident).
   name: id
+  supportedFeatures: []
   supportedModules: []
 - description: The key to set.
   name: key
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: The value to set to the key. Can be an array. Usually, a dq expression.
   name: value
   required: true
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "false"
@@ -19,6 +26,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "false"
@@ -27,6 +35,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 comment: "Works the same as the 'Set' command, but can work across incidents by specifying
   'id' as an argument.\nSets a value into the context with the given context key.
@@ -43,13 +52,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 deprecated: true
@@ -72,7 +82,7 @@ script: |-
 
   register_module_line('SetByIncidentId', 'end', __line__())
 scripttarget: 0
-signature: 2nUiSaYKPiJPLC7H+Dirr2/QGfluqMFjkX8OlBX5b97u0Nzd4DSAvTQlF0owAtNkPBjloSdrR9zIoaoDrYRkY0S6hKguo3yFq6lCpNBkdOoeVXY7yWsYs+jmKbwuyIdQUGhxq/FsWOFob5jQzakhKu+Rmw0TXA+w+ODTihmee7oAB7D6zd4ISzsfyt+0Cbb58gkmi5+xP0D9osI3es/gaWPVF3TMeoSqFC2qSzoeDLXt2kwa3cyVrTznMpQ2CulWipVN+sruHWta6MAOpWF1q6ZpGmApH4LObDIXPCILNxy9WYij3fFOreJ23OBOBTLW/IeZwhEJ8ckhzy/I2NdpaQ==
+signature: v2:JixINSOByt1DalRkQt/oA3m3CKz+KvxqLb2YcgjgX25IboAMUOZDWaqXfMKxyk/JnZ1/CArKG6i8wjXshC0ZrqfxayZ+NkXiy5VZT9fgiYTeopLRczHPCWxza4INUfg/M3r82Z4v49cO2P0dZiNo/GKol+c95RIuoq+i8/iUxWWlcC59u58150v11mLMCcuotwZoED32+TWOvOfYEpnyRyocu6pP0QDea4YG0BWRhE7lhfnmUR7Ka8/C0ubk2mePx/sbHkgIQBYQIknujeOlZxjIYl2898dCCxA3tPFKAF/RKVVau/kOwyf+jPcQJ/+NA0q+mx6gziwCXiQOse1emw==
 subtype: python3
 system: true
 tags:
