@@ -1,13 +1,19 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: The email address to check.
   isArray: true
   name: email
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: List of internal domains to check, comma separated.
   isArray: true
   name: domain
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "no"
@@ -16,6 +22,7 @@ args:
   predefined:
   - "yes"
   - "no"
+  supportedFeatures: []
   supportedModules: []
 comment: Checks if the email address is part of the internal domains.
 commonfields:
@@ -26,13 +33,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 enabled: true
@@ -57,7 +65,7 @@ restrictioncenter: {}
 runas: DBotWeakRole
 runonce: false
 script: |
-  // pack version: 1.22.52
+  // pack version: 1.22.83
   function toBoolean(value) {
       if (typeof (value) === 'string') {
           if (['yes', 'true'].indexOf(value.toLowerCase()) != -1) {
@@ -133,7 +141,7 @@ script: |
       throw 'Error occurred while running the script:\n' + error;
   }
 scripttarget: 0
-signature: vDCWDT2At2S3n9vAfkxu6m7MCimiqHoN9ZG+mX64LamMYHb+GEX8DZzqbtiJ+eNICZoKx72RfKEX2xsvnZtHcWDBy+kULDZuqeeWOe2ZHqDLCorBX/JRxnKTPOBazxmmX1afFWGcIHxYB+ppq/e/qA+JBYaOwGFjHQUMLoqGOhGEf82jRwve8wUzwQYVBmlviST5XUvUUthd9iutHkgDeLZsb+V/pPzvgqeS7bCnI/JBjTZSEzaw7x5gJqsih4wgyuOfeW0FXT/isFngHyMnhNA0UqJ4DtiXetHI+c+PVk64pp1j9m3dyFTWQrmgzWf5JLIuHi1uMBjwBuMx+9XLWA==
+signature: v2:g6eiElmdJT8YsI2785GaAsBlp8xW2V8SPsKmDsevoR8Zky9yaNGq+9iiFlk/SU7zfg08tOim20MIpmONRl6ACwrlmey0KzfWNOXWqrt/lfNKkAQKy83spRriKkJIkqa1mRW+3BAWkmWhbHJEZR6ie13+YpH/vTVdf10xh0TNhlzh/EP4ILgsPd6oDWHIb0nZKUo321VY/zmaPCsJvy9OUfq71kQO7mij6LMXvvDjYJiK+dBOw/rep7XS9O5mV+A1Z+ObF3fZ/gjohkKdvMirwZdreViv/2r8tKHJlerrgL9eYmpKkLld/RA6PqbNbeb6iD/21IQCoh0eRLpNuIIM/Q==
 system: true
 tags:
 - email
