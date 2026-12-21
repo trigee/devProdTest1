@@ -1,7 +1,12 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: Incident ID to copy notes to.
   name: target_incident
   required: true
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "true"
@@ -10,10 +15,12 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 - description: Replicate only notes with these tags (array or comma separated).
   isArray: true
   name: tags
+  supportedFeatures: []
   supportedModules: []
 comment: Copy all entries marked as notes from current incident to another incident.
 commonfields:
@@ -24,17 +31,18 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 deprecated: true
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -53,7 +61,7 @@ script: |-
 
   register_module_line('CopyNotesToIncident', 'end', __line__())
 scripttarget: 0
-signature: q7Hjrp7GmGGu8R5L/nZeVYa5Mh/6d9ETSKNKPh+3u3RZAOeZ5UZRtwAyLkgvrWpnmddPLtoVCcg8fW2/TkFMDeX3lhWSYAQBYW+fzEkWU7YU6waF7gR+5dYQ/2UvwOh3A0ZUuM2LwY4IYyZZa2uBkoI7V1b71gVAmYA7b7ZCGkBPPZXt5My/Dqah7fGDX2eSSMQ43y288rd2CutoELRYWy8BZ1Bj8U4yeXBDggakNOeFQ6d5smAHLetIMuv0KZd03DMonUiqkYQeYnsswzrQEJ1aFq0S2veLTCItSvK1TF8A3tMY5PlXut6RN3V8VMdMwe9C4fY23IqpuG3gg/77HQ==
+signature: v2:KtKihpvSgcKSGI4VgzTC8FIHgGFR8Kis3BNV6sK/3YNMhsE4+KZIgy9UsTM2o3Edl4F6TBDePdplfLGFwX+/M5Axfx/CLjjRV5NoKxs0pUsU7Ht3K85lNuTSp8hg6+2KKYhU2nVeoSGE04nc1lXjWhGBD+7o7kcX2K5YIeSbucYPbGcxB8CNXG3Vf887GB0cTbBrjS42PULDikw+3vJxwv5mHLTixU6qT0WGJxT/Qb5/Y92fHdA+2LpoixDDrIM8VY02UNPQMaFIvB6DtpSbK9/BIUlU7Wy55R3cyNSIxW19yrbAuwEilrH0rRryILW+6mO3FB7qKK0GMHd/s0s0fw==
 subtype: python3
 system: true
 tags: []
