@@ -1,31 +1,43 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: Left hand parameter.
   name: lh
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: Right hand parameter.
   name: rh
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: Math expression (+, -, >, <, ==, *, /, %).
   name: action
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: Regex to filter only a specific part of the right hand argument.
   name: rhRegex
+  supportedFeatures: []
   supportedModules: []
 - description: Regex to filter only a specific part of the left hand argument.
   name: lhRegex
+  supportedFeatures: []
   supportedModules: []
 - description: Radix for left hand value, defaults to 10.
   name: lhRadix
+  supportedFeatures: []
   supportedModules: []
 - description: Radix for right hand value, defaults to 10.
   name: rhRadix
+  supportedFeatures: []
   supportedModules: []
 - description: Path where to store result.
   name: contextKey
+  supportedFeatures: []
   supportedModules: []
 comment: |
   Script will run the provided mathematical action on 2 provided values and produce a result.
@@ -38,13 +50,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 enabled: true
@@ -59,7 +72,7 @@ restrictioncenter: {}
 runas: DBotWeakRole
 runonce: false
 script: |
-  // pack version: 1.22.52
+  // pack version: 1.22.83
   var lh = args.lh;
   var rh = args.rh;
   var action = args.action;
@@ -127,7 +140,7 @@ script: |
 
   return {ContentsFormat: formats.markdown, Type: entryTypes.note, Contents: lh + ' ' + action + ' ' + rh + ' = ' + res};
 scripttarget: 0
-signature: CVXLmnwJiVN5/nxzeo0XlwGGVQ/uWJBLV7MRVCpkSJOXhx8Ptc3u18MV2eEty84/pKW2c4e1Glw4TZXfyn5qkiIjchBGaplZqXbk/wwVuVAVm2X1bTFxn40wcCWmHk0iQQ9OuWO88Ntp1eL/bgECLug5WntW3w8oz/xEjjLZ1Sn18ENi13zckyh0dAj2uST2+1yE7VuiW/ntnt2pH+fSSEVIxFpNm189+RR/6NtGPIA2PmTAql/o6jBMxeg0Pd61Zoe5TlHyFsTBaL3Gcm4DT5q1c+v1KgLWZienO5k93l9cS9fIka+NBSMxKTa+nUs6YUjnHeoSJvoGOnXaeSEQLg==
+signature: v2:ujdVp4zDell3HzE76Rm7mCmorYgYlyDqBDYSO/NC9So8LqJG6EhotbVoYKaiVnYz8HrOdZXyOorSpS9XUi5xtO7b1fGVZIImVw2vdunFujVUYXTs+/vcuMUf9r/jtd+S6m2rpakrbSEahjh0mwy1CeJH6p6VWLTJcWAEY5jI55tfSudP65zLOXsFBHrfOoBpcFd+mYKYmQk/cvy0pUiBROFLFy2ZqHqU7wLAc/EK7WNcAPvay45TWNhOuBzo6sfoXOgC2968oUATwswYDhJATqzJowkbsgy4navNle4g28hdJV5FISlN0V+pFKVUxVWBEU+7Vc+eOiyc/BS8rK4rQQ==
 system: true
 tags:
 - Utility
