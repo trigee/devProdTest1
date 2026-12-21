@@ -1,17 +1,24 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: A comma separated list of case IDs.
   isArray: true
   name: case_id_list
+  supportedFeatures: []
   supportedModules: []
 - description: 'The start time for filtering according to case creation time. Supports
     free text relative and absolute times. For example: 7 days ago, 2023-06-15T10:30:00Z,
     13/8/2025.'
   name: start_time
+  supportedFeatures: []
   supportedModules: []
 - description: 'The end time for filtering according to case creation time. Supports
     free text relative and absolute times. For example: 7 days ago, 2023-06-15T10:30:00Z,
     13/8/2025.'
   name: end_time
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   description: Sorts returned cases by the date/time that the case was created ("asc"
@@ -20,11 +27,13 @@ args:
   predefined:
   - asc
   - desc
+  supportedFeatures: []
   supportedModules: []
 - description: 'Filters for cases with the specified status. The options are: new,
     under_investigation, resolved_known_issue, resolved_false_positive, resolved_true_positive
     resolved_security_testing, resolved_other, resolved_auto.'
   name: status
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   description: Whether the case is starred.
@@ -32,6 +41,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "false"
@@ -41,15 +51,18 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "0"
   description: Page number (for pagination). The default is 0 (the first page).
   name: page
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "100"
   description: Maximum number of cases to return per page. The default and maximum
     is 100.
   name: page_size
+  supportedFeatures: []
   supportedModules: []
 comment: Retrieves cases based on the provided filters.
 commonfields:
@@ -60,13 +73,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 6.6.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 deprecated: true
@@ -213,8 +227,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('SearchCases', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
 
@@ -363,7 +377,7 @@ script: |
 
   register_module_line('SearchCases', 'end', __line__())
 scripttarget: 0
-signature: TeoGWrRVeaIQFdTsUPKrPnGnYkydmXm/muST4NyqqJ6pO4guQA42e9DgE17/oQzePDrRLwPtInqY+uQCRxz1de7v+6Oy+D1uMMt1Rf5Yu7CsXU52xjkszM4fpF+6pk9n1AJZRhmIxQ3gExZpU/aSDousixMCMiZ5Pa6UB5GKq9v6PKVUG1e0o8va4ZN33OK2dHdzkg3UDD3WgtNVt3CbXj4RREEjBiIMIK9Nu5r8HSRKjfxhDF3yVsP5V/crVUvfe5Nqb29eu0BTVAV4MGn1L0fGMcPlNw/K5PNTSjWwwE3BGYXZP4voCi7BCfwFvGi/kGEIzEMQx07TZp7bcHjtsQ==
+signature: v2:JMhxHXF8ail33//unrmPeR0q88jAM0V67CHG5+BSNbCf+GZv93oG1Dy9T53fY4JwAdHeWCPo4aLTURE0Q3RE1c6HoCFGCYxJQMRr0yM/KJcEyZlFWt6srtWILhQHL4IW9wfU/Yg7GOaucRzWDQ/9UrrgF8Iw5I37n2wRKMXXuKAdoXfRQDAR4K9VUleypvoIOK8mPhNZh6NbenqvkZZ8iKl08CxKeb5LVCiXAm9/tn2ZuRhAhGPv7NQUybG9l1wIVz5mVIG6EF4DORdzueyXZXh24M/ThcgHqvi5z7VUe5ZAAQKxMmo62ly2c16/whhuntDKnwhvBpmpzDYywLVeDA==
 subtype: python3
 system: true
 tags: []
