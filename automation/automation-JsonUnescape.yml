@@ -1,6 +1,11 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: JSON object.
   name: value
+  supportedFeatures: []
   supportedModules: []
 comment: Recursively un-escapes JSON data if escaped JSON is found.
 commonfields:
@@ -11,16 +16,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 6.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3-deb:3.12.13.12042988
+dockerimage: demisto/python3-deb:3.12.15.14990175
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -37,8 +43,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('JsonUnescape', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
   import json
   import traceback
 
@@ -77,7 +83,7 @@ script: |
 
   register_module_line('JsonUnescape', 'end', __line__())
 scripttarget: 0
-signature: fqdYv3cXoeVmaMWn5ar5d/AT7zn4EH8cSPoziq/fdlbrAQ6ZhTVVjEfbX/ipUyx2zZXws1nTv5iBkC2JALeBquxQbqpTX3cbtOO/lHKW2Z0fv24/7UlsP5gUkoCHGevjlKpavanj4ZEBM3ckiZtWHH4em+d7bWPIbQXLcKAz8YYwg0kvybeQpgWtmqbGfTA9QmoaPgZzgNj/9fkMCxIkghhvRNlazgMdVICw2so/Ef0e0OBzKGxLr0lCD9p6uKyh38wR697uOs3ZamOAXYUYOthiDpyA/jwdw+pakUOSVAnd1947EdD2F2A5PHF03gDzLVefiBWQKHCPjM9D+C75ZA==
+signature: v2:UQK3ljHHTimTlHzzu6419uHF1ncApuKPmCPbBMa/up1QDM3yKtuXp4zU3I95VvWgcF0QWruFqs2dAuur/uWSCZxyX25zz4qUPbhvMagJ7d3Esj2zBvTy4nnBuS6CPgNI6eFFbLBubCBwDEXmZA2MA1psEaE1huLVbBA733lH+S0pMw9LFWEQ9QPaR9dAJ3JX2WcxWsZew48CEvhre9a89CY2mAzevXCGLBiUKmQ8rGxdw30ak1G+ZmvGyO9v8zhSpZN3nePRjO9eV60b0CseKV9uY9UNBmZycp1OMtoQ0Pnyt4p4h1Lke80Qa0ZslU/pOxLDkxDBThqiMZ5hlc2r6Q==
 subtype: python3
 system: true
 tags:
