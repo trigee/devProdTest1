@@ -1,7 +1,12 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: List of comma-separated keys to delete from context.
   name: key
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   description: If you choose yes - all context will be deleted.
@@ -9,6 +14,7 @@ args:
   predefined:
   - "yes"
   - "no"
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   description: Specify "yes" if the context key is inside of a sub-playbook. Use **auto**
@@ -19,13 +25,16 @@ args:
   - "yes"
   - "no"
   - auto
+  supportedFeatures: []
   supportedModules: []
 - description: Context keys to keep when deleting all context. Supports comma separated
     values and nested objects, e.g. URL.Data,IP.Address
   name: keysToKeep
+  supportedFeatures: []
   supportedModules: []
 - description: index to delete in case 'key' argument was specified.
   name: index
+  supportedFeatures: []
   supportedModules: []
 comment: "Delete field from context.\n\nThis automation runs using the default Limited
   User role, unless you explicitly change the permissions.\nFor more information,
@@ -40,13 +49,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 enabled: true
@@ -58,7 +68,7 @@ restrictioncenter: {}
 runas: DBotRole
 runonce: false
 script: |
-  // pack version: 1.22.52
+  // pack version: 1.22.83
   LINE_SEPARATOR = '\n';
 
   function errorEntry(text) {
@@ -217,7 +227,7 @@ script: |
   }
 scripttarget: 0
 sensitive: true
-signature: Li2WBsbQkXIqY4pB+Cw+w+y1d+7RxnqOdZnCRtsaCLW7fAHhjTmzvpUdfaoCE13oh5amr2dAhsa2cy/wBp7oSrBa0bHrNSubnttTazWndJHw4a9kFbdvwFLzT6XC8y8OazymUeYbkRoVr61mgpEzCr6y251vkyBt6A+9rph0SOw1jMSqCycLBbpXa2TJy2E0WtuXTG3KS2RJPwqoONjwLX+vHwm87ztQ9moYPExON1RHG5cggQQChzJJp8p8Mg0pGTHcNOpyAaKovlq3LHxN2ZIkvkRbW2M+A1VVTTeu+M/VK/iKN1HLeXRUHH0pcywI1ES/ORk59DWp35p3IrZOKA==
+signature: v2:nVYbV931+nrm4o7a0BL7QXmKp8BvgDzOJPejRoV5E8PpIwYLfwlN//r8lrxQfU2+PV+B/jqkDp5OvBeOc5Ab8jutZstpJlT8Fh6Nzpzj5Q/faytnvvcOshGMTVuXKfpvTEHxTbe6PZ0zLje5ZqWZnbbogFPURikxPq1Q/80nBmgBund0xd77ur1aOOYnTRIRjDjOrTMYI9OH7Dyt5Z9DuWd5q2G/R1xods8Q6TZJUCZxjMqzbxr4cdBF/2Usqu+QLBVkUIh04TWGIU/z6NXa/rgkzQxQl2W8dlr4EDGnXMkEhm5HyCpYaLPUzT2y9fyJxKlhdn/d96rNjTqLwMEFaA==
 system: true
 tags:
 - Utility
