@@ -1,8 +1,13 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: Device IDs to isolate or unisolate.
   isArray: true
   name: device_ids
   required: true
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   description: The action to apply to device IDs - isolate or unisolate.
@@ -11,6 +16,7 @@ args:
   - isolate
   - unisolate
   required: true
+  supportedFeatures: []
   supportedModules: []
 comment: This is a wrapper to isolate or unisolate hash lists from Cortex XDR, MSDE
   or CrowdStrike (Available from Cortex).
@@ -22,16 +28,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 6.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 engineinfo: {}
 mainengineinfo: {}
 name: IsolationAssetWrapper
@@ -88,8 +95,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('IsolationAssetWrapper', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
   """ STANDALONE FUNCTION """
@@ -171,7 +178,7 @@ script: |
 
   register_module_line('IsolationAssetWrapper', 'end', __line__())
 scripttarget: 0
-signature: j0zmqu64Mwq65Suwx7OC6xuBChmFoORZPgIW99q0Tm+UMSIIkx/0N5j8Tt13xNwzonxFwbxrv+mj9g7QP8KFNLWVA23e8Ok1Ybzs9ICdsZSbKc1jiI9XsbZF1sJuJBmQuCMDgC0bAAgFnd+Rcm9vFAhpqgOzs4NYhw4vr8w0K/mJqKz92vlZIoUIvz9PHyOf4s0ne8KUlhlJxT9MRdwiC0hWoKq5hDegCQ3Z4h37qSdlPWkQ9wvssXmzkDimBd4qO9PN3doMaTbvctHICyZiFyd1qgqq0+N7/Z/SHNwdRxEnDc/M2npbbJSO/lR75oSQyCkh67PeMLK2dxqXktbW4A==
+signature: v2:Os+OLJufkaVTPFVeX4TagpIdwTTe+HeEfoTji3d+9emDISC6S+5idhtZZRtduiOYsyxf20J5SsyyUCth/ZyjMj8GTAN5qhYyoe/yE3Vczcro6Aiybgl+eLC2WQkac1ZNUThHgA8lLylPgQ30CcRG6jTNwq56KmZPzL3VxIEU8URdwFjF8P+rrWDUVZgmEBILNwTwMPvt1PU+QYcA7JRSO2tSRDN3/gwLRGGwK+4eT1K1NRm3ATLwLH70ga3fM5dHjWZO+Y0wDR37IneRUzsfgqNZ3UDWI/wU5HWJZ6g598K4zNnD7zwIVe+pUU2S4U4M1Pw5lqg0lcOWGlWS4jnmmw==
 subtype: python3
 system: true
 tags:
