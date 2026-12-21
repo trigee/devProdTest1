@@ -1,16 +1,23 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: 'Query to use to find the Indicators, same as you''d use on the Threat
     Intel page. '
   name: query
   required: true
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "25"
   description: The number of indicators to return, defaults to a max of 25.
   name: size
+  supportedFeatures: []
   supportedModules: []
 - description: 'A comma separated list of fields to return to the context (default:
     id,indicator_type,value,score,verdict)).'
   name: add_fields_to_context
+  supportedFeatures: []
   supportedModules: []
 comment: |-
   Searches Cortex Indicators.
@@ -26,13 +33,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 6.5.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 enabled: true
@@ -56,7 +64,7 @@ restrictioncenter: {}
 runas: DBotWeakRole
 runonce: false
 script: |-
-  // pack version: 1.22.52
+  // pack version: 1.22.83
   var res = executeCommand('findIndicators', {
       query: args.query,
       size: args.size
@@ -121,7 +129,7 @@ script: |-
       IgnoreAutoExtract: true
   };
 scripttarget: 0
-signature: kFd8etm6+iVnn8DeGPdMZD7p6RV0QYv6OtD4UaIQBjzGYXnFvGlewlM8q1JYI2PuqCXOeh4FaNhCX6zpe6MadVOa9f2/p1efjZAwFXNi3b9aUnoXMFdNXIG53WEChNQHSh0Bs4fuSKG7VbP6QU4LOmdN5VK8FcV0um+rTlaMqX3JWQkTGudatCfCJl7zm03f0d25eHaI9QESGVhNRU8uQvn/vbqcaiuE04M5rv94LwLmW8k9iL14zwKNC4gazaHcJyPXTaLreU1JHShhSFrauumn2G/MbdTqOvuKwZUz6lTL6of7HIubuWVTxt/5GY9TUQLGpdtE0Lqx0CiV0EzMZw==
+signature: v2:IAWGiEDtYI3Vha6rteCq7+kJMCSH7Qpe7GZhAVfcgRGA9Hb1czD6ahB6uJX4oUKNoKPhC7trqTcnlNOkVWlYgYpfowaAZO0/RjLhw7v6xyRmQLbe82FP9MAnJ3ikLHMMWBunAxv3fKRSwmuMVogKfiSbrX1xj1JLZwB5LDi6r6dAT1LnPsr14LAHqzsZ4x6NMMbCkfO2UXO4GtOifFgJ7YUpd7dBuyCFM3qveHi/HtEMHMHA7Z/hksUa9ymLLSSt27Pe7+g+p/rNrJxsO+VRXT3IOA08f85pg2LVvf/hm8EPijWpRiGuDK3w6NXJ+TPqQtp29McvzGn5NUyO2IR5Xg==
 system: true
 tags:
 - Utility
