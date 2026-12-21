@@ -1,7 +1,12 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: The string to evaluate
   name: str
   required: true
+  supportedFeatures: []
   supportedModules: []
 comment: Returns the length of  the string passed as argument
 commonfields:
@@ -12,13 +17,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 enabled: true
@@ -33,7 +39,7 @@ restrictioncenter: {}
 runas: DBotWeakRole
 runonce: false
 script: |
-  // pack version: 1.22.52
+  // pack version: 1.22.83
   setContext('StringLength.Result', args.str.length);
   return {
       Type: entryTypes.note,
@@ -42,7 +48,7 @@ script: |
 
   };
 scripttarget: 0
-signature: ylMfVDviJTYcpfff+VSeVa/kKmBAVzuH6wQIOI0zd3LTlxBIzBFAL3OckPX0AHLUVMRepWWMZEuan1WSnb6WQBDnXC0HwAjK5QBjPPln7ZZPdZhv1MqRjwBAbpnd2rLQzrCFpV7RQQGiupBcuCQmCgbEVBe2p7KDngZ7qOH9W4x6dsue50z3Xx7ENqfo2RS4fLfiREmStbeUXu/XUK6K32zkc7HxgfgIUQwQSFKmUZ66NMuxryZowJlrBHHAKq82/9MEW3MxmkaBAS1aFyZRJH1dU5mYGZLRGmro9uRlHa1XzMdAxg4WjmRqbwOnl2cY4WGMOR1yx7HUjbvEPJIo0w==
+signature: v2:3tPgomvy9U2YT7eIe7g+jzOt2Sex7hgoh1pYK7AIKpAA3sgeRYyhqUg8+lwaw8NhjK2tRdnhs+KEx3LQvDHFE8oZZGtzrUUJQ04Dlb2Pv0exhaXoHRbcvhscnIstwVipANpgtZXOel6aC4uychGud8VExD7ERskgF7YUBOkF29ndVRR+luav26rZk+poGq6hhjw0Mzq1vNhxihjJTAjMSUiYGIDztG97E5Lj6w1zoPpdfnhcoGl9p952chF+ywkgbZw60wHDh5f84/I3aq46La6ZrHQATBXuUBKHT9ojnnGo6wcysHR2LTOfTdB37lA4UQA19/BvBDCs/IEeSYk+0A==
 system: true
 tags:
 - Utility
