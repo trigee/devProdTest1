@@ -1,3 +1,7 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - auto: PREDEFINED
   description: The method for the http request.
@@ -8,22 +12,27 @@ args:
   - DELETE
   - PUT
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: The body for the http request.
   name: body
+  supportedFeatures: []
   supportedModules: []
 - description: The url for the http request.
   name: url
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: The headers for the http request, in the format of 'key1:value1,key2:value2,
     ...'
   name: headers
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   deprecated: true
   description: Trust any certificate (not secure).
   name: insecure
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "true"
@@ -32,6 +41,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "false"
@@ -40,20 +50,25 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 - description: The user for the http request.
   name: username
+  supportedFeatures: []
   supportedModules: []
 - description: The password for the http request.
   name: password
   secret: true
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "no"
   description: yes to save file, else no. Default is no.
   name: saveAsFile
+  supportedFeatures: []
   supportedModules: []
 - description: Using filename from headers if filename is not given. Default is http-file.
   name: filename
+  supportedFeatures: []
   supportedModules: []
 comment: Sends http request. Returns the response as json.
 commonfields:
@@ -64,13 +79,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 enabled: true
@@ -85,7 +101,7 @@ restrictioncenter: {}
 runas: DBotWeakRole
 runonce: false
 script: |+
-  // pack version: 1.22.52
+  // pack version: 1.22.83
   var requestObj = {
       Method: args.method,
   };
@@ -161,7 +177,7 @@ script: |+
 
 
 scripttarget: 0
-signature: QttKoW0QAqzz260BTynd5R4duQ6ynakLC1JqD0fe+rI7XYUEU9l9K2rooNAg6eGw4v1Zj/E6XMUDNnw+iybtQVTlhsH+KqZQiM31jq/NiU0vRI4gS9i24GYYD+rTot+3OSU2Az0GM6uo/5gFY7TzmryauBZNccGOMmFTP1YJio6JOKJtSL94FGg8n7/Nai/Zp8RnoQwYv2F7A+i5FORf8OVQJZW9xphwhed7E52LyMWVDAl6xS4TK0r+51JDpDCINXDoXR9OhS9+m5d4Fxl7WI9kQ/o9eq2LQkZIIhZRot07PZhpX5o6F+4gQsgZabkOPTcC0l/luGqzeGqvRMEJYg==
+signature: v2:wWeb3ytSlo9OQwZYKv92K9HbzcGru08TXEjESPRvi5imEE2wyoc9O3baIIpC/pjIIx63ffUtulMEUHF5wMvnVTrrRRaawaPjJXhLhwMnzH71ApC9ZqAG84ce6Y2Rwk2mH4N5MZuOJ0VzYHopCTNlyI53rW/o6ddU6YBE93rc312Nl+hMg25FxQC6ZbIkT3MXnMHKkJ9VDG3K5wlvmjg+kkx5SDwtD5NbK0k+9cJ3Vm8y3d8950fXNxvLjtrx9QHEmmDoG4/AIV6j5CRSApyIxm9fsVQdN584zeUVJ02MFDALJvi3QnbH3YtV7YDkib56otbw/qwF6lqyRX2RI0IYrA==
 system: true
 tags:
 - Utility
