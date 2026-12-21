@@ -1,8 +1,13 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: IP to check in ranges
   name: ip
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: 'A list of IP ranges to check the IP in. The list should be provided
     in CIDR notation, separated by commas. An example of a list of ranges would be:
@@ -10,6 +15,7 @@ args:
     will use default list provided in the IsIPInRanges script (the known IPv4 private
     address ranges).'
   name: ipRanges
+  supportedFeatures: []
   supportedModules: []
 comment: Returns yes if the IP is in one of the ranges provided, returns no otherwise.
 commonfields:
@@ -20,13 +26,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 enabled: true
@@ -47,7 +54,7 @@ restrictioncenter: {}
 runas: DBotWeakRole
 runonce: false
 script: |
-  // pack version: 1.22.52
+  // pack version: 1.22.83
   var private_subnets = [
     '172.16.0.0/12',
     '10.0.0.0/8',
@@ -87,7 +94,7 @@ script: |
     EntryContext: ec
   };
 scripttarget: 0
-signature: y8V9lw5l3u6HLomLSh/u7TkhTt6AWUTJLsiaY8AtpjiVAu8E8Mw0GjLhTrqkHV+h3yGB2OygTi49cxOSmQaenoRGn9PqCw7iwFZHoWnbSCluUxgcDlkv/RVGfwdaH/dinrqsrsG7x+RJJpPNyTciVJph3VwJJ5GpzEpXIsjAu0q/hFqrO/5+yR+g8uxmjBj2fBwucN/AYK6tHkQnqBGnvR7UbpU2ZMRrLrqucAujvh8M65RqTeXXUEKL9ZICo+/o6PmFp4QFas7RfJORSs8kQvtYZnVgfwLwMrr2zjmDNbZEyZ+zbnkABDI15jpsvi2BPK4Wp5kErBUK9/Rde/SvuQ==
+signature: v2:x75uPahGntvi9Hwj16kyCDgFvivkCaBhyk02iAWja+nu5qj3CPD0pj0iUZ+4ly3C28fUZp1DtZ/6hF0Jq093Fe6XuRrD9mw3YwlcygVRvGzdFDEG7JY/l85UyqnfQeFZltyYRdMu120N/eBINl7fGLMv74gtzso3+fOmogHuKD1n3J0IOKMr0OsSwrrAmIXPDmeu/pj0Fff2T4qKp60GhQXMs5PM28JyXFzbmFv2CpEuD8KitgF9bhW8ZwV0VWFoi996Ubc3ucUscDlicuLVSmTN4lT4wORNCD4+zI6WxprXA4ohiOo+lFC/HU5MFwNvNACjlbyPrgpgZRtUCcCi8Q==
 system: true
 tags:
 - ip
