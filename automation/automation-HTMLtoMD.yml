@@ -1,8 +1,13 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: HTML to convert to Markdown.
   name: html
   required: true
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   default: true
@@ -12,6 +17,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 comment: Converts HTML to Markdown.
 commonfields:
@@ -22,16 +28,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/btfl-soup:1.0.1.10120494
+dockerimage: demisto/btfl-soup:1.0.1.15041367
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -49,8 +56,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('HTMLtoMD', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
   from markdownify import markdownify as md
@@ -95,7 +102,7 @@ script: |
 
   register_module_line('HTMLtoMD', 'end', __line__())
 scripttarget: 0
-signature: hU+AeIGB3ncpHBhHYMdl17zhZykELUqoYOLxhqnCwncoWkNdx454reFSVa5E6hISPvp28IWk4a54U+JJsHM9A/J6gZbygddBPXXUqEJnSdLTbic+lwqQpYFSXaDdFzQ0cn3qC5LON3xJ2SbVcPNZSBE0CYsrCcxstxG0ssjJxeEH57SzFnOHNvzHOaPvQcus7i8lTbcU17iwTXHpViE1+LAUCriR+XGEfWX4Oa9Qm5npWzb7eX3Ywy+aJYaAPctUmcwS/p1VKOmUGZlR0dgkZXiAe4+APrP86+XAYmtGWKdse9Xl804QDKizeUKGo/2FMb306Ho3Amke1T62ZcYVMw==
+signature: v2:KYGWVq0IyfDq3dKruk6k15TWH8ZaTKrqFE1hEX9sOoPdZ/F/w4mFDeUTyL3WWT9o77/HztS8m3ybYJsvalOjns4Gdc/DQWuyizZ8hlB69f4hS75A/7LIEaAE01E0/Zz+CDrF/4daETtmI9xTAt9tiTEw9+uDO1MQAtIH8epkaZfrrMjCOcQrzygA99YzEFQDiOri7JIDZ9rAKKeWDnb0q8SU0eeNfR074xA1svn0UDcjFLthLsLpYN9wuA6IJrrtm9umX48f86Fe6Br1gFd5iHW/jBKso5eoz44BNHTZ+h/NQDqvA2+pqqQgZN46lSWig3l9xEElzJaPtTBepCqjfw==
 subtype: python3
 system: true
 tags: []
