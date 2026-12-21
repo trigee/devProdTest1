@@ -1,9 +1,14 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: A list of all critical assets. Received as output from "Calculate Severity
     - Critical Assets v2" playbook.
   isArray: true
   name: critical_assets
   required: true
+  supportedFeatures: []
   supportedModules: []
 comment: Populates critical assets in a grid field that has the section headers "Asset
   Type" and "Asset Name".
@@ -15,16 +20,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.14.13053055
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -38,8 +44,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('PopulateCriticalAssets', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
 
@@ -66,7 +72,7 @@ script: |
 
   register_module_line('PopulateCriticalAssets', 'end', __line__())
 scripttarget: 0
-signature: IZ0r9jBZUhCIsEo5RallclngwBcikYRKQjhMwYIYgdGvu6zSxxELav2Os3lWLXKCrkNjUgzoz9I4BoDrfRaIjQ3jTXRhpo4XqYyBRz62woe7A2Art8c5wPH/4ONnxkiUQSflmx0dyQi2/UkYW27dnp6cCKsk/MGY/uBPovxne5f7Hx60G7bUjKLvP0iu9iwua452vq2PNCiu/PrYZkhDx9223KV0UoxMINGEOAzlndMGnWAAT5U76QPytx2+rj0LJgYDzFC3EYxB9p/2lwsiVOfp24f2Unq1zo/erPn+/n/QFkEZLgue5aTA774L3fUj4HC2yxa/jykToR1P9PX9gw==
+signature: v2:kmcHVRKt3u25hpxBF29hEE43GYhMLai42OwFC6QiZsxX17PlFKtqH/Ysy+3/jvp/l3PtAvlR2P8hGhMSl28JPuZ4ni6x0K70coAU+OVan2KiaRc6Rweb2K5ezILcBsVqrFg6GHGqP4Is5wnWc03hGQcZKhoG6feqDeeZAIEpYK6yOX9AEew0wuLGt3KGWYLfikqO/+h+GcAtQmSjyGVTCoZDPeV7IsoOFGqed2YhwT6NFn1WqC8nMeW+FF7lGApuPb08fKRvt0P/N/M6Ieh/jQoXti3OhA/qnLtF8xtG7Fi8wIabNOsTGXNDCh8iJm6grMpeE2SyYYieoFbcP4Vhjw==
 subtype: python3
 system: true
 tags: []
