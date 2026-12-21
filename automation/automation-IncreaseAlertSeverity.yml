@@ -1,3 +1,7 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - auto: PREDEFINED
   description: The alert severity to increase the alert to. Can be "Unknown", "Informational",
@@ -17,6 +21,7 @@ args:
   - "3"
   - "4"
   required: true
+  supportedFeatures: []
   supportedModules: []
 comment: Optionally increases the alert severity to the new value if it is greater
   than the existing severity.
@@ -28,13 +33,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 enabled: true
@@ -46,7 +52,7 @@ restrictioncenter: {}
 runas: DBotWeakRole
 runonce: false
 script: |
-  // pack version: 1.22.52
+  // pack version: 1.22.83
   const SEVERITY_VALUES = {
     "unknown": 0,
     "informational": 0.5,
@@ -73,7 +79,7 @@ script: |
 
   return "Severity not increased";
 scripttarget: 0
-signature: AbOXD4WN0pNL1VfWi3xnF3oB7T7oNbOPCUhXR69nM6yn7hwDJPz02ZFCuRL0bfHdGcrJW55McEnr+XJXQc762YMgeIC+Gymaetdd3SzkzaDY84QfwmTv3qKQBHYXLNxlTsAU7aAVwYvmzeRmcpeL3G8B2YiqwxgbWlCAyZyh3vqgqj9NSH8zlpzD3DmLWjUcDuUYqDWMGqaJKKZBb2ZoffIsHAhefM1/Cu3iwOeA+Q8sDRf5v8z8LCzar80onvmfnlG6JUNQsW0Dpx+pQQ89qTGMqNocxIkC7TtJ8KDIyf3v+63fcIEL+26ux4dotbIRD1m4SVetiNxpvY5TVJNUQw==
+signature: v2:tYVUn3XBla6Fogi9/Wq/DfAzzpQH2JcFh0DbPi8kFAnlcx2644NDSf+e4hBGSTJUSy+97ONSuGHYh9yeMnmiOJsTZjuZ1L0I4A3X4GgfAnXbT+BXFf6wIqTkyxx8GEFaUZ1h1HMAs3BiaccW175mbu4lHyvetJabTjhXZSO49BpT55HIK+rCB9IWq57pp5m0DBkDuTqoA4PrUiBltuyE+Nrn4kfYvtAAnCfmm+sDokmM61hqbhKA3a0LwNrUwCJERFJJfJ+DJHmQRdr4yAVWU4xKjZSdp3nZiKqVj6vEH0xHbtcdJYd+2bu+nOQhp6A7LuJQubI/5whKEb7UcaxavQ==
 system: true
 tags: []
 type: javascript
