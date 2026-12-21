@@ -1,8 +1,13 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: Entry to check.
   isArray: true
   name: entry_id
+  supportedFeatures: []
   supportedModules: []
 comment: Get the error(s) associated with a given entry/entries. Use ${lastCompletedTaskEntries}
   to check the previous task entries. The automation will return an array of the error
@@ -15,16 +20,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 6.2.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -41,8 +47,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('GetErrorsFromEntry', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
 
@@ -116,7 +122,7 @@ script: |
 
   register_module_line('GetErrorsFromEntry', 'end', __line__())
 scripttarget: 0
-signature: L9U6s79gZykdzCKGdGdRKh/Y+RqGLE+axNXF6Nw7vOAFelwzialPIviBtUFFE17G2gh/F9UNbiJSjA0sjDhDOhp1Uh/vciGZbafeu87L7jHx+ueYCvT2/kOfUs7NJEe6byHbli2rgxW9XznVhWlwDTD98Sn0a1bX7dBW31wg3ZivMQcTqB9qTZs7a9/6ThJPPZzCd+v91ksSOXl3aKRI3RpCeMHE8I/nBFi6rnbNLMoiaMG/r616gT/bG0YdC9Yeem2D4N31V/FDwrTCMoz7jU/FgU8or9qfhrCtaSqnNQ5cSa/Hh2XW3tD9+5AfuqeAKXJF6dujVH+2/BBItTpieg==
+signature: v2:IZL9UCiy7oPj4Py1Sui+PSHQHI7IvDPsPWBBfkDHdkI1/fU4eyQvd0wYyOlff6hEfJyHIcOu4a9gCrebB2WG/AE+sRnD5U1leIraEST6Rsur6P6U6krXDl9yClQBuxNU1z7VGMT+M8ZX4m1bmxclscAv6QQ1Flahhkyfd6ahawVuypBvV16d+kTxfINyoihFePxJ9on69+YXjopJwImMz4FJ03crpyZRJYK2jAuTIpWadWNMIbjQY3tLFEFgwi5bM/K6tXSgd5I4xZkw5R7+2VIWfFBSw+RBPk313VTHn6RSwx+wI4sv0FE1H/CkxTPbWIBvQMp2AdzV7SZJiUpMYA==
 subtype: python3
 system: true
 tags:
