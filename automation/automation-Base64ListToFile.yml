@@ -1,10 +1,16 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: List Name of Base64 item (need to be a single file in list).
   name: listname
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: Optional Warroom Output Filename (default filename is list name).
   name: filename
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "no"
@@ -13,6 +19,7 @@ args:
   predefined:
   - "yes"
   - "no"
+  supportedFeatures: []
   supportedModules: []
 comment: Converts Base64 file in a list to a binary file and upload to warroom.
 commonfields:
@@ -23,16 +30,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.14.13053055
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -61,8 +69,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('Base64ListToFile', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
   import base64
   import zlib
 
@@ -105,7 +113,7 @@ script: |
 
   register_module_line('Base64ListToFile', 'end', __line__())
 scripttarget: 0
-signature: TNlLoaQXgoZlEzhLFNYB2aSZ99dh2dHQq3qxxVxRkvuoMdXrPv1jRshALN8opTJ7BtA2KCw/eIox7NSz6p05XlNd99dfjkspmkIKtbAZ1Ku01fnl5smQe3I9Rw7wifUE0mDjNvdEiRb3hYxm0heXZAD849wpvP//jF+qva19+v/2F0L/Okg21QuhzlZktcgFp+OzskCG24se4O5W0Fl6rlK60vJql3CBzVcDSOOCLJYeAPlzee6uRe/MWogl6RP0x8MGejzx5sl0GI4Dygxg4Ld/mYXrbDd8e4nzBsLd4B9t7aDj9DSTGiGX4RLCnZJQcazOgL06qIZplFlC0T+Ifg==
+signature: v2:u/sI0q9QmQ/m3eNadJkzx/oY5SoKZ57X7SA6M1u834XrGmfER/9DRVPV7OPdGySDTMEPZ6rDZTyjO5CBTtEQbl3evxUfrKiETyeiAsJgSmvupW7EERvr3bkaR6RjCR8wn8SYkDN36oeMUgG1d2D4ziazOrtmhPlfRqO37KGONuAMkBLL1yidMNnfL/ERpsvuQ3Tp0QvT79UYQiCjAj6KZWopxerfvM70TQIfe0irS+Gs4kx8Ybh9Knh7FmzxyUFTYfwQjylEarXyn9H+gb5NAy69WIs2ScdxtoVBMJv2652H99HaBD0ZqewB/yUL3jPGycZwKD34kSEMsHOSueYAPw==
 subtype: python3
 system: true
 tags:
