@@ -1,18 +1,26 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: Entry ID of a file entry to retrieve strings from.
   name: entry
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: Number of consecutive characters to be considered a string - default
     is 4.
   name: chars
+  supportedFeatures: []
   supportedModules: []
 - description: Display first 'size' results - default is 1024.
   name: size
+  supportedFeatures: []
   supportedModules: []
 - description: Regex to filter the strings - compiled with ignore case.
   name: filter
+  supportedFeatures: []
   supportedModules: []
 comment: Extract strings from a file with optional filter - similar to binutils strings
   command.
@@ -24,16 +32,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 engineinfo: {}
 mainengineinfo: {}
 name: Strings
@@ -46,8 +55,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('Strings', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
   import re
   import string
 
@@ -111,7 +120,7 @@ script: |
 
   register_module_line('Strings', 'end', __line__())
 scripttarget: 0
-signature: bidJoVc4I4+ZiPOFpqJo5BzvE2CI2E/xtFM8GaBsP+6p+sK69vc7ZL8bq+aw9/NF3zYc/6quzlXvdixJLsnnYKd8ng+MTXGjIbBTUkFzlD36m/FKHt1XwZMQVBFCrzRYucyDrAHOu3aLMfjZmGyLREutQ3LUysOxVFCMcza83sdKAtFkDkvgMZJz6XhRJVX6Jmct+yMMa/gznSPcw58g6MLBRShx0hoofKNHIbfAR0IcHkaqd4/lYF4i56WUk8SabjN2bnfmkS8pSkoPJnLdH19Tw6gaQVJQYGOMyr5NbZqAKjBFxN+xJYsB1/tWTuAqmMfIlKKBPIKEdEsmtanpWA==
+signature: v2:ygGJ0v4iKNmsrYrHhqGgSC+VVIRfGheHS0W9cCTFPa9xx9zakHI3vljEnAga214B7A/+lJOdmEhLbnTvXCSJVVA4Cjsb+FeUlCqiCh8ByN6OBc1czncg/t2L1oUWX1NRVRsR/IT0QOQyeJbJIGIkxTcxVmwu1H3hObuQW2Slvg/nghKYBvej2LnvsHUt6JL9tS/c/R9qu+0WDxtgaN6/Y8/bzPYFfIjViM0ukqTUEYoQXveYfdC4BGCoxHCJ8GKBacEfD/x/MT+vBJ/5Ei9bltYKhECe7QMT/PHjQzZHQZ5tGg33uKbdZRmoyKwy0I62DKEt4kneP2u9ggncusDfGA==
 subtype: python3
 system: true
 tags:
