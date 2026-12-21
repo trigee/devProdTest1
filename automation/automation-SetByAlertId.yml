@@ -1,15 +1,22 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: Alert to set context values in (Default is current alert).
   name: id
+  supportedFeatures: []
   supportedModules: []
 - description: The key to set.
   name: key
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: The value to set to the key. Can be an array. Usually, a dq expression.
   name: value
   required: true
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "false"
@@ -19,6 +26,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "false"
@@ -27,6 +35,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 comment: "Works the same as the 'Set' command, but can work across alerts by specifying
   'id' as an argument.\nSets a value into the context with the given context key.
@@ -43,13 +52,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 dockerimage: demisto/python3:3.12.13.10404775
@@ -66,8 +76,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('SetByAlertId', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
 
@@ -105,7 +115,7 @@ script: |
 
   register_module_line('SetByAlertId', 'end', __line__())
 scripttarget: 0
-signature: Vbov8PPtlq3T3sQDO3w3n1EZyiskgyF23+qLKMgw5q63gRr/DBpTaUydg/4em+E92XRz3q1HHut0kdIyoxlDanXVP+zw290W5U2YDmoeKVtbrB25qF8pOq9/mOi1DKjF0MoGdvd1PA22Fqx+t8+DW6+SbjjfbZZgfhxsCksKn9c/9nhWyum3ZsZ64ipjCKZry0bm8ErgWNQV66MVtvinvT7p2BzWZAfYKAOSPqBu4txJ/+YavUPyGIuV3WbceyWF/nqcLq5AMYe8ioJpVW3fqPfQenHwwEwHADVgfBsjGSvWQSy5DxjwZT6Z4yeIpF8Llplb9N+Y3ZcPNjivqXdzgw==
+signature: v2:thPv+lcMN4NX2QXNkgBQzM0hgwd1isGcVRWMc+621oR9KDALUCXQd0MhwmCGbNS7jnQru/EnjKl6KVsVCO0ZZk+fsicmTLBN/MyLJC18Xs0OfgVltpgxt5B/efI9mmTMNBorYF5StGn1wlqEAzRQTQk1XWq7ou8yeP19Ypq/+F/SEEFVxQOVZV3MrwnSp+0x9C/YueORY0sGha2tvAfKluu9hyFLCJFL6ArXVZ+q4OsOv7hc6Y5g4QAhUAciADxR33Vo0ATUtLFQDKaFt4JoW+jwpaISNTAf0/ue9uu7C556nc4rfshW8vu2dBmyKIL/amKy/Yf5UvX/px5RGSXTMA==
 subtype: python3
 system: true
 tags:
