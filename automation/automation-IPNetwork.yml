@@ -1,7 +1,12 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: IP/CIDR, e.g. 192.168.0.0/24.
   name: cidr
   required: true
+  supportedFeatures: []
   supportedModules: []
 comment: |
   Gather information regarding CIDR -
@@ -21,16 +26,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 engineinfo: {}
 mainengineinfo: {}
 name: IPNetwork
@@ -68,8 +74,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('IPNetwork', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
   # STD imports
   import ipaddress
 
@@ -132,7 +138,7 @@ script: |
 
   register_module_line('IPNetwork', 'end', __line__())
 scripttarget: 0
-signature: BCirhk9bDhog5wtTasWh6Z+w1OkmHmNZw9uGHhdncDdCt4tICGpAxAHiV9lNmfALn/4qd7vZ25gTlRKigBC4mHJW6sIx1Df/NUdzb/6j3ogbigET2U4FBjA7cpbvZShsadvuTvXKVekAkidP0xhfjItMOXufiwDKFFEWW3EmiV1QhmDvIp9XAm0HIhc+1VJmeVG+L+JoseNyV15v3LwLYpVlG1LKhZqg2481v1Et4MGfb7PneEq1qKhW4aNJvQS23S5iwIdexl9VXVWtbl8KIpT+nBz+q74KIzRjNIgFoOi4vRctCyE8jL2J72dzXIkTPVi4dHv9qEIH5tT8TTRakw==
+signature: v2:p/wreOVlKtifTJV8JQIBzVK2g/PN0Li9RbGTjyNgOW+6evVAAa9IvBdyLuvB5cOhBZTSsu5OVnD4jIVB9wxBv+PVZErMafgumjGylxg67yRVz9cbKnZScpEsbWRebfjIUxfxoK8sgiPLg6CkUuYfP3E6sRgPzkuqB1rGURPWz8qwFJDCUIr1nUA+rAK3lnC7vNbE70eAX5967YVJ8SrPbjax2vSxRjnSKjZVCXk3E0nsQt7pcmiPnXE7GwPtCm9M+3M8j7qvt6zhf9vpNLsMkM2UYas5SUlvXNtLvc0jDUlh77d49LcErAL2n/R5z4GFBp59P36tiQxjzchE6rP5Cg==
 subtype: python3
 system: true
 tags:
