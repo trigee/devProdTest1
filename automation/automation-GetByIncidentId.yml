@@ -1,15 +1,22 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: The ID of the incident from which to get context values. The default
     is the current incident.
   name: incident_id
+  supportedFeatures: []
   supportedModules: []
 - description: The key to get.
   name: get_key
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: The key to set. The default is "get_key".
   name: set_key
+  supportedFeatures: []
   supportedModules: []
 comment: Gets a value from the specified incident's context.
 commonfields:
@@ -20,17 +27,18 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 deprecated: true
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -49,7 +57,7 @@ script: |-
 
   register_module_line('GetByIncidentId', 'end', __line__())
 scripttarget: 0
-signature: wWpP6MjuS7rFkM5uVySDqIll8M6es8vU1CFwpH2/fu+g9dc8Anijo4NQeMGzHFT629jX+Nt0ht2CuLmkx1AqSJJhffbCKg2GFua6eecXGr8aXOwwaxxjSjZdOfK1Q/aQn0Hc0RIOjMw2bSZiElVey9xYsdf+4FJq5OG4G3X/lIVxrBd3eqmwhPEGNoVGGHIAIxqnbw6m04zUmXe7JX67IY3c8pLMduV2hzs5zIglHNPqlG4pAY8inS4phtQJ9/yueWKLYSRLwKOudBEl3YMO8k591HwBa8bWkfdDa3ggKSbx7L4glZkMHIcomCPCbaFobK1BS7NIKp5cc2AzI3QZoA==
+signature: v2:ekIrY97tv+Aqsz36WRBxoBEf/+eryO8pHAS6BtYdiI8bVf46eI+K9VjynLgpLFE72Hvktfncaep1A0y9BQplMhWze5xzi3fM3REcTgJR6aCtXkdPEMCQ4GEZp6lDlr2Ry7qWZElk0a65F075RCzUFgSJQkqMKfMFosJOvHVs3MIR/3SLhhVHh8xXhVYtaOCOWCxPg6Cbnr8fUNwzu6Eikz6jgudlw6G7tsercWO1HjihqBkf4BhzmI40otD1dDUeKr9xeN/e1dHxiApi84Xd00hFNlhxaiG9Q8XwqA51VyJb2Vm3sq3yvXSIr1GjRC2eWVvNCjadz/qC+uRilLK3aA==
 subtype: python3
 system: true
 tags: []
