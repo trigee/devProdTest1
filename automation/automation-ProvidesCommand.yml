@@ -1,7 +1,12 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: The integration command to find.
   name: command
   required: true
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   description: Filters results to integrations that are enabled or disabled.  'true'
@@ -12,6 +17,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 comment: Finds which integrations implement a specific Demisto command.  The results
   will be returned as comma-separated values (CSV).  The "Core REST API" integration
@@ -24,13 +30,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules:
     - agentix
     - cloud
@@ -43,7 +50,7 @@ dependson:
   must:
   - core-api-post
   - core-api-get
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -57,8 +64,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('ProvidesCommand', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
   import sys
 
 
@@ -132,7 +139,7 @@ script: |
 
   register_module_line('ProvidesCommand', 'end', __line__())
 scripttarget: 0
-signature: gcAGiQ8jst/r3VJil+TDYsCrBiaO8/28wddI71D0/vr07tJFKi4OjrzZNVKrAwtD+lHxSkBOauWX+X+Jvsynju39pjFkGSZ+vRGDaJ10ZFLcg/e8Af6N/BWQ8tX6ar2tM6LLNzm3AvZTtOxwTIBsY5Y8ZpYRihSumj5Tud3Y3E/LePHdoHb5ZITPQn/eTle2Q0KUf09A8D3v7PTDaY8JWl8hyBxZLd5GCO/7SUulVucRyQEzUD9bsjyY+H0B2ydlRNsMAIFd5PZQIgIQwvuciGbOuehfYgaYKZhdxgAH26Q4zPJkAX/oVsBzqJWXVs0Lq7eFKyB0HbnUXg6q/DR6Xw==
+signature: v2:bb5StZKHtU46acOseq1EDMkAVAieH/FE0HyJE95AXzYiwvqqVUfp7U8LEQropQsC6IJlmQfMS2o6YKxEnh+WLYQppizuTuyWyOI16UxhF0K0FDVVnZSeV3sL8Vk1YAV14csC1Azq01uq7J2z01RZMZMHVZ/WIUmjlkDuQUNM/FqyzmogIfuvZyluGVsTfkLrlSI86a7wOuXUNmWci4eQlBf/Gfqjj7Pl20OREgH7yXFyB7oHqJSFl0dV1lcBNJuuHA5fwB6sxlSzLJVHnjmkRfb5y3gqN7YAUsvD4DykWDTYNPou4nwC9lgQwogP7mNk+LcrXFDycFEp7xZAOUdR/g==
 subtype: python3
 system: true
 tags:
