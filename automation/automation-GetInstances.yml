@@ -1,7 +1,12 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: Brand name to filter instances by.
   isArray: true
   name: brand
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: active
@@ -12,6 +17,7 @@ args:
   - active
   - both
   - disabled
+  supportedFeatures: []
   supportedModules: []
 comment: Returns integration instances configured in Cortex. You can filter by instance
   status and/or brand name (vendor).
@@ -23,16 +29,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -62,8 +69,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('GetInstances', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
   from collections.abc import Iterator
 
 
@@ -120,7 +127,7 @@ script: |
 
   register_module_line('GetInstances', 'end', __line__())
 scripttarget: 0
-signature: MaUGtk/pT38ijEPki8GXJL3FNxvG+yHcpNDvMHtubdu/l5Ncls2r1WmdW8jnBus0f2HgBXhzVGhnz96q9lYRTXvSNcV0UGAlPC1hhAVRHmIQUOY08irJ5udEDMhEm6nibLdNjwk2iZiX9SVvM4Gv91ADo+LSrKISC4HqXDgi/vRsdoywRHZBfclY4INoJmXKMLgepzS81mBH/lwYEYMUOIJVRPQ4Bz8moGxjjKpl7EefWvN6zdcyYTxT8ibXuTjbI9sPY+9Yd1DFASQSxS0New36uZf5NrTTt7LSaUrp7c/713z213wwr8IkYHw6uC7TNW9fzkq/79DyixcpHwGbAA==
+signature: v2:Ik5OorK0a7HsAqH8L2wPCRtJ8J9CVbKxLrwrEUG3l7Vz5e6zILHDoEaCfjDwalygJteXMeAdJK8HcULgWxw5c81qgqZRKQNgAoasOdvGslmwOoMTlSh+FaMNB+QWVDNtROLwPL8jq+5EXz1J7P3+1D9X6O6qO+ycegFH+aBIb71MAFnFiCKkxHUYTptBoPfT/zTNZuZs99/unrlaOzeq3/PVvVwUCscrrkTzAjGMigSnMdb39fUzLOnrrbh04WGs9k0ZO1wMPNvBzvQ1opGgptyWCcrXCwm+8vGd2Vul2ZR4nPo/h7djMv+1Wchhqg4kmSl1MjSjywiC0qASbskCUQ==
 subtype: python3
 system: true
 tags: []
