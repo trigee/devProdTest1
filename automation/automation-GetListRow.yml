@@ -1,15 +1,22 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: Value to search for. If you supply a value, you need to supply the
     "header" argument also.
   name: value
+  supportedFeatures: []
   supportedModules: []
 - description: Header to filter lines by. If you supply a header, you need to supply
     the "value" argument.
   name: header
+  supportedFeatures: []
   supportedModules: []
 - description: The list name in which to search.
   name: list_name
   required: true
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "False"
@@ -19,10 +26,12 @@ args:
   predefined:
   - "True"
   - "False"
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: ','
   description: Separator to split the list by (use \\t in case of tab separated list).
   name: list_separator
+  supportedFeatures: []
   supportedModules: []
 comment: Parses a list by header and value.
 commonfields:
@@ -33,16 +42,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -72,8 +82,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('GetListRow', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
 
@@ -159,7 +169,7 @@ script: |
 
   register_module_line('GetListRow', 'end', __line__())
 scripttarget: 0
-signature: fHMMjNNmpbau2RmQxz9gFSsLnJm3B3aCzq1lcI4KFwSC3INaU9GDHbPnoTGGG+A5aGqfSO+vPLmU9ViU8ImsyEphA+uz5nP08z6rHv+WLVMaBe8JubaQoxFLFuVnL4xW2OCE7YetjkNDMSdPqS/wnL9et2N1BowXzdXBkkGHEzxxXhoVTULDvU/uCvkBFsvuHF2P21m6hvXzf4GUlrTZD7fvLT05BTSfVh47unpLJQrty2Ym8+CMk3siPh7+63/yFe203AO4bhqlk7/1hzcLWGUyOj45IYDV8HbIFxTuubz8ZmRY4UZvwcTQOSZX65HkURmZfPFH72kCkjCepc1Vxw==
+signature: v2:IM4Pdy+J/Krx2fTP9FN6ShKh9Zr8+E5VOhlnprMZMgBl3eKAiOcff1sqH4snXXuu29BrydaWRHbGpWoBa7ngya/k4f6148qoqxP8G3N9P9QxWwvOc0LYJXWBaJVFTt9K20OEiVs4zwjXjXg5jfQLJT4Me/bb/wurIrNBzz+x1KgOaqpbxJgazAh6qeSU47F3h59JX7c0eea2708tR+E8lhut+nhx8RaPjD/9jiiYVo7CxT66QNROVI3p7739GhkiG6qRSxOT0EEcMzmGZY02dykndw8QveOJNvOjzAIJd9+1VHS1OSOyYxh9/i0Obb0Zqj3MoZBE15hj9kqi1kLdEQ==
 subtype: python3
 system: true
 tags: []
