@@ -1,16 +1,22 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: The War-Room entryID of the file to read.
   name: entryID
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: Maximal file size to load, in bytes. Default is 1000000 (1MB).
   name: maxFileSize
+  supportedFeatures: []
   supportedModules: []
 comment: "Extract indicators from a text-based file.\nIndicators that can be extracted:\n*
-  IP\n* Domain\n* URL\n* File Hash\n* Email Address\n\nThis automation runs using
-  the default Limited User role, unless you explicitly change the permissions.\nFor
-  more information, see the section about permissions here:\n- For Cortex XSOAR 6
-  see https://docs-cortex.paloaltonetworks.com/r/Cortex-XSOAR/6.x/Cortex-XSOAR-Playbook-Design-Guide/Automations
+  IP\n* Domain\n* URL\n* File Hash\n* Email Address\n\nNote: The extraction output
+  is limited to 1000 values per indicator type.\n\nThis automation runs using the
+  default Limited User role, unless you explicitly change the permissions.\nFor more
+  information, see the section about permissions here:\n- For Cortex XSOAR 6 see https://docs-cortex.paloaltonetworks.com/r/Cortex-XSOAR/6.x/Cortex-XSOAR-Playbook-Design-Guide/Automations
   \n- For Cortex XSOAR 8 Cloud see https://docs-cortex.paloaltonetworks.com/r/Cortex-XSOAR/8/Cortex-XSOAR-Cloud-Documentation/Create-a-script\n-
   For Cortex XSOAR 8.7 On-prem see https://docs-cortex.paloaltonetworks.com/r/Cortex-XSOAR/8.7/Cortex-XSOAR-On-prem-Documentation/Create-a-script"
 commonfields:
@@ -21,16 +27,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -66,8 +73,8 @@ runas: DBotRole
 runonce: false
 script: |
   register_module_line('ExtractIndicatorsFromTextFile', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
   import json
 
 
@@ -155,7 +162,7 @@ script: |
 
   register_module_line('ExtractIndicatorsFromTextFile', 'end', __line__())
 scripttarget: 0
-signature: jWshlRmJrEn8szUbX9SbJB5uSAMzq8Sbz/h6jrkMhyIoUSzFqs3SrVaCllG6P2StZJcXySi2f+VRR19xWKbJrkI22HzTaByCGUTMQmBLevSAFS2tL/OQwIVcFYFu2hOFuU1k0bL8GEqBzHnjxfyTVfWdg+OYQYsz85QWvHEKisw/d7xktWtACDJsjKm2yLUoisx1gF91onDJw4yl0ntU4WgzPKbra94am5f+yRpspGuvhWFbFNt8bSnC7AjaouXezeGc+4cJepEUQ3DV8HxGiNcaoiJdhixc91LTjl3GaGeETzg2FB//4k1hoTZGh+4NFCVOYgmjJsk5G+riu5PzPA==
+signature: v2:TqIy8e/tl/q3yZY+bDRvYeLa9dK4WjTp+FFWTJuNv+d5w0GRJt8gIgChF26Mf5lxezgPvMIF8sJazqFjS6oMDP01vw05UQ9MNYBFXKvyaNzW9zx7JAnMdaWKig+81roUzjqPbEisQ+AXIVMvScOhH3qlrAWar0TzVuipHtyArYg9h+JdZTVJSaeiTPswWkSrGpFE7u1hor1ivF78PxTuJoJuSjGs7FBNfcP+OtZe44/HOQqMJTv8kA3I5RrRvOlFlqxJ1TtvD12ahaYUEwMD3338yBbjp8RnnZwyfjMOXK1cdQbKO9IFEi3q5zC3BgIZ/WmNLsl9hgDaqcsqNq3AIQ==
 subtype: python3
 system: true
 tags: []
