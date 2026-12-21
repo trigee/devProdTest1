@@ -1,3 +1,7 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 comment: Generates a random UUID (UUID 4).
 commonfields:
   id: GenerateRandomUUID
@@ -7,16 +11,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.14.13053055
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -34,8 +39,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('GenerateRandomUUID', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
 
@@ -81,7 +86,7 @@ script: |
 
   register_module_line('GenerateRandomUUID', 'end', __line__())
 scripttarget: 0
-signature: ltiqnLUnErCnFhhAPrSV4q9Mdqqanf04uTGMEO3CjYR6JxKry3s80AG3sTYU+PFGg6AmIRSeRl5FdDIbhGybHqKvnJHW11CN1/KY4JK/h8VxZfWsyy4AOK+VIGADKif+qNfzJ8himcF4zBPdneHuJHDzlwEEp/b9xcMt7/5/jRZNnJmECGVySPGyAD8yX1hQPzlEm+k2STNocbD8NAjmdHgBFZG5/fYgsxbeWJ2jBY7AUoxwPpRYtbZjDb79e/CfsXPeF+MV8fwS8f9BQHg5Fpd8pfyM7hRxbW3E78YXGPrpnBvQ/DhZA4xykbAHBIKXbFIp1WYISDRtvZ2kAd2Q5Q==
+signature: v2:GF46dXpD60t8P4YffI9pp+/wjWMQBBVDGdBpjGQXU+mtjmUFDTIgz4dUofMx0mz6/U8qu9xRVYGbSjc39kuIvuOnUkv/CShcGqqIc+NfppoYCsd5Hr8g/eIKaIUp7USextrv0+UbsuiWfBQtu9uzcO2VJZYAh1aGoNHLhVLVgQsyMmP0apDt/uCf9ENHsTTZhguwpphvTl5oc8QX4u2GC9WNEz+yzkWpEoW6UuHnp/rOCmSdjdKD2wK+lNNuVFqx2QQ/JBuOApe5gRQo5v5X90gWrqqm/nptKDe+fFndLZDiaVXHNIKfC9Hg3X8XAYSzjSzhbOn0E8zA0R3ThHArew==
 subtype: python3
 system: true
 tags: []
