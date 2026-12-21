@@ -1,3 +1,7 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 comment: The script calculates the average DBot score for each indicator in the context.
 commonfields:
   id: DBotAverageScore
@@ -7,16 +11,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -37,8 +42,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('DBotAverageScore', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
   from collections import defaultdict
 
 
@@ -111,7 +116,7 @@ script: |
 
   register_module_line('DBotAverageScore', 'end', __line__())
 scripttarget: 0
-signature: uvs3UgRtfHAPZWkoDQAtQxe+x+mJ8VlfAqRLpm5c30LUcOTCdLxHmKT7xGONdRQt//5KuNCGpirjELZ5aha2dywrbMrybIGmAxXPn04MAFOx90d+74LUFGeBZpf8hkNAi5FqOH069jgGaRRlg0oHe5v0Nf4afwMhClpOE3o85/FzxQ1jpmntDeHTSQs5VLlim17rY4hLx3NLjyz4CsxDrNRQ4wmPAm8GtySX65qGFs3aDS5gWSh79XVcyuMC9jRM+Ef2rll9HjHqqLFrwYEpbRt5me23TNcjncoUDHoP7OsfRM68D8mj6Ax/D286YnJlq+4+T9cH9+hs2kL6e1UFmQ==
+signature: v2:t1leGWiuBHFO3tjhk4VAhOiyjpVzh9ty8tR10Vh9Y/yzGqHmDe5Wt6PCahXMjgGb0KYqxiu6/ikIZJg1/h+2yIctstoD99yyATeOd4jx/9MmTy8gD1tXnd+gb3q78QTt+UY14U0M3wStceCX7D3UuEuvjTy3fq3m9K9YjjMxtG/jb80U7LQJSfqyf351UQZD9asgehtbYzc9uqPnqhgsDgVKAmnscwX8Y5/e5kH7qJmg+FhMmDJH5R1jAjnCvYVnPwVq7ObbmZEpKiR2kuzc/jUpRZC1HC/EMI1/04FADGVTkCCVhiQnNzasyR8YYfux8Wxjw8BiFxKtAhwHb6HmtQ==
 subtype: python3
 system: true
 tags:
