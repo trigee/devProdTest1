@@ -1,8 +1,13 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: |
     Comma-separated values are not supported because indicator values may contain commas. To pass multiple indicators, provide an array from context.
   isArray: true
   name: indicator_values
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   description: The indicator type of the indicators.
@@ -24,9 +29,11 @@ args:
   - Host
   - ssdeep
   - Registry Key
+  supportedFeatures: []
   supportedModules: []
 - description: The indicator source.
   name: source
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   description: The indicator reputation.
@@ -36,10 +43,12 @@ args:
   - Benign
   - Suspicious
   - Malicious
+  supportedFeatures: []
   supportedModules: []
 - description: The tags to add to the new indicators.
   isArray: true
   name: tags
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "false"
@@ -48,6 +57,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   description: Whether to output additional messages as readable output.
@@ -55,6 +65,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 comment: Create indicators to the Threat Intel database only if they are not registered.
   All submitted indicators will be associated with the parent incident. When using
@@ -68,16 +79,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 6.5.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -108,8 +120,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('CreateNewIndicatorsOnly', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
   import time
   from typing import Any
 
@@ -320,7 +332,7 @@ script: |
 
   register_module_line('CreateNewIndicatorsOnly', 'end', __line__())
 scripttarget: 0
-signature: a6U3gyUvQsWSNLYTKSJK2WGLBHacrTQ9jphwu79gYG7/bXI5RJw/OYcNCY9ZQ/AIM7PMSUjX7PPG4IZF9kNnBKi57OUBTg3AR0xwrdsTzZXXhsK/Q42VwWthF9DTN9fx/VXK+8boiIOswEvs2TEgkh1lsOx9xVh2u4YJYmxnFRyn2/lpffOgHzimyg4jgx4ynWMRd0qOEoj9OS3Ow8HigQ8hQRoMF5aJpNslk2kH271I8GaxX8Trk/7x2u8d1Jmy7ksMRgepATFRHofUTIPq+BW3l3DfP3aiCWwhftwBlrdYwx5yanFyX/zivlEyqcOGpqXdpLfkn0/nrlHScWnWNA==
+signature: v2:s6Sr34SiQ9ChJcqRfBwW6Myob8ML/GefkR4LYoXow4TkxatmXr/7sK04dK08ACBAcNmTRbh8gLXqk+bCj/1zzcVRaRnoSrk6qYmcQtP7fct6a9Ph8HOMn3GK+IVnGX5ws89XYFLQ9q9WiU5nWEk4JkNQzXNJjw/xZ9u7eD8TPmj6igJDZvlkPxctVUrFzOKene405yCTUbcfMh5T7UJIIJFvzHxTT8dlC85mgBv/1z5FLuK7TFzYPQw6eSiohII4mggOOCvvtBXMBHRsY1hxwmr/M12J0z9o1b6HXVS0DMHKunbpRRhYv++2xWcbD4SINh8nkY1fkZdYJISHoFh61g==
 subtype: python3
 system: true
 tags:
