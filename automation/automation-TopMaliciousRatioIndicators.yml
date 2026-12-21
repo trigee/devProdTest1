@@ -1,15 +1,22 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - defaultValue: "1000"
   description: Maximum number of indicators for malicious ratio calculation.
   name: maxNumberOfIndicators
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "3"
   description: Minimum number of investigation the indicator has to appear in.
   name: minimumNumberOfInvs
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "100"
   description: Maximum number of results to display.
   name: maximumNumberOfResults
+  supportedFeatures: []
   supportedModules: []
 comment: |-
   Find the top malicious ratio indicators.
@@ -22,16 +29,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -45,8 +53,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('TopMaliciousRatioIndicators', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
 
@@ -132,7 +140,7 @@ script: |
 
   register_module_line('TopMaliciousRatioIndicators', 'end', __line__())
 scripttarget: 0
-signature: mhzZgc6l1ZX+TOhS2dEcI+w3x5FpnKroNIJdtwnf4KpllILAzWrlU0iW+wuQNXQPFQTZJfZg6c+gvlueUXcMCwlagBkWbUKSuzMRjtLpWWjitMwSvEzOQYu6G+ERhUAmT615GMjGG50+qWu9ydSbK0o4Dormqn5WZPvK2ojCHA5xll4cMHkbhlVLhuaqhfMpZbHYo4vC1F6lLFmi7HOgkqHLam4jdbNeJ8Vme8lFyHPlQ9I/V6Wt+95/Yrl/4XNq6ZjE2XxwWcKvSH2z4ekWR7sL6iKtl2Z65g2y5JvmfMOYV26gZsWiSgB9iIlokP3Khuw/9hQUJ+nxs6y8P2KoGg==
+signature: v2:A9b7VYpmVNw9U6q6Oxxxy2vubnbXG/EkHlJG0SCZrImg0gfNe96rgWfSCyqFVWykj825jyaqkn2E7cF9WC6hAbXBTcErBxbvy0FMAhJnA/lURDlEVy9ZcLm1EXBRI3k/zVWTGk/h4lHO2Z7ZgRZYoV3MtHPtdt9LHAMgheXCGMZvz8hcq8k+kOkfReCteZe8Qvva1sKFQyUJjSIRzAPTx4aJ8XbJ8upZSsfYua6jnw83k7/Nte6a+KoTYUyVLwqkEdzsvig89kwZujzEavOQlLzWocD4VkNwgw4R5Ihtqb4xL0Az1+4LowpDJ8xdcsdPdoylr/n3a3G7h/fU0XvAhA==
 subtype: python3
 system: true
 tags:
