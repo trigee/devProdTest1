@@ -1,8 +1,13 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: A pipe ("|") separated list of URL inputs.
   isArray: true
   name: input
   required: true
+  supportedFeatures: []
   supportedModules: []
 comment: Strips, unquotes and unescapes URLs. If the URL is a Proofpoint or ATP URL,
   extracts its redirect URL. If more than one URL is passed to the formatter, the
@@ -15,16 +20,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.5.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 engineinfo: {}
 mainengineinfo: {}
 name: FormatURL
@@ -41,8 +47,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('FormatURL', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
 
@@ -51,6 +57,7 @@ script: |
   register_module_line('FormatURLApiModule', 'start', __line__(), wrapper=-3)
   import ipaddress
   import string
+  import unicodedata
   import urllib.parse
   from base64 import urlsafe_b64decode
   from re import Match
@@ -102,6 +109,28 @@ script: |
       }
 
       no_fetch_extract = tldextract.TLDExtract(suffix_list_urls=(), cache_dir=None)
+
+      @staticmethod
+      def _repercent_control_chars(url: str) -> str:
+          """
+          Re-encodes control characters (C0, DEL and C1) back to their percent-encoded form.
+
+          Decoding sequences such as %0D%0A into literal CRLF splits a single URL into several
+          lines, which downstream turns one indicator into multiple malformed ones.
+          Control characters are never legal raw in a URL, so re-encoding them is always safe.
+
+          urllib.parse.quote is used rather than formatting the code point directly, so the
+          non-ASCII C1 controls (U+0080-U+009F) are encoded as their UTF-8 bytes (e.g. "%C2%85")
+          and therefore survive a round trip through urllib.parse.unquote.
+
+          Args:
+              url: The URL after percent-decoding
+
+          Returns:
+              The URL with every control character percent-encoded again
+          """
+
+          return "".join(urllib.parse.quote(char) if unicodedata.category(char) == "Cc" else char for char in url)
 
       def __init__(self, original_url: str):
           """
@@ -176,12 +205,11 @@ script: |
           if not self.done and self.fragment:
               self.fragment_check()
 
-          while "%" in self.output:
-              unquoted = urllib.parse.unquote(self.output)
-              if unquoted != self.output:
-                  self.output = unquoted
-              else:
-                  break
+          # Decode exactly once. Repeated decoding is lossy: "%2520" is the correct encoding of the
+          # literal text "%20", but decoding twice turns it into a space, and "%252541" becomes "A" --
+          # inventing characters that were never in the URL. One pass is what the standard defines.
+          # Control characters are re-encoded so a single URL can never be split across lines.
+          self.output = self._repercent_control_chars(urllib.parse.unquote(self.output))
 
           self.output = self.output.replace(" ", "%20")
 
@@ -1042,7 +1070,7 @@ script: |
 
   register_module_line('FormatURL', 'end', __line__())
 scripttarget: 0
-signature: ik2ds3KxCiJvXhw2OfddDBwbhmXtP+mzN0lKvZKI6GnoENcMNYAEy46d1EVJ7PUsXEjoscBAP7eJ65Izg0jQFpdvyVaGNpPAvbSakMSsU2N+3wiWMgApOZsFv9wfT7uKcu1EVRHtOpSalxDF7FV0mU4VXqyLjiH1rO5llCv820WPlAMNJQQRgXxZwx7x4jSj1NBEkxg50Aq5VYsIrQ+eH13SA90RrjXvsoHF5an99GFca1sPQeIo6NN08rPqAnWViU1aGecYMRMN3bR+512m8YUZJcTDjRsaPxovsdrnxC0wLXaRafnMNNDvd5F72BfiyCPCTQ3o/wvj3YW6AUdCnw==
+signature: v2:Q6CJyQCukeJ1vaTnaGkgiv8T9bCarpS2v5P7FnXOo8jYNkR9tX/4MHJC6Z4qpwIAqpP8wksdgYDnH6p4agNdw6+LZZ9Ul9R8MYZ/ERpZXopb4ZjbK4iAcReKcSvSM/FNGyw+VSSDTq7PQIAbs+OSQRthbYc0g4qiBqEPKwO5mDtSkwcofuK2KrH5yfou6ETjRQ3RojOYEHR4L3S/gXBxvlCW/aHRwCiKjFdFX9B3IZRL+UwdA5WYlEKYSj8aYxv5m0pio03gqpwsmJRtOGMIa26okm+RzkSngjrgK45CmOrBXs2Z6qSK6+qFiYnZxmlhsI2ijARYzKYpevMP8jDiLQ==
 subtype: python3
 system: true
 tags:
