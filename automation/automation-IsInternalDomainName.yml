@@ -1,3 +1,7 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - auto: PREDEFINED
   default: true
@@ -6,6 +10,7 @@ args:
   isArray: true
   name: main_domains
   required: true
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   default: true
@@ -14,6 +19,7 @@ args:
   isArray: true
   name: possible_sub_domains_to_test
   required: true
+  supportedFeatures: []
   supportedModules: []
 comment: This script accepts multiple values for both arguments and will iterate through
   each of the domains to check if the specified subdomains are located in at least
@@ -32,16 +38,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.14.13053055
 engineinfo: {}
 mainengineinfo: {}
 name: IsInternalDomainName
@@ -67,8 +74,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('IsInternalDomainName', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
   """
   Script to check if a domain or a sub domain is part of a given domain
   """
@@ -149,7 +156,7 @@ script: |
 
   register_module_line('IsInternalDomainName', 'end', __line__())
 scripttarget: 0
-signature: nNRcZ0RQkBH8XX07GsEAaDZYCNJa0N3xTeZWwnKL+gn1MKE/K31qOh7nwsOoXeniQ3nNQwYorXIFPGzzC9ua/0rV/IHctJ0UBZBHDHIvqHZrET1llPjy5hcgI+acPu6k7nJaoi0L814j+Rz3DYn4J7a6ylNe9q5lAPX8zV2vRxklGblM2j3oAuUqXM6OstfeydjshUqkxviT+a2ghH11Mj+FnyANtrdmw9lMWSUfGJPGPPuS7Yz5gKxBOtrQF34TI/6bSi++XBUxUJk51Y+8ISN27KBjGIP5myyxLMS2lCcMbpV2gyxgfsekSXZ/+jTi38xmXtKLLulXq9pXVY6r5w==
+signature: v2:2RwXT9SS3Nlp9XGro47iJXd8QuLrLvWcvDVF0QZ8KuRb2+7TV421GFDPZNA8P3lpN6auDVlnsshyFIGNe37htcI8vgl3ARtX44LS3olXTYq84vometWNFhkWZFABENdSlhf7FiRiuZgKnpwNIB3z6HP0KCrXhckiA4bUlWJ4JNNQVrzcjKzmo/lGV2pnERW3spw6395CLanW5Ep1KvPfK4PCXzmdfJfvba/ha+z/W3Rlrxe96xrJ/11T5uX3y59aWBOvZhGmO+tmvnXEKp3oA3/ev2ao4zrfQM3///IoiaT9/UYIVn4uS5yREhPAn36F0fISoTnDnZ2hyhw6O6w/ew==
 subtype: python3
 system: true
 tags:
