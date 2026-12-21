@@ -1,27 +1,36 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: Incident ID to get the prediction of. If empty, predicts the current
     incident ID.
   name: incidentId
   predefined:
   - ""
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "150"
   description: The maximum number of incidents that an indicator can be associated
     with to be retained. This helps to filter out indicators that appear in many incidents.
   name: maxIncidentsInIndicatorsForWhiteList
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "1"
   description: The minimum number of indicators related to the incident required before
     running the model.
   name: minNumberOfIndicators
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "0"
   description: Threshold to similarity value which is between 0 and 1.
   name: threshold
+  supportedFeatures: []
   supportedModules: []
 - description: Type of indicators to take into account. If empty, uses all indicators
     types.
   name: indicatorsTypes
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "False"
@@ -30,21 +39,26 @@ args:
   predefined:
   - "True"
   - "False"
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "50"
   description: The maximum number of incidents to display.
   name: maxIncidentsToDisplay
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: type, created, name
   description: Fields to add in the table of incident.
   name: fieldsIncidentToDisplay
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: 1 month ago
   description: The start date by which we retrieve information on incidents.
   name: fromDate
+  supportedFeatures: []
   supportedModules: []
 - description: Argument for the query of similar incidents.
   name: query
+  supportedFeatures: []
   supportedModules: []
 comment: Finds similar incidents based on indicators' similarity. Indicators' contribution
   to the final score is based on their scarcity.
@@ -56,17 +70,18 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.42.22
+    itemVersion: 1.43.8
     packID: Base
     packName: Base
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 deprecated: true
-dockerimage: demisto/sklearn:1.0.0.10866354
+dockerimage: demisto/sklearn:1.0.0.14788468
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -82,7 +97,7 @@ script: |-
 
   register_module_line('DBotFindSimilarIncidentsByIndicators', 'end', __line__())
 scripttarget: 0
-signature: kHFWV1cEtRoV/i8sOEgwSbZr8xQNdsLENfi8KeMtfi5/lDhpBpmthE8rtArh62++UrBp334tlf+IDzo8JT/Eqc1TBl3nBH42RiGMY0nsz6HZCn56bUSccd/u6kzrU8A7KdDKHRAjxgFQYosq7DeXyskPuGxpmSLoWFojb4t+kXdrfK3wkJVWaSRSBp6J/sVWoCKRqpCIdgFl0jFsWrl20n1aX3VvP3vHSP56Fet0fvUBD5rI8fNmGkMpgR9MBA7azwjjEAUxNoALWB8SxYx13Xb9zfL4YmsA2qnrF0HMZwyZel5QmXN3KnvVZl3B46G5L7OBAm5RpeS+xQWOODAq+g==
+signature: v2:NkXB3OEp6XYQEyg6Ac4KSGLYZwcpP5tfmTleRXzASizjkfqgFHfYCLU+i5FossktTFQoaU3LUeVCc6cTBFmlEKHPOjQwb7/nVYGcbIZB4kBvbeydSAUKKbAeoEhKWhEKGH3eTeaQp4Aa3SJgHPVOBagCX7g++AUu7RADa8R4lDvkoZaAvKayKdctZFQb6sKo9RwaPKusT8j+wpshrCgI1yFQGZI+vJh0fYGLNiVUFVi32U1QM42KPPwuUw2AUFxqEkpdrIiBORe+/LwInHMFwWD++cxVG9ANb2u58lImZ2QzMfo+b5zKVQ7tAB7s17Pz8XmJgFty0u52ttyUxD6URg==
 subtype: python3
 system: true
 tags: []
