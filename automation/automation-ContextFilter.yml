@@ -1,14 +1,20 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: The data to apply the filter on
   isArray: true
   name: data
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: The type of filter to apply. Available filters are upper, lower, join,
     split, index, substr, trim, regex, replace
   name: filterType
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: The data for the filter. join - the join string between elements (optional,
     default is ','). split - the string on which to split (optional, default is ',').
@@ -16,14 +22,17 @@ args:
     (inclusive) and length (optional, default is to end of string). regex - the regular
     expression to match. replace - a regular expression to replace and with what.
   name: filter
+  supportedFeatures: []
   supportedModules: []
 - description: The name of the context output parameter we should write to
   name: out
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: Additional arguments to add to filter. flags for regex. flags, replace
     string for replace. length for substr.
   name: additional
+  supportedFeatures: []
   supportedModules: []
 comment: Filter context keys by applying one of the various available manipulations
   and storing in a new context key. Please notice that the resulting context key will
@@ -36,13 +45,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 enabled: true
@@ -54,7 +64,7 @@ restrictioncenter: {}
 runas: DBotWeakRole
 runonce: false
 script: |
-  // pack version: 1.22.52
+  // pack version: 1.22.83
   if (!args.data) {
       return {ContentsFormat: formats.text, Type: entryTypes.error, Contents: 'Data is empty, filter not applied'};
   }
@@ -150,7 +160,7 @@ script: |
   }
   return {ContentsFormat: formats.text, Type: entryTypes.error, Contents: 'Unknown filter type - ' + args.filterType};
 scripttarget: 0
-signature: Fszk+YqOuXs+mR0yO3/vNGweBgSs1rIAEV7Pbx786qjUYO87u4oCrl3OxUsEP/nWZLynANrS6d/L2oJ/71aTS2UJf21sSUoVKuoko6Jdlx1zUQX+B5BshdYs6985LEedEfn1hhOTbwRNjJcKEfN0oBlxuTO9k1/OajTZeNIyR/bARDWVgczW8mU64BxfcsbIkJTfuwGu9+INeL+qFTQTEgdOtRd1mPQRDk5x6nMYN5MRtFK9hgWu3JhxAXJSmlkM6f9JG4U5tHrQrp3S5aRQFFxeop4aVIkgcx3yEjYVEKcYUdfZXLfHuZvYy1zTO0NXGEXG/tlbWcyP01DFVyA2Xg==
+signature: v2:xV6/MiCWHLiXpLlwH/Izeb+l+bISMmru5wBWUZxpMJVEnLIgpWjjpvHT/iuKd7k4ia6okZC+j7ht2rZb/aNGQx074LScihIUAc11uu2K0ZNOlx0u4oXicAX9Ipxrcy6pl+x9Vo6EhtOWZylniul9Xum0xjoFpCLo84E8P9DPiFyfV/q/D+511/w8tZ4wVztvzerNCYl2uGGc41vXormvk5r7FJ2k05dvOVRk4WQ2/sFrbYGSjW3YVdxHumdwc/p6HVjSVU22NKVy811Vg2xznXp8An5R0uPV+PfCxAMg1lvo3HKpFwdToIm55fslN8L0uKFU8yUi73CybIKvopND7A==
 system: true
 tags:
 - Utility
