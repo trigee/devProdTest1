@@ -1,3 +1,7 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - auto: PREDEFINED
   default: true
@@ -8,6 +12,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "true"
@@ -17,6 +22,7 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 comment: Returns a dict of all alert fields that exist in the system.
 commonfields:
@@ -27,13 +33,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules:
     - agentix
     - cloud
@@ -45,7 +52,7 @@ contentitemexportablefields:
 dependson:
   must:
   - '|||core-api-get'
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -59,8 +66,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('AlertFields', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
 
@@ -128,7 +135,7 @@ script: |
 
   register_module_line('AlertFields', 'end', __line__())
 scripttarget: 0
-signature: BOXmWYsvh/v6qoPXXfvr7BTCQuH7sWiemYoFyxvZON0EE/s6ZhjDPINMHWivnTOLZfaEzrDByg8B71Ik7wBkZ9YXcuxwbpQLptJT/bfznFSRfOZMWV43EvA1IYtgPJjrTpxcP9BQfhWKP73dUEUJrG/kGwRJ4YCUwsSF8FPE37Dm/N4xSJEo9PyOhBfUDQ2+a1rQVQxpGffEhTD8btqqUTekikcksUaU0ccWg7f15rV2CBWXU83uymf+Mw/D7wJb5ccbrNDkpeRdikkvQUmfwpLfnr32wOxlpsZpHLSnfsK/GAZUdjrok8XnBNbu1kaMsvRseY5uyOUVfgN74w3HZg==
+signature: v2:T14BvRBxzqKD448C8SayVoIeeVQrQkWpGE+N+mUi3KAxvTz/xgpi/ZW3O/vAi1OecTzu2V1UOPR+3MAyWaDIWZQq/95R9QqLtbNFDplvw35iN9BGYEaoybPSnndnFEGkmV3YTbVvm6B01wYUB1kLsLukAKVDO8g6f7JbLccMhwtjmw/nHitdkNbvgmHrYDijqqdAyyQFNbhkzJ5PpoEHNny15wv7Z8PS8cB286wcCyWPAcNBZbG/w3lr2luLrzmabXY4TFYHk8bmusUvp9iaY9KfuFU/fkPTTNDoUmx+T8t9JwcpaeIT3VhBpt4oiVzPXfqf5DT+mD5t2boCBG1QIA==
 subtype: python3
 system: true
 tags: []
