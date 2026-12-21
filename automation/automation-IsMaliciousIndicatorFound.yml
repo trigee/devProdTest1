@@ -1,3 +1,7 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - auto: PREDEFINED
   default: true
@@ -7,6 +11,7 @@ args:
   predefined:
   - "yes"
   - "no"
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "yes"
@@ -16,10 +21,12 @@ args:
   predefined:
   - "yes"
   - "no"
+  supportedFeatures: []
   supportedModules: []
 - description: Whether to override the default query for malicious indicators in Demisto
     (Indicators page).
   name: maliciousQueryOverride
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "yes"
@@ -28,6 +35,7 @@ args:
   predefined:
   - "yes"
   - "no"
+  supportedFeatures: []
   supportedModules: []
 comment: Checks if the investigation found any malicious indicators (file, URL, IP
   address, domain, or email). Returns "yes" if at least one malicious indicator is
@@ -40,13 +48,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 enabled: true
@@ -63,7 +72,7 @@ restrictioncenter: {}
 runas: DBotWeakRole
 runonce: false
 script: |
-  // pack version: 1.22.52
+  // pack version: 1.22.83
   minScore = (args.includeSuspicious == 'yes') ? 2 : 3;
 
   // Gather malicious indicators
@@ -185,7 +194,7 @@ script: |
 
   return 'no'
 scripttarget: 0
-signature: M2ZikIeU4Qi07e+5hImik51DhhZu0wofDs2pjWLpkm0frt1abvslkZC7QZJbFVRUInewgCq92So06zn4pYDe9uCVylU6iB0f5GcjpSHMsucpXOEmXWlMe3PYReJJtCZmloLXjXaxlIOaLedPQxgbkP92o0VVlfaa9E0iRlPZCJdCnBskSO0FVbewwZ1nY0Lvl4zGGkUogVCOvRhh+OO4whu1EYUsr82F9Xlf+q5c+Z6JN3mPjqkO/iVAJodwgNOKqAm3GNdbKiIHz19SHC1LJqhwnCRF64cLFY0e/Ek5BGx9S6QnbPN6/i1nnyHA73xNJCgAWPSDsiWDvopd/NWfxQ==
+signature: v2:wtMW45auBxf7QiHOJJZcOvz8tO47QS7XR3qvDwR1lW7x5iPU7+13JnbjJuCJvgOqIoE5uSFzcRWnrEIKv7S0jptaA8mcskBntoOyS3LPrQn/yDKQEgz3sYoZx53mrz+6xIQxTBIKG2iwB8Xzfsfe7vTuHf657wNRLeXHmHsLkyQ9BS/AFFMjORRLE7F/AdU3VYPSfASnsDJ9PRL7BOFJ3wnqIQCnAm2Tyv7YisT2Tj2cYTQuFmupACq2jjagmRqLTmpPDRtcd1v8/dP/P+cGXn35iqStBeT4t75T8wAikv1kLEGsXUh8o6OCeEqADL0y8RFZb3apVVO/XbBL//Tjog==
 system: true
 tags:
 - Utility
