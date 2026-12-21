@@ -1,3 +1,7 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 comment: |-
   This script is used to display the indicators of an alert in an alert field of type Array. It can be used to select indicators from the alert in order to later perform some actions, like tagging the indicators for blocking via EDL.
   This script is a field-display script, so it needs to be configured as such, when editing the alert field that will be used to display the indicators.
@@ -9,16 +13,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 6.8.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -32,8 +37,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('ShowAlertIndicators', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
 
@@ -85,7 +90,7 @@ script: |
 
   register_module_line('ShowAlertIndicators', 'end', __line__())
 scripttarget: 0
-signature: Q+adFYrGddpg6t33ymM/R8WJAXlHyE+3fDVGXbzgLD/lhlDyttMxPN7CvNl+X7c+dLwk5PZLPxtVosY8Lfy6tShZc+u/nmaZbYeZ6X4su4lmHrSxlmlwqO4jabVuaDQzppumpftgNuB8ZZIKtbbo6R9LWrNmn4drIL7Bf0lotk72Xfle0jUTMrXn91Wiu0YB8/iKurAXTpAzeLCm6ei5LieZUFVl4xZoMNY/OLbXdE+TuVT04ztf9DyIo05TZmkm4AZASgglQdYYhamCmMyCrTU8Q05VJEEF4919hu/Bsp2F1MpsxTWK88cLq3WCaAkev2Y8muGD7aHK4nnhg/edkA==
+signature: v2:wYgllRTTvHCJhxwWI8cb2Ydg54Q4t+2WLQLm+9WiljeL0lR4gToMO8JCnbHFZvb0/TM717qwVqx2A1Po4cO4/QTDQy+D3HACjSPI5kNAryAsFuYt3PYowdzS4lAhGRa+OeYIi7P7WHnPLQKiXFa4eZkkEMUOodtPeoC8vKkS5rODB5DPCSEatFtFzfOYrRCB1THT2QqovIdTkFz02RpVxRp5PCyAPErYmlg3eHn5cZZelSD6ef8IKCKsbgKEDvvlyW5T4YmGc/syY6wcFwIA1Hw7qWTxZYZ3IOMctWdmRJ6nFMHeDwbHiNEzJIKJUFvROgX/H0JGzjt/Klea3dKCQg==
 subtype: python3
 system: true
 tags:
