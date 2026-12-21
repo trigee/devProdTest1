@@ -1,41 +1,55 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: The email of the user to ask.
   name: email
+  supportedFeatures: []
   supportedModules: []
 - description: The subject for the email.
   name: subject
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: The message to the user to ask.
   name: message
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: First option for a user reply. "yes" is the default. Options cannot
     contain whitespaces.
   name: option1
+  supportedFeatures: []
   supportedModules: []
 - description: Second option for the user reply. "no" is the default. Options cannot
     contain whitespaces.
   name: option2
+  supportedFeatures: []
   supportedModules: []
 - description: A comma delimited list of additional options if you have more than
     2. Options cannot contain whitespaces.
   name: additionalOptions
+  supportedFeatures: []
   supportedModules: []
 - description: Which task should we close with the reply. If none then no playbook
     tasks will be closed.
   name: task
+  supportedFeatures: []
   supportedModules: []
 - description: Send mail to all users of these roles (csv list).
   name: roles
+  supportedFeatures: []
   supportedModules: []
 - description: Attachments.
   name: attachIds
+  supportedFeatures: []
   supportedModules: []
 - description: A comma-separated list of CIDs to embed attachments within the actual
     email.
   name: attachCIDs
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: text
@@ -44,6 +58,7 @@ args:
   predefined:
   - text
   - html
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "false"
@@ -52,12 +67,15 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 - description: Address of reply for html links.
   name: replyAddress
+  supportedFeatures: []
   supportedModules: []
 - description: Tag to add on email reply entries.
   name: replyEntriesTag
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "false"
@@ -66,22 +84,27 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "10"
   description: Indicates how many times to try and create an entitlement in case of
     failure.
   name: retries
+  supportedFeatures: []
   supportedModules: []
 - description: The CC email address.
   name: cc
+  supportedFeatures: []
   supportedModules: []
 - description: The BCC email address.
   name: bcc
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: ${currentPlaybookID}
   description: Subplaybook ID, use ${currentPlaybookID} to get it from context, `all`
     to complete all tasks from all playbooks.
   name: playbookTaskID
+  supportedFeatures: []
   supportedModules: []
 comment: Ask a user a question via email and process the reply directly into the investigation.
 commonfields:
@@ -92,13 +115,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 engineinfo: {}
@@ -109,7 +133,7 @@ restrictioncenter: {}
 runas: DBotWeakRole
 runonce: false
 script: |
-  // pack version: 1.22.52
+  // pack version: 1.22.83
   // email body type
   var bodyType = 'text';
   if (args.bodyType === 'html') {
@@ -236,7 +260,7 @@ script: |
       return {Type: entryTypes.error, ContentsFormat: formats.text, Contents: 'No email address found'};
   }
 scripttarget: 0
-signature: h8WJDiHk9V+l1gmTfuMFEbJSZeXaQVVSAHAv/WF2Xzb8rUcI29qpjK+1IB+VYdrBVk8TR+4Cn8IshTW/+clGgKoPAIaNDhmYWwWQ1xzbveB33RlJl/vGV5k1g1OJE57vbJ4C4zXvY6EBzLHQ4oHD9ZewsfVym7EKHQSvDT8BRvSur4NB9y3ptnTnM5UBGde2HdbSm8v43C9DYcZh8YaJyP1/DiSvhPWH8y4fPscztNN6r39qlaaJTUAZhz4BMP4Be0TyzDaHzQgezYGplBRVZa2PWjfm9nKlgh5tRgqjQ7Ck7Qb6bpTTn9U0lNmKcagmOn4HKMhPjXTtV50/YZXqhQ==
+signature: v2:IClEAh+GOKmDcbJ7e0IndZQ1OdS5evTX+FB5595GBpEUR3MyMyzX9bImO/rmKEpsv8SbMg4NtEXYSQvpScJ/INJzTcBUmHbgKCQuOlm8yGSD3LS9BqLGqiLAWU6T/6k7DvKsQ7A8DWSIHmXrpMZjFpNMAc2JjYzrNt9iyBGVZLcRfLSIoO0vtqmok6DTmYkswxeFV2D9mdKAZyJ4YkQR7Wr8W56vYHhds012e6D2BsZH0/HkSdhtXDcc2IP0uf5bMy7U0RufCJLGdsArbOiFKDEhYk4pl1bX2bDBOSoYj9Q1hEeHvReEJ/cZrhOPGyLNWwb6G22NjjG5wG6HVzxHUw==
 system: true
 tags:
 - email
