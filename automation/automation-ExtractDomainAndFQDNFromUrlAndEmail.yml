@@ -1,8 +1,13 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: The URLs or emails to process.
   isArray: true
   name: input
+  supportedFeatures: []
   supportedModules: []
 comment: Extracts domains and FQDNs from URLs and emails.
 commonfields:
@@ -13,16 +18,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.5.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/py3-tools:1.0.0.11597437
+dockerimage: demisto/py3-tools:1.0.0.14648826
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -36,8 +42,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('ExtractDomainAndFQDNFromUrlAndEmail', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
   import re
   from urllib.parse import parse_qs, unquote, urlparse
 
@@ -134,8 +140,23 @@ script: |
       return the_input
 
 
+  def has_hyphen_after_tld(the_input: str) -> bool:
+      """Checks whether the host part ends with a hyphenated suffix after the last dot (e.g. `foo.com-bar`).
+
+      The domain indicator regex also matches a `-<text>` tail that directly follows the TLD, so that such tokens
+      can be rejected here instead of being extracted as a domain (`foo.com-bar` is not `foo.com`).
+      Punycode TLDs (`xn--...`) legitimately contain hyphens and are kept.
+      """
+      host = re.sub(r"(?i)^[a-z]+s?(?:://|-3A__|%3A%2F%2F)", "", the_input.replace("[.]", "."))
+      host = re.split(r"[/?#:\s]", host, maxsplit=1)[0]
+      last_label = host.rsplit(".", 1)[-1]
+      return "-" in last_label and not last_label.lower().startswith("xn--")
+
+
   def extract_fqdn(the_input):
       the_input = unquote(the_input)
+      if has_hyphen_after_tld(the_input):
+          return ""
       if the_input.endswith("@") or the_input.startswith("_"):
           return ""
       # Check if the TLD contains a digit - if so, don't extract as domain (e.g., file.ps1)
@@ -191,7 +212,7 @@ script: |
 
   register_module_line('ExtractDomainAndFQDNFromUrlAndEmail', 'end', __line__())
 scripttarget: 0
-signature: jvgiLDGRjXU+m0h1DCpE2Mjo9WBkgE/GukNZtbDVymG5aWQJ46RrlBqCMe09hW+r1Zwjc2ihe2vZuEr0FLc1QzR50bOnoo0ilLf6TRSgipf2+VuDcuoK0UNyGY+MtZTRnDekFoj3sBMMvjrUKPkPojPv9GJVYgEk8sr9Lh9tKgSu6BEx8/UC7biEFw+0HR6nbERDwBohGONC5tQ9l0cpWV1scTXZkZcwhpbtByW4BQ1nmOrf1hRlfs5jZeXsNWGWxBGG/NAP3cFdAUWlIj9+CCvR5syC04U2rBcfIt061I1/AtTV72LfWWCZk6/lod/XJChqs7E7WmqgEYrkpb1/4g==
+signature: v2:etkJNjrl4ChgnQOgETVOkycwjpOscr1F1XFYg7vUS3wn3d0oPRP3jLMui2E6oBEoX3/TyH2YUgdq0Y3MCWsRG1W3J+iU/fYB4+ysAWi1PmoygjYRGOpsNLeBIyaoHCCmtHhyl8vSICT1HE8NXCz6tU5hpsu5SWYDGahUCpPSK+vlhwunbJhFAe+DzJAEo0tBga9yxPGPanW8kTmqHbjstTpyh1EcJf0pQgM1BbnrVxFBByXcmPyxEcMOJmBW+DY7EqsyMHEIVWZvWHvOqUBNAP6ulRKJzxfWwtSa+4DiqmY7/Iua0t36UqiCr/DCB6yafA5wXYG5nZmVD8+aWsX20Q==
 subtype: python3
 system: true
 tags:
