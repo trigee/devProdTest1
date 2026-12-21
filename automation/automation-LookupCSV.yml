@@ -1,7 +1,12 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: EntryID of CSV file.
   name: entryID
   required: true
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   description: CSV file has a header row.
@@ -9,17 +14,21 @@ args:
   predefined:
   - "true"
   - "false"
+  supportedFeatures: []
   supportedModules: []
 - description: Column to search for value in, if not specified, entire CSV is parsed
     into the context.
   name: column
+  supportedFeatures: []
   supportedModules: []
 - description: value to search for.
   name: value
+  supportedFeatures: []
   supportedModules: []
 - description: Extra row, in CSV format, to function as header if original does not
     contain headers.
   name: add_header_row
+  supportedFeatures: []
   supportedModules: []
 comment: Parses a CSV and looks for a specific value in a specific column, returning
   a dict of the entire matching row. If no column value is specified, the entire CSV
@@ -32,16 +41,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.14.13053055
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -63,8 +73,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('LookupCSV', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
   """
   Given a CSV file in the War Room by entry ID, searches based on column and value.
   If the column is not present, simply parse the CSV into a list of lists or list of dicts (if header row supplied).
@@ -182,7 +192,7 @@ script: |
 
   register_module_line('LookupCSV', 'end', __line__())
 scripttarget: 0
-signature: Y0SvN1jSbJlcd1M5LMYYuSZEGQ4dX6bmD6XQI3sBvMwWn+BAK7yGBhoW6vSMPWgInzgH0hEAYSESbbz7Bqh7/DxnNmXkW7+08ofNN8WhsGlJp9a2Ty/mApOTPRQ1gW9/r5Iq8XdRX5/P22oNggDHA2gL5DtT5MXgYNlOsVGRzzd/gmzslijEkQIw7TUIY7C45hP23fSylCAmzuCLdGijE7yh0TUZRUxc/q93iWyK/D/xgzopxYJh56syPPMt4oD98nBmt6y+QALgLqe0XH/uG6s6MGFQUpaUQrpVbdNYZuJ83uOBChKj3qRfb7b5ywXfQvkz0Rp8qGJ2gnqBXQSTCA==
+signature: v2:yDhd5kxQPUoiZ+gPFYdNunLGAX9oAisSKeXPZetRqchIdkSie4MwwraJW3VcJQlNv9DNDTENzC0/WR1SH7y2/rZCoue7pb+G2aWOo3tWQFyr9rk56qwYX2oOqhA0bcjtX7r0KlvcfVoXTFJ0eOUQPraeKd9UvFe/vAnW8UbbWNNN50MvHdJgZDO4uz1bCfN8JjpEZYgDEG3Nq9qbxKEzZB1WCjD3olkeBehTs7UYzyty6K8lUG2HVx0/AxGn3skxjTXiJar31YLUn1l5YnqydB1bRDYrqcU40mzHuunCzVJZssrKmjOrfyzgB6lTy8/WjBXtopPUzKlh6LSrNxbQYQ==
 subtype: python3
 system: true
 tags:
