@@ -1,8 +1,13 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: A comma-separated list of Attack Pattern IDs.
   isArray: true
   name: input
+  supportedFeatures: []
   supportedModules: []
 comment: Extract Attack Pattern Threat Intel Object. After auto extract extracts the
   Attack Pattern IDs, this script is executed and extracts the value (name) of the
@@ -15,16 +20,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.5.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.14.13053055
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -38,8 +44,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('ExtractAttackPattern', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
   import urllib3
 
@@ -89,7 +95,7 @@ script: |
 
   register_module_line('ExtractAttackPattern', 'end', __line__())
 scripttarget: 0
-signature: mfuX0wKGK4aUUg0/zaQRzIiP4loVboAKEagfV/PMYbFxbO/MUdgMdxiEel5wzCHxWgt44S81fPFBH8xGz0uJ97/3BvL4nRuYIkYwxUcswvOPwnN0JQShpVRF6fGS3uBiw9TNWky0W2TaGbWibYCrFUD/aqu4kyPx5LO5iDxnP6gsRh01iUCR6s8HeE64W4zPKm/oa9ZoduejM8u+sFT9VOX8i6bvT5nzlN2XTbEhQ8D9t8OBz1tAx3TQunBPf5N3di7+DJPHT9+MiMJexLrHl2M/6bbMHPitQ/NQ5wUujoV4O9MOak8OS/aL7uiuEmvlTlT2OWeQGw5MP2ybt/zgag==
+signature: v2:Mum83JWTJt+iP0r9V+lIOykuhxH7AAXmw+R43Z9wLavt/AdXf3xJncO9JfMZXlqGf7h2LvSkwF8FZdFSeNXgM8OGx8YMP3PGb5oo17u0nHVSOSP8VmtFyDDPqYYeyK2AXnhT+VvWuCeJpVwKEfBpBgf5SHGIgBVBLXgVY0+ko55A+wsFLlFT9si9yB1GtN4jKs8rfo0lSxldm8PUDucZAGs66S0lGlCsv/7hv4LYTRw7b4v0UV+PFH0DaIGDhzedrqjJ91K+vFTv42dUFD3EtREd3A31EQlAsaRn4bjTGtDQdKDfYBCCqo7XkGkeoo0idadIElL8iA8y9EWBUZXwaw==
 subtype: python3
 system: true
 tags:
