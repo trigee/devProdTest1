@@ -1,8 +1,13 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: A comma-separated list of CIDR inputs.
   isArray: true
   name: input
   required: true
+  supportedFeatures: []
   supportedModules: []
 comment: Verify that the CIDRs are valid.
 commonfields:
@@ -13,16 +18,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 6.5.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 engineinfo: {}
 mainengineinfo: {}
 name: VerifyCIDR
@@ -35,8 +41,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('VerifyCIDR', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
   import ipaddress
 
 
@@ -86,7 +92,7 @@ script: |
 
   register_module_line('VerifyCIDR', 'end', __line__())
 scripttarget: 0
-signature: fCzKBe8E0K5fdFjBrla6XDzH+Yls5n1IOzpPAmdGvaT69cLGi7S1XwOSXh4Yn3zmUQBTp1J9jUQ0Qix41XMb7P3U0lFxg7tJvLprBng4vQGYeqJ5Tywfx8DmroiSNNfO+awrKe4aC8GMs2QtveO8jgDcbcgHIEZUZtQsayKpVdY6n8AqAh+O9Fgw7/u5m9sYTjOzcs1002hwDZzzr/MWIoKMdt7H2UdVrK8yS7NEhfQGXMUFloIpKPBhtGwlrmK+xWaeyaQ/SJA5oedxxfGVsAsjQ5yolt4vJbZz272E7Ve6AXpyxOvA9NTj/sru2w0TArwMCiG3Y9IkTEtBe1f3nA==
+signature: v2:ri8kv51cqanzcZ+Sg9rZX1Dpa0jgovDBL+XAqu9B3+4SFZmnOy7PZxchUiSrt/pDqkYPEwqIFtVka7Vqp/ScwWEhFi8j34VLpkAQfFVjsew0VVRNnDLZVriQMrakhmJ0iXm/TKhFQXLK8J+ME+HE0lMqX8UJQR/Na6WtnM0t0oAy7Po9TgAOufNGRueVWMx2qJQSmxPxxkUGXZz7y2MqVI6Sr7pJlCRpYWJncLbKGXanXvkxM29wfYHyTR5GVEOpOSSA968tFEh8kig02p7YZ6Y7cfnQB+PLoR20V+zIxncBgR1atBy+ICoHLUCb5UM5HcWcrVvf18AuX0nw7tLYDA==
 subtype: python3
 system: true
 tags:
