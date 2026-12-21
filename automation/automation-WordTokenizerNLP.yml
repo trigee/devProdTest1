@@ -1,3 +1,7 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - auto: PREDEFINED
   defaultValue: "yes"
@@ -6,6 +10,7 @@ args:
   predefined:
   - "yes"
   - "no"
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "yes"
@@ -14,13 +19,16 @@ args:
   predefined:
   - "yes"
   - "no"
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: utf-8
   description: Text encoding
   name: encoding
+  supportedFeatures: []
   supportedModules: []
 - description: If non-empty hash the words with this seed.
   name: hashWordWithSeed
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "no"
@@ -29,6 +37,7 @@ args:
   predefined:
   - "yes"
   - "no"
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "yes"
@@ -37,6 +46,7 @@ args:
   predefined:
   - "yes"
   - "no"
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "yes"
@@ -45,6 +55,7 @@ args:
   predefined:
   - "yes"
   - "no"
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "yes"
@@ -53,6 +64,7 @@ args:
   predefined:
   - "yes"
   - "no"
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "yes"
@@ -61,6 +73,7 @@ args:
   predefined:
   - "yes"
   - "no"
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "yes"
@@ -69,6 +82,7 @@ args:
   predefined:
   - "yes"
   - "no"
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "no"
@@ -77,6 +91,7 @@ args:
   predefined:
   - "yes"
   - "no"
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "yes"
@@ -85,10 +100,12 @@ args:
   predefined:
   - "yes"
   - "no"
+  supportedFeatures: []
   supportedModules: []
 - description: The text value
   name: value
   required: true
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "no"
@@ -97,6 +114,7 @@ args:
   predefined:
   - "yes"
   - "no"
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: English
@@ -112,6 +130,7 @@ args:
   - Italian
   - Dutch
   - Other
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: tokenizer
@@ -122,6 +141,7 @@ args:
   - tokenizer
   - byWords
   - byLetters
+  supportedFeatures: []
   supportedModules: []
 comment: Deprecated. Use DBotPreProcessTextData instead.
 commonfields:
@@ -132,13 +152,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.42.22
+    itemVersion: 1.43.8
     packID: Base
     packName: Base
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 deprecated: true
@@ -157,8 +178,8 @@ runas: DBotWeakRole
 runonce: true
 script: |
   register_module_line('WordTokenizerNLP', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.42.22'
-  demisto.debug('pack id = Base, pack version = 1.42.22')
+  CONSTANT_PACK_VERSION = '1.43.8'
+  demisto.debug('pack id = Base, pack version = 1.43.8')
   import spacy
   import string
   from HTMLParser import HTMLParser
@@ -389,7 +410,7 @@ script: |
 
   register_module_line('WordTokenizerNLP', 'end', __line__())
 scripttarget: 0
-signature: m/QOwYc/2lglUBqFSMR3gdHtBGTsZ7my+vAe3xEWeJ0U4gjvuSak1eWP6RYvG93auiGgwPmj29PTSYa2tRt2kVqkE3gNLlEY7/0z+NAO78QPwggu5FPNbhKszUVVsadwv93hVpBQaajoFHoRhvWaOK5DDrzz4p1dmG3oY5FYaYTb6w0koGf93lSr96QPCoQIuDdGQ4fZdR0Z7aDySJsm8l1NfmmtdaXmEM5EtHBjmJVAM7aUE61kAjXmAJo5Acdl8JXjC+BOGSIhwSWOEyXHrc1qXq+J8RaLQTwvJaJwP9OHMB6KMG+SqO9sFTkZwogp6XlpiDyYmDJ+HTyPOoel8g==
+signature: v2:AmpgS4LmQrTBg0M50GW7fEvqMubq8bB4J13Jw/LzQ4MLaa01WSlQ+wDUrlywA/nmXYKSJnqZF50X4ShrRgXjs6BSDoQM3idX2kZaTWTtvWMZKO5jt/7aaUi8U8DTo/2qA6a2vpbGWA54INRPNYV8n+YqaRz0XZIEIOKgVUDAmp/dRRNc/TeOO7j6ZLMghH/qimFpvcTRAJgND0XGpnCbqrVbnSalc7sFg/NXLfbYT+avxQAh27fssTlnXlR6ibkF0RW2xEhi9w9k0ZWDbC+8PedmdXkq/5RWMcmBuaXTgxMoYQ068Vu41IGzNUeObxege+DcKHnJFW6ec0YI7b1uTQ==
 subtype: python2
 system: true
 tags:
