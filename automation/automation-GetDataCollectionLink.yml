@@ -1,13 +1,19 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: The data collection task ID.
   name: task_id
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: The array of users the data collection task was sent to, or that you
     want to send to (If using by task only).
   isArray: true
   name: users
   required: true
+  supportedFeatures: []
   supportedModules: []
 comment: |-
   Generates the URL for a Data Collection Task into Context.  Can be used to get the url for tasks send via Email, Slack, or even if you select "By Task Only".
@@ -21,16 +27,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 6.5.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -52,8 +59,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('GetDataCollectionLink', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
   from base64 import b64encode
 
 
@@ -133,7 +140,7 @@ script: |
 
   register_module_line('GetDataCollectionLink', 'end', __line__())
 scripttarget: 0
-signature: hMdVs0lk6Cb7uSwc+Qvtl6RCiS1Y+4BklFRKunTt0T4pS8LeueXK01d0otOp20ESRs83fDvN2uY79YXOuO5bU0c10zQ6hfketq7pn+tv2Ijj7KtS2rLMMCflnc5pn/IhojNi72rDJ4GXJD1qaV2hgBb8c96/fNG/ihsrgQ+J1tPV+juZR5kk/40kKi/QAkJJODMd+JVkWuIo2yJchzaL8e4ww+8MEe39dXb8C1lqj49u/GpkbpqKdvAlYmNiq2z9yQv8CNMlyCBRAJ/WuU1Z20a9BwMBROBcAIrRYrKPjRyfBYmQiA5QMUL0dp0C/iNSnQtYK9CXrEXXQTj0TflKuw==
+signature: v2:tVfhWIHmXSQYUvNsgjerHrPzk+5mj04EW8fdSobMEnyShPn30NtM1o49cybh/r+OqTcQhbZgSStAarBXBQK+rDhOeykIp6akQG2Pf+DpC/cewLBLtpEgWUWGJIbTbb8AKHb5r9xsudOBh0aIKo3kbBQVvkVIr3vsoujPgJm9DHrKmfvxOm6bUyXtGZ75hMq/lYqafJkypu+QTsjeMTDLXIfkxQpVY1hq3zTVPzQpUpTuq0qY/852FZPwjsAX6jjI4wuYbfmMyP2LXtiE1CDY1B4fjkn5Z11LzY40ALruXRHz6nhEKkpaTzHpjE3AkdjqKQWvJeKO1D7eKl0EO3D3YA==
 subtype: python3
 system: true
 tags:
