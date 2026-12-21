@@ -1,3 +1,7 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - auto: PREDEFINED
   deprecated: true
@@ -8,16 +12,19 @@ args:
   - longurl.in
   - unshorten.me
   - Built-In
+  supportedFeatures: []
   supportedModules: []
 - default: true
   description: The URL to resolve.
   name: url
   required: true
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "5"
   description: A maximum number of recursions to run in case of nested shortened-URLs.
     Use 0 for unlimited (not recommended).
   name: redirect_limit
+  supportedFeatures: []
   supportedModules: []
 - auto: PREDEFINED
   defaultValue: "False"
@@ -26,12 +33,14 @@ args:
   predefined:
   - "True"
   - "False"
+  supportedFeatures: []
   supportedModules: []
 - description: Trust any certificate (not secure).
   name: insecure
   predefined:
   - "False"
   - "True"
+  supportedFeatures: []
   supportedModules: []
   type: Boolean
 comment: This script resolves the original URL from a given shortened URL and places
@@ -44,16 +53,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 6.5.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -90,8 +100,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('ResolveShortenedURL', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
   from abc import ABCMeta
   from typing import NamedTuple
 
@@ -389,7 +399,7 @@ script: |
 
   register_module_line('ResolveShortenedURL', 'end', __line__())
 scripttarget: 0
-signature: e18798/lEbG7OJiQy3reog31id+znwmyaxdnexr0RreW9NO70IR0hLMR+d6Go/i+xFBtYbHbHxry1njROr2xNOZaxJpvd7Mmf2PtjIAqfBk06q+8zPyjTL1V30q6sis0on5HIKfUrXEmKispiNpFdmGUpS+SzuToju2d/ltPPMpXb4xv/1rxOmgn8wFBD0um4Op62Iti4WLAKBnJ8579IE0LKlJTBLWsoxC8uXjO2eX5s0/f2atjM59Z3kP+QTN5RJgliv8dx+dHh6dWW9OFE5SDDnvJp9HLeCx/fKqHJIX7ph+aN03J9HgsU7O+kRbLqbqw106oHZUZTPUtuaX5MA==
+signature: v2:q/AhWsJNHzDk1oZ0Sbduw4CmjqDjeIRJzOGcVUK5uSXZhtFX9r0HWa5CyrUxaH9Fm7DBRXENtEucaGCnPZftc67MS+3DuBG4fXg1SEhjf/NsdwCFfhgaTppY5/TbMkCB0iLsqktmCF5SplcTYfsXVhLD6GA3ugPpFsYbwfuS9UWKd8OUy8oZdwOp3Uf3Xwe0Nwle6je0vH/kcNU6j4rkGtvTYxp5jFb7kTnROrpJIK+6msVl8+4pmjS8fwRh2uyx573j7PnjMo/NSZSFNEhwRurQVwcRKZYIaK9VpohsrEiRKkOCDAmqpFQd1GCE9egbrLsYFYA5a4GeZxPzwoPt4Q==
 subtype: python3
 system: true
 tags:
