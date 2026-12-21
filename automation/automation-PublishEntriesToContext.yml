@@ -1,12 +1,18 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: The entry IDs we want to publish. Accepts comma separated IDs or a
     list of strings.
   name: ids
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: The name of the context key. Default is "entries".
   name: out
+  supportedFeatures: []
   supportedModules: []
 comment: Publish entries to incident's context
 commonfields:
@@ -17,13 +23,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 enabled: true
@@ -38,7 +45,7 @@ restrictioncenter: {}
 runas: DBotWeakRole
 runonce: false
 script: |
-  // pack version: 1.22.52
+  // pack version: 1.22.83
   var ids = argToList(args.ids);
   var out = args.out ? args.out : 'entries';
   var data = [];
@@ -64,7 +71,7 @@ script: |
   }
   return 'No entries found';
 scripttarget: 0
-signature: rkPiT/tE0K5u0POnD2CO5MeY2ZPp45Y4zb9yIKG3OFPaOn9xRPOtMgn/u12BOh0G8/2s1k/Hcwv4d4asv5AY8A0d+QlgHBN6xocxJ6sjeS7nrC2+2y17OerZuRIDVSa7AjHAqmUkaKZrWHfelud261F4zIAXo2TWzUZLtFRLBAtyFAhUQVrd1KAgKzPzmj+JGTdhesLD5ZMhCnodIzP3M33wdeT8+ADAQ0Isc/IAxU6ZR/Daij+Xb4G2bcU8NZhq1mRg1KTqj9Eyvikx4P9xEs3cJwUY0SPcF5d5IchowTxsk8uT0NKHxet7O6/fGcOZoR9dZHj0At1pSmk7Dd2iyQ==
+signature: v2:haWTzlQzmCVXQ6e+TufoiRz6Y9UU5YQp3Dy1y+5KE+iJc7RrgNYYbDYkccUlBV3p8h+dY7/CrBpr8sjM5qeoJ2dEx2L3XSiR+yBy2JTzNNoJDluMCczTPqksb8nIoWlZfoSDifHE4GHrutx0rBvvHDJ3sqjHxadGE2HaFKwMHl6qyf02gI0cu/SxUDBnzxlXz40YqNJgwzlyQd7pI6G3Zjm6mws3PoR+tE7Ti92xnnpR+kHTpDvYzEAVT40kedY2+n5Y0z3fWgK1dHHJSItiZP8aUXWeMV3FONbH0hT8trmUL40VrJPpZr0M2or7MbNXEeJ+qCcQnbRH87hcQby3gA==
 system: true
 tags:
 - Utility
