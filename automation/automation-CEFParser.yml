@@ -1,8 +1,13 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: The data that contains the CEF rows
   name: data
   required: true
+  supportedFeatures: []
   supportedModules: []
 comment: Parse CEF data into the context. Please notice that outputs will display
   only the 7 mandatory fields even if the CEF event includes many other custom or
@@ -15,13 +20,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 enabled: true
@@ -48,7 +54,7 @@ restrictioncenter: {}
 runas: DBotWeakRole
 runonce: false
 script: |
-  // pack version: 1.22.52
+  // pack version: 1.22.83
   // Consts
   var mandatoryLabels = ['cefVersion', 'vendor', 'product', 'version', 'signatureID', 'name', 'severity'];
 
@@ -116,7 +122,7 @@ script: |
   }
   return {Type: entryTypes.note, Contents: data, ContentsFormat: formats.json, HumanReadable: tableToMarkdown('CEF Events', data), EntryContext: {CEFEvent: data}};
 scripttarget: 0
-signature: OYP9wrftNPJz5jfs/30wpQV5dSpyWQYt8pycHv7oURi3NZ+u2NfH7vF2RbaB/zNrnuKzso9UaOcMrvPupoPHZ3gUQaJCy9ZsIQMBxLbYSfDHYZthcuCHsDPMW7R4/tYGQNmQ9F0tDdcioDCAckqmPZcubYAnbhkbVPfXKxymnGpW5kd3/3E73VQe7bujDSolf0hd6ZR8jRpKDGzEQm783/AUYC7XUiOZWFj6US6A5U6B775GyDJdhjeZjQOK4tqLralgCawj/3RU74vmNbNRLcSGQqR40iSPakehuC47xdzYKK+E9kKV4iH1i7upBPa3+THJbOM0e/Yzj680tbSVqw==
+signature: v2:f2a4QhQ71oKK+w0XE2zio+omV6/JRMvtdDNmdscYKb5YdwHy2U9EjoJK+OD1w4B0vTTJ7Y1JbVlVKa/GeEnz+SVOVt4x80SKtzu1sc1T+EeysCY2Jrww2lknJVYQyQ52mZk8utdEMrjHF/yxWUlW+OH7jUrUVuirEHtK7fC+EGlatIHeb8UOChILWndmEP1jsBgFe4iXMuCeQdCNxwrIFb6jkg/GM4xGBMSvYss+m+90mdZ/t2shFji6DJxJmTJm2T7owGfvd12zpJbS9g/lwCzfw1OR0PUGlzDCQIP5Kc/BYy8YgjkgXrehsBo6KpvSfw2gDuAdQ40u1EFCX2f96A==
 system: true
 tags:
 - Utility
