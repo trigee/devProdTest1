@@ -1,52 +1,67 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: List of IDs to poll.
   isArray: true
   name: ids
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: Name of the polling command to run.
   name: pollingCommand
   required: true
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: ids
   description: Name of the argument of the polling command.
   name: pollingCommandArgName
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: DT filter for polling IDs.
   name: dt
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: The ID of the playbook that contains the manual task which will be
     completed once the polling is done.
   name: playbookId
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "1"
   description: Polling frequency - how often the polling command should run (minutes).
   name: interval
   required: true
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: "60"
   description: How much time to poll before declaring a timeout and resuming the playbook
     (minutes).
   name: timeout
   required: true
+  supportedFeatures: []
   supportedModules: []
 - defaultValue: polling
   description: The tag of the blocking manual task ("Wait For Polling Task To Finish").
   name: tag
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: Names of additional arguments for the polling command (e.g. arg1,arg2,...).
   isArray: true
   name: additionalPollingCommandArgNames
+  supportedFeatures: []
   supportedModules: []
 - description: Values of the additional arguments for the polling command (e.g. value1,value2,...).
   isArray: true
   name: additionalPollingCommandArgValues
+  supportedFeatures: []
   supportedModules: []
 - description: Extraction mode for subsequent runs of the command.
   name: extractMode
+  supportedFeatures: []
   supportedModules: []
 comment: Called by the GenericPolling playbook, schedules the polling task.
 commonfields:
@@ -57,16 +72,17 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
-dockerimage: demisto/python3:3.12.13.10404775
+dockerimage: demisto/python3:3.12.16.14990175
 enabled: true
 engineinfo: {}
 mainengineinfo: {}
@@ -80,8 +96,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('ScheduleGenericPolling', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
   import uuid
 
 
@@ -268,7 +284,7 @@ script: |
 
   register_module_line('ScheduleGenericPolling', 'end', __line__())
 scripttarget: 0
-signature: ffVh7mWlceiHZMofUuH/pwMIhaqD8d/i8TgYGEkQhnAMHHtvtSnBrvKaBBlwAoQmKz50GLniKHocoIJieOlcL1T+oXJvRmHPatZzlubasWAZO//y+nMK6+BMJKeV6/HGR6S1wgFlAyxNr9meysJpxw8Rl9zIVYf8l4yvKYNuG712i1rQ2n0PxXi5L/hTYDqDR7nQadOXjXBZbiJC7LYu1PzXf+XKAJap5a3ze+OgoPuTmM1hkYKCS66eLrNrPtB/2DtMBk/EEsmc+phdIRkr/lBJRiswlXeI7ZqFsBiBsSCvpm3Q++hoorqtJCNqU0kh/H7X1lI6IFOB8z3RiuNBPw==
+signature: v2:wiENTDKnTKewVAUKefdPfRx9zrL0nHK+gXd8wEXGZntrJm306h/A4R+01Ky2iuj0jWM0fDmL05UfjkabNCbGd5WjojqAlxun6yu7zhxIqLh6CvcL8D8K88uuY2SgG+E+zgJBXdxyTNc3jtxFz07WtXBoz+KnEJHq5R+YAFpDvGkqwPjcnDmYdEWzcLt0Zo57Kj/spwRwugLLg/FVwavi57h22zUPybWa8TPiDWDKSRAf2Z3KyYGiczZeSz3x3/2h5Gvw/xXxHw0yUMUc/lz+/d7NrPMfRoI2VAMQPpk+FGgL8uppZ6HIcvBHBtiMEKPHwEHGHMix9avZjGNc8MeOgA==
 subtype: python3
 system: true
 tags: []
