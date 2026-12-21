@@ -1,14 +1,21 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - default: true
   description: Name of the file to unpack.
   name: fileName
+  supportedFeatures: []
   supportedModules: []
 - description: The entry id of the attached packed file in the warroom.
   name: entryID
+  supportedFeatures: []
   supportedModules: []
 - description: Set to package file extension to look for the last of its kind in the
     war room.
   name: lastPackedFileInWarroom
+  supportedFeatures: []
   supportedModules: []
 comment: |-
   Deprecated. Use the UnzipFile script instead. UnPack a file using fileName or entryID to specify a file. Files unpacked will be pushed to the war room and names will be pushed to the context.
@@ -22,13 +29,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 deprecated: true
@@ -46,8 +54,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('UnPackFile', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
   import os
@@ -159,7 +167,7 @@ script: |
 
   register_module_line('UnPackFile', 'end', __line__())
 scripttarget: 0
-signature: x29pAr0KcvqdOwaZ75qFwezqgtAFbZGUgQWqyaJAJ5V1ZVGEpvjWtaTVikmsLLgApncj29LXdc4HpebuLMkVW9P9NkAlPfmgLc582PBAacvDOFilVJVKZGER7TdWvTT9UytSA+E/NmaYgoUh5o7Kvd9Ca9rqahxifAkauVCRYzXFlAEk7EFFulM8ye8K8Yq6QbEyNckAJIn0sNxqFyHlEBwrdrfXpoGXdlhK/lAUim3DGzTw4mfvPJgG9alpocfFVr7lcQwrq0cWW+gahmxGMgJo+wLWs5G+21FFkkQZvMfrApRaEHpJYtLSCpN5XtvOdjdcNfzSvxTYHkTwjnE3DQ==
+signature: v2:ohjbJB5CHJ4v6BEPcAWYHYQPRcjAXPZFht5ooLgJAri14Ldn55iD7gevsB0+dJcfFoZq99II7083FHH8W/PyB4xdp6SSjByO5c8ewgoQ/0LMCIPlsQ5Ag9jKSWl5QtAYunWeT/UpELsrRevhDK0RqijbzlWLVda2tMbPLkhFDc9PbUU6npn0INjzCylxmqHgmlv+hMPceT6fG+g2lCnzsC+qVl1L/tF7R3nqA4vmuKoQcZjmjpcCKsxprWHPQjWDSNpO6Zq9SleGhyY/V4ZPStWGspKD4OSQVm3syMwpxrrb4PcyArmLmGYsFurV5Tnq/sYfnauqI1GL2K2oVlUB8g==
 subtype: python2
 system: true
 tags:
