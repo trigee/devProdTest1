@@ -1,11 +1,17 @@
+aclowner:
+  id: rocket-auto-instance-admin@panw.com
+  name: rocket-auto-instance-admin@panw.com
+  type: user
 args:
 - description: Alert ID of the first alert.
   name: incident_id_1
   required: true
+  supportedFeatures: []
   supportedModules: []
 - description: Alert ID of the second alert.
   name: incident_id_2
   required: true
+  supportedFeatures: []
   supportedModules: []
 comment: "Compares the labels of two alerts. Returns the labels that are unique to
   each alert.\n\nThis automation runs using the default Limited User role, unless
@@ -21,13 +27,14 @@ contentitemexportablefields:
     definitionid: ""
     fromServerVersion: 5.0.0
     isoverridable: false
-    itemVersion: 1.22.52
+    itemVersion: 1.22.83
     packID: CommonScripts
     packName: Common Scripts
     packPropagationLabels:
     - all
     prevname: ""
     propagationLabels: []
+    supportedFeatures: []
     supportedModules: []
     toServerVersion: ""
 dockerimage: demisto/python3:3.12.13.10404775
@@ -44,8 +51,8 @@ runas: DBotWeakRole
 runonce: false
 script: |
   register_module_line('CompareAlertsLabels', 'start', __line__())
-  CONSTANT_PACK_VERSION = '1.22.52'
-  demisto.debug('pack id = CommonScripts, pack version = 1.22.52')
+  CONSTANT_PACK_VERSION = '1.22.83'
+  demisto.debug('pack id = CommonScripts, pack version = 1.22.83')
 
 
 
@@ -90,7 +97,7 @@ script: |
 
   register_module_line('CompareAlertsLabels', 'end', __line__())
 scripttarget: 0
-signature: epPViqHeDZPGI7yDBqjcX2keaS4fP0h6xFRkT2uvYwbK+QFOfCcFwDKx/rixcZsaJZswc2zuoU5Rd9pC6Kw95WC+qiNpEQMiFq/TeEfe1cAhPQ2pvccqjUSqL4fpy485qBvX6iDSyFHlFpMsJra7qx8U2fO2X9Lak1ovQNK7MrKDeN3tX1RzwBZSd3FNqz+NZ0IHk90t446LPRJdTl9VEvsgb/JgjI6OWziD//gRQH2dolKbLi6KRsshxsDUiYi07SHcgaxcuVR6jeNWyaNrE6Ju1Fp9TtsqD7SolhiC0hf/sdSV1c5I/Ol58Mswb+PG+6Pj554y4hEw08utmEJM/Q==
+signature: v2:Q1hVrgVIRF2a86YmJHe+fpMJ6lXYPArpB18AlKfjrIPcFwEY+ubSjwYkN6ya7/ibNHKzfiH3mZ5leXL8MGREMwADUPw7BB6v1qUJV2qH2101+LiidyW001TpRrLbk1faEkSw03D0oJXr0oeL/YjVhDFielRgBSJTUsI2wAz3CXnfMJnk33tYgKneyJncFxjd5RbjxpZjrLFIWRL2UEzJsXD/L9KjDj83u12BEUFMIaKmV1uxlDsYYuU1+GBE3nIi2DQF+V4qP7mlPQ+LylEQnVBANtXEWpuBcWYMmGNif2hywLSjY2sF42WALsd4aG1n8pNq0hnO0Zx9EdBA/pqukA==
 subtype: python3
 system: true
 tags:
